@@ -1,0 +1,63 @@
+name: Auto Reply Comments 4h
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 13,17,21,1 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: studio-data-write
+  cancel-in-progress: false
+
+jobs:
+  auto-reply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run auto_reply.py
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3-flash-preview' }}
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          COMPOSIO_FB_ACCOUNT: ${{ secrets.COMPOSIO_FB_ACCOUNT || 'YOUR_COMPOSIO_FB_ACCOUNT' }}
+          FB_PAGE_ID_CHD: ${{ secrets.FB_PAGE_ID_CHD }}
+          FB_PAGE_ID_PHD: ${{ secrets.FB_PAGE_ID_PHD }}
+          FB_PAGE_ID_DPA: ${{ secrets.FB_PAGE_ID_DPA }}
+          FB_PAGE_ID_CCI: ${{ secrets.FB_PAGE_ID_CCI }}
+          FB_PAGE_ID_CCH: ${{ secrets.FB_PAGE_ID_CCH }}
+          FB_PAGE_ID_SKL: ${{ secrets.FB_PAGE_ID_SKL }}
+          FB_PAGE_ID_EHD: ${{ secrets.FB_PAGE_ID_EHD }}
+        run: python scripts/auto_reply.py
+
+      - name: Safe Git Push (studio-data-write)
+        run: |
+          rm -rf scripts/__pycache__
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(reply): update replied comments log"
+          git pull --rebase -X ours origin main
+          git push origin main

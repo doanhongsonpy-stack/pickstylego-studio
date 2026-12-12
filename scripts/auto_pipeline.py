@@ -1,0 +1,275 @@
+"""4x/day Reels automation pipeline across enabled Kokoro-ONNX Facebook Fanpages."""
+
+from __future__ import annotations
+
+import hashlib
+import os
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+import requests
+
+from composio_fb import (
+    ComposioFacebookClient,
+    build_utm_article_url,
+    format_composite_post_id,
+)
+from composio_ig import ComposioInstagramClient
+from config import (
+    CHANNELS_JSON,
+    NEWS_FEED_JSON_URL,
+    POSTED_HISTORY_JSON,
+    TMP_DIR,
+    WINNING_STRATEGY_JSON,
+    load_json,
+    save_json,
+)
+from fetch_broll import download_broll_clips
+from gemini_client import GeminiClient
+from render_reel import LAYOUT_STYLES, render_reel_mp4
+from tts_kokoro import synthesize_voiceover
+
+
+def _fetch_latest_news() -> List[Dict[str, Any]]:
+    resp = requests.get(NEWS_FEED_JSON_URL, timeout=20)
+    resp.raise_for_status()
+    return resp.json().get("articles", [])
+
+
+def _resolve_page_id(ch: Dict[str, Any]) -> str:
+    env_name = ch.get("page_id_env", "")
+    pid = os.environ.get(env_name, "").strip()
+    if not pid and ch.get("code") == "chd":
+        pid = os.environ.get("FB_PAGE_ID_PHD", "").strip()
+    return pid
+
+
+def _resolve_ig_account(ch: Dict[str, Any]) -> str:
+    env_name = ch.get("ig_account_env", "")
+    return os.environ.get(env_name, "").strip() if env_name else ""
+
+
+def _build_ig_caption(post_caption: str) -> str:
+    clean = re.sub(r"https?://\S+", "", post_caption or "").strip()
+    clean = re.sub(r"[ \t]+\n", "\n", clean)
+    if "bio" not in clean.lower():
+        clean = f"{clean}\n\nFull story & shop links in bio!" if clean else "Full story & shop links in bio!"
+    return clean
+
+
+def _pick_candidate_article(
+    articles: List[Dict[str, Any]],
+    allowed_cats: set[str],
+    posted_keys: set[tuple[Any, Any]],
+    code: str,
+    winning_topics: List[str],
+) -> Optional[Dict[str, Any]]:
+    fresh = [
+        a
+        for a in articles
+        if a.get("category") in allowed_cats and (code, a.get("id")) not in posted_keys
+    ]
+    if not fresh:
+        return None
+    topics_lower = [t.lower().strip() for t in (winning_topics or []) if str(t).strip()]
+    if topics_lower:
+        scored: List[tuple[int, int, Dict[str, Any]]] = []
+        for idx, art in enumerate(fresh):
+            hay = f"{art.get('title', '')} {art.get('excerpt', '')}".lower()
+            hits = sum(1 for kw in topics_lower if kw in hay)
+            scored.append((hits, -idx, art))
+        scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
+        return scored[0][2]
+    return fresh[0]
+
+
+def run_reels_pipeline(max_channels_per_run: int | None = None) -> int:
+    if max_channels_per_run is None:
+        max_channels_per_run = int(os.environ.get("MAX_CHANNELS_PER_RUN", "4"))
+
+    channels_cfg = load_json(CHANNELS_JSON, {}).get("channels", [])
+    strategy = load_json(WINNING_STRATEGY_JSON, {}).get("channels", {})
+    history: List[Dict[str, Any]] = load_json(POSTED_HISTORY_JSON, [])
+    posted_keys = {(h.get("channel"), h.get("article_id")) for h in history}
+
+    gemini = GeminiClient()
+    fb = ComposioFacebookClient()
+    ig = ComposioInstagramClient(fb)
+    if not gemini.has_keys():
+        print("[auto_pipeline] Missing Gemini API keys; aborting.")
+        return 0
+
+    articles = _fetch_latest_news()
+    if not articles:
+        print("[auto_pipeline] No articles available from news.json.")
+        return 0
+
+    reel_channels = [c for c in channels_cfg if c.get("enabled") and c.get("mode") == "reel"]
+    posted_count = 0
+
+    for idx, ch in enumerate(reel_channels):
+        if posted_count >= max_channels_per_run:
+            break
+
+        code = ch["code"]
+        page_id = _resolve_page_id(ch)
+        if not page_id:
+            print(f"[auto_pipeline] Skipping {code}: missing {ch.get('page_id_env')} env var.")
+            continue
+
+        ch_strat = strategy.get(code, {})
+        preferred_layout = ch_strat.get("preferred_layout") or LAYOUT_STYLES[idx % len(LAYOUT_STYLES)]
+        hook_style = ch_strat.get("hook_style", "question")
+        winning_topics = ch_strat.get("winning_topics", [])
+
+        allowed_cats = set(ch.get("categories", ["fashion", "style"]))
+        candidate = _pick_candidate_article(articles, allowed_cats, posted_keys, code, winning_topics)
+        if not candidate:
+            print(f"[auto_pipeline] No unposted article left for {code}.")
+            continue
+
+        prompt = f"""Create a chic 35-second luxury fashion Reel script for "{ch['name']}" ({ch['niche']}), styled like ELLE and Vogue editorial video dispatches.
+Hook style: {hook_style}
+Winning topic angles for this page: {', '.join(winning_topics) if winning_topics else ch['niche']}
+Article Title: {candidate['title']}
+Article Summary: {candidate.get('excerpt', '')}
+
+Rules:
+- ALL 3 caption_points MUST come strictly from this specific fashion/beauty/culture article (never invent unrelated topics).
+- Keep each caption_point concise (24-48 characters, poised magazine phrasing).
+- broll_query must be a concrete 2-3 word editorial fashion/beauty stock video phrase matching this article.
+
+Return strictly JSON:
+{{
+  "hook_text": "Punchy 5-9 word editorial headline",
+  "voiceover_script": "Poised spoken U.S. English fashion narration (75-95 words), no hashtags, no URLs",
+  "caption_points": ["Editorial takeaway 1", "Editorial takeaway 2", "Editorial takeaway 3"],
+  "broll_query": "3-word fashion video query",
+  "post_caption": "Chic magazine Reel caption (140-220 chars) + 3 fashion hashtags"
+}}"""
+
+        try:
+            script_data = gemini.generate_json(prompt, max_output_tokens=1280, temperature=0.45)
+            job_id = f"{code}-{hashlib.md5(candidate['id'].encode()).hexdigest()[:6]}"
+
+            wav_path, dur = synthesize_voiceover(
+                script_data["voiceover_script"],
+                ch.get("voice", "af_heart"),
+                TMP_DIR / "audio" / f"{job_id}.wav",
+            )
+            clips = download_broll_clips(
+                script_data.get("broll_query", "editorial fashion street style"),
+                job_id,
+                5,
+                category=candidate.get("category", "fashion"),
+            )
+            if not clips:
+                print(f"[auto_pipeline] No B-roll clips found for {job_id}; skipping.")
+                continue
+
+            reel_mp4 = render_reel_mp4(
+                job_id=job_id,
+                broll_clips=clips,
+                audio_wav=wav_path,
+                audio_duration=dur,
+                hook_text=script_data["hook_text"],
+                caption_points=script_data.get("caption_points", []),
+                channel_name=ch["name"],
+                layout=preferred_layout,
+                cover_image_url=candidate.get("image_url", ""),
+                voiceover_script=script_data.get("voiceover_script", ""),
+                channel_code=code,
+            )
+
+            post_id = ""
+            video_id = ""
+            permalink_url = ""
+            comment_id = ""
+            ig_media_id = ""
+            ig_permalink = ""
+            if fb.is_configured() and page_id:
+                upload_res = fb.upload_reel(
+                    page_id,
+                    str(reel_mp4),
+                    script_data["post_caption"],
+                    title=script_data.get("hook_text", ""),
+                )
+                video_id = str(upload_res.get("video_id") or "")
+                post_id = str(
+                    upload_res.get("post_id")
+                    or upload_res.get("data", {}).get("id")
+                    or upload_res.get("id")
+                    or ""
+                )
+                permalink_url = str(upload_res.get("permalink_url") or "")
+
+                if post_id:
+                    utm_url = build_utm_article_url(
+                        candidate["url"], ch["utm_source"], f"reel_{job_id}"
+                    )
+                    try:
+                        c_res = fb.post_first_comment_utm(
+                            page_id=page_id,
+                            post_id=post_id,
+                            message=f"Read the full checklist & safety guide here: {utm_url}",
+                        )
+                        comment_id = str(c_res.get("id") or c_res.get("comment_id") or "")
+                    except Exception as c_exc:
+                        print(f"[auto_pipeline] First comment warning for {code}: {c_exc}")
+                    print(
+                        f"[auto_pipeline] Published {code}: post={format_composite_post_id(page_id, post_id)} "
+                        f"comment_id={comment_id or 'pending'}"
+                    )
+
+                ig_account = _resolve_ig_account(ch)
+                if ig.is_configured() and ig_account and Path(reel_mp4).is_file():
+                    try:
+                        ig_caption = _build_ig_caption(script_data["post_caption"])
+                        ig_res = ig.publish_local_reel(
+                            ig_account,
+                            reel_mp4,
+                            ig_caption,
+                            share_to_feed=True,
+                        )
+                        ig_media_id = str(ig_res.get("id") or "")
+                        ig_permalink = str(ig_res.get("permalink") or "")
+                        print(
+                            f"[auto_pipeline] Cross-posted IG {code} (@{ig_res.get('username') or ig_account}): "
+                            f"id={ig_media_id} permalink={ig_permalink}"
+                        )
+                    except Exception as ig_exc:
+                        print(f"[auto_pipeline] IG cross-post warning for {code}: {ig_exc}")
+
+            now_dt = datetime.now(timezone.utc)
+            history.append(
+                {
+                    "channel": code,
+                    "mode": "reel",
+                    "article_id": candidate["id"],
+                    "article_title": candidate.get("title", ""),
+                    "layout": preferred_layout,
+                    "hook_style": hook_style,
+                    "posted_hour_utc": now_dt.hour,
+                    "video_id": video_id,
+                    "composite_post_id": format_composite_post_id(page_id, post_id) if post_id else "",
+                    "comment_id": comment_id,
+                    "permalink_url": permalink_url,
+                    "ig_media_id": ig_media_id,
+                    "ig_permalink": ig_permalink,
+                    "posted_at": now_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                }
+            )
+            posted_keys.add((code, candidate["id"]))
+            posted_count += 1
+        except Exception as exc:
+            print(f"[auto_pipeline] Channel {code} failed: {exc}")
+
+    save_json(POSTED_HISTORY_JSON, history[-2000:])
+    print(f"[auto_pipeline] Completed run. Reels processed: {posted_count}")
+    return posted_count
+
+
+if __name__ == "__main__":
+    run_reels_pipeline()

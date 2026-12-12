@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Báo cáo Điều hành CHD — coda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080d1a;
+      --bg-elev: #0d1425;
+      --card: #11192c;
+      --card-hover: #152038;
+      --border: #1e293b;
+      --border-soft: rgba(148, 163, 184, 0.14);
+      --text: #f8fafc;
+      --text-2: #cbd5e1;
+      --muted: #94a3b8;
+      --sky: #38bdf8;
+      --sky-dim: rgba(56, 189, 248, 0.14);
+      --green: #22c55e;
+      --green-dim: rgba(34, 197, 94, 0.14);
+      --purple: #a855f7;
+      --purple-dim: rgba(168, 85, 247, 0.14);
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.14);
+      --rose: #f43f5e;
+      --rose-dim: rgba(244, 63, 94, 0.14);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 8px 24px rgba(2, 6, 23, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(1200px 420px at 50% -120px, rgba(56, 189, 248, 0.08), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    body { padding-bottom: 64px; }
+
+    .num { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    /* Sticky Topbar */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(8, 13, 26, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    nav.top-tabs {
+      display: flex;
+      align-items: center;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    nav.top-tabs .pill {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+      white-space: nowrap;
+    }
+
+    nav.top-tabs .pill:hover {
+      color: var(--text);
+      background: rgba(148, 163, 184, 0.08);
+    }
+
+    nav.top-tabs .pill.active {
+      background: var(--sky);
+      color: #061224;
+      font-weight: 700;
+    }
+
+    .util-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .util-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .util-btn:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: var(--card-hover);
+      color: var(--text);
+    }
+
+    /* Main Container */
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 24px 0;
+    }
+
+    /* Shared Collapsible Ops Health Bar */
+    details.ops-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    details.ops-bar > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      user-select: none;
+    }
+
+    details.ops-bar > summary::-webkit-details-marker { display: none; }
+
+    .ops-summary-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ops-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 4px var(--green-dim);
+      flex-shrink: 0;
+    }
+
+    .ops-dot.warn {
+      background: var(--amber);
+      box-shadow: 0 0 0 4px var(--amber-dim);
+    }
+
+    .ops-dot.bad {
+      background: var(--rose);
+      box-shadow: 0 0 0 4px var(--rose-dim);
+    }
+
+    .ops-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .ops-count {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .ops-toggle {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sky);
+    }
+
+    .ops-pills-wrap {
+      padding: 0 18px 14px;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ops-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+    }
+
+    .ops-pill .mini-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .ops-pill.warn .mini-dot { background: var(--amber); }
+    .ops-pill.bad .mini-dot { background: var(--rose); }
+    .ops-pill.muted .mini-dot { background: var(--muted); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .badge-ok { background: var(--green-dim); color: #4ade80; }
+    .badge-sky { background: var(--sky-dim); color: var(--sky); }
+    .badge-purple { background: var(--purple-dim); color: #c084fc; }
+    .badge-warn { background: var(--amber-dim); color: #fbbf24; }
+    .badge-bad { background: var(--rose-dim); color: #fb7185; }
+    .badge-muted { background: rgba(148, 163, 184, 0.14); color: var(--muted); }
+
+    /* Page Head & Controls */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .page-meta {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .controls-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover { border-color: rgba(56, 189, 248, 0.45); color: var(--text); }
+    .filter-btn.active {
+      background: var(--sky-dim);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: var(--sky);
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active { background: var(--sky); color: #061224; font-weight: 700; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .kpi-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .kpi {
+      position: relative;
+      background: linear-gradient(180deg, #131d33 0%, #10182a 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .kpi::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16px;
+      right: 16px;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--sky), var(--purple));
+      opacity: 0.85;
+    }
+
+    .kpi.kpi-hero::before {
+      background: linear-gradient(90deg, var(--sky), var(--green));
+      opacity: 1;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .kpi-val {
+      margin-top: 8px;
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .kpi-sub {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .kpi-sub.ok { color: #4ade80; }
+    .kpi-sub.warn { color: #fbbf24; }
+    .kpi-sub.bad { color: #fb7185; }
+
+    /* Charts Grid & Panels */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .charts-grid.even {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .charts-grid .panel { margin-bottom: 0; }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .panel-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    /* Vertical Bar Chart */
+    .bar-chart-scroll {
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      height: 190px;
+      padding: 22px 4px 4px;
+      border-bottom: 1px solid var(--border);
+      min-width: 100%;
+    }
+
+    .bar-col {
+      flex: 1 1 0;
+      min-width: 28px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .bar-val {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-2);
+    }
+
+    .bar-track-v {
+      width: 100%;
+      max-width: 34px;
+      flex: 1 1 auto;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .bar-rect {
+      width: 100%;
+      border-radius: 6px 6px 2px 2px;
+      min-height: 4px;
+      transition: height 0.25s ease;
+    }
+
+    .bar-rect.sky { background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); }
+    .bar-rect.purple { background: linear-gradient(180deg, #c084fc 0%, #7e22ce 100%); }
+    .bar-rect.green { background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%); }
+    .bar-rect.rose { background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%); }
+
+    .bar-pair {
+      width: 100%;
+      max-width: 36px;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .bar-pair .bar-rect { width: 48%; }
+
+    .bar-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Horizontal Progress Bars */
+    .h-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .h-row {
+      display: grid;
+      grid-template-columns: minmax(110px, 165px) 1fr auto;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .h-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .h-label a:hover { color: var(--sky); }
+
+    .h-track {
+      height: 9px;
+      background: rgba(148, 163, 184, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .h-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+      min-width: 2%;
+    }
+
+    .h-fill.purple { background: linear-gradient(90deg, #9333ea, #c084fc); }
+    .h-fill.green { background: linear-gradient(90deg, #16a34a, #4ade80); }
+    .h-fill.rose { background: linear-gradient(90deg, #e11d48, #fb7185); }
+
+    .h-val {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Tables & Mobile Cards */
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: middle;
+    }
+
+    th {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    tbody tr:hover { background: rgba(56, 189, 248, 0.04); }
+    tbody tr:last-child td { border-bottom: 0; }
+
+    .td-right, th.th-right { text-align: right; }
+    .link-ext { color: var(--sky); font-weight: 600; }
+    .link-ext:hover { text-decoration: underline; }
+
+    .m-card-list { display: none; flex-direction: column; gap: 10px; }
+
+    .m-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .m-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .m-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 12px;
+      font-size: 12px;
+    }
+
+    .m-card-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .m-card-k { color: var(--muted); font-size: 11px; }
+    .m-card-v { color: var(--text); font-weight: 700; margin-top: 2px; }
+
+    .opt-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elev);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: var(--text-2);
+    }
+
+    .empty-state {
+      padding: 20px 12px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1040px) {
+      nav.top-tabs { order: 3; width: 100%; justify-content: center; }
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .charts-grid, .charts-grid.even { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 10px 14px; }
+      .wrap { padding: 14px 14px 0; }
+      .brand-sub, .util-hide-xs { display: none; }
+      nav.top-tabs { display: grid; grid-template-columns: repeat(3, 1fr); }
+      nav.top-tabs .pill { padding: 7px 6px; font-size: 11.5px; text-align: center; }
+      .kpi-grid, .kpi-grid.cols-4, .kpi-grid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-grid > :first-child {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .kpi-grid > :first-child .kpi-val { margin-top: 0; font-size: 24px; }
+      .h-row { grid-template-columns: 1fr auto; gap: 6px 10px; }
+      .h-row .h-track { grid-column: 1 / -1; order: 3; }
+      .desktop-table { display: none; }
+      .m-card-list { display: flex; }
+    }
+
+    /* Print */
+    @media print {
+      body { background: #fff; color: #0f172a; padding: 0; }
+      header.topbar, .controls-wrap, .ops-toggle { display: none !important; }
+      .panel, .kpi, details.ops-bar {
+        background: #fff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .kpi-val, .panel h2, .h-val { color: #0f172a !important; }
+      .kpi-label, .page-meta, .muted, th { color: #475569 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">CHD</div>
+        <div>
+          <div class="brand-title">Báo cáo Điều hành CHD</div>
+          <div class="brand-sub">6 Fanpage · Website · Social</div>
+        </div>
+      </div>
+
+      <nav class="top-tabs" role="tablist" aria-label="Dashboard tabs">
+        <button id="tab-btn-fb" class="pill" type="button" data-tab="fb">6 Fanpage</button>
+        <button id="tab-btn-web" class="pill" type="button" data-tab="web">Website CHD</button>
+        <button id="tab-btn-social" class="pill" type="button" data-tab="social">Pinterest &amp; Bluesky</button>
+      </nav>
+
+      <div class="util-links">
+        <a id="live-gc-link" class="util-btn" href="https://YOUR_GOATCOUNTER_SITE.goatcounter.com/" target="_blank" rel="noopener">Live GC ↗</a>
+        <a class="util-btn" href="https://pickstylego.com/" target="_blank" rel="noopener">Trang báo</a>
+        <a class="util-btn util-hide-xs" href="https://shop.pickstylego.com/" target="_blank" rel="noopener">Shop ↗</a>
+        <button class="util-btn util-hide-xs" type="button" onclick="window.print()">In báo cáo</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <details id="ops-status-bar" class="ops-bar">
+      <summary>
+        <div class="ops-summary-left">
+          <span id="ops-dot" class="ops-dot"></span>
+          <span class="ops-title">Vận hành hệ thống</span>
+          <span id="ops-overall-badge" class="badge badge-ok">Đang tải...</span>
+          <span id="ops-count" class="ops-count num">--/9 luồng ổn định</span>
+        </div>
+        <span class="ops-toggle">Chi tiết ▾</span>
+      </summary>
+      <div id="ops-pills-wrap" class="ops-pills-wrap"></div>
+    </details>
+
+    <main id="app-main">
+      <div class="panel"><div class="empty-state">Đang tải dữ liệu vận hành...</div></div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const RAW_STUDIO_BASE = "https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/pet-home-studio/main/data";
+      const RAW_WEB_NEWS = "https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_GITHUB_USERNAME.github.io/main/data/news.json";
+      const LIVE_NEWS_URL = "https://pickstylego.com/data/news.json";
+
+      const state = {
+        tab: "fb",
+        period: "7d",
+        filterVn: false,
+        socialFilter: "all",
+        dash: null,
+        health: null,
+        ehd: null,
+        news: null
+      };
+
+      function esc(v) {
+        return String(v == null ? "" : v)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function fmtNum(n) {
+        const num = Number(n || 0);
+        if (!Number.isFinite(num)) return "0";
+        return num.toLocaleString("vi-VN");
+      }
+
+      function fmtDuration(sec) {
+        const s = Math.round(Number(sec || 0));
+        if (!s || s < 0) return "0s";
+        const m = Math.floor(s / 60);
+        const rem = s % 60;
+        return m > 0 ? m + "m " + String(rem).padStart(2, "0") + "s" : rem + "s";
+      }
+
+      function fmtTime(iso) {
+        if (!iso) return "Chưa có";
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return String(iso);
+        return d.toLocaleString("vi-VN", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      }
+
+      function fmtShortDate(dateStr) {
+        if (!dateStr || typeof dateStr !== "string") return "";
+        const parts = dateStr.split("-");
+        if (parts.length === 3) return parts[2] + "/" + parts[1];
+        return dateStr;
+      }
+
+      function getTabFromHash() {
+        const h = (window.location.hash || "").toLowerCase();
+        if (h === "#web") return "web";
+        if (h === "#social") return "social";
+        return "fb";
+      }
+
+      function setTab(tab, updateHash) {
+        state.tab = tab;
+        if (updateHash) {
+          if (tab === "web") {
+            history.replaceState(null, "", "#web");
+          } else if (tab === "social") {
+            history.replaceState(null, "", "#social");
+          } else {
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+          }
+        }
+        document.querySelectorAll("nav.top-tabs .pill").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-tab") === tab);
+        });
+        renderMain();
+      }
+
+      document.querySelectorAll("nav.top-tabs .pill").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setTab(btn.getAttribute("data-tab"), true);
+        });
+      });
+
+      window.addEventListener("hashchange", function () {
+        setTab(getTabFromHash(), false);
+      });
+
+      const opsDetails = document.getElementById("ops-status-bar");
+      opsDetails.addEventListener("toggle", function () {
+        const t = opsDetails.querySelector(".ops-toggle");
+        if (t) t.textContent = opsDetails.open ? "Thu gọn ▴" : "Chi tiết ▾";
+      });
+
+      function renderOpsBar() {
+        const dash = state.dash || {};
+        const health = state.health || {};
+        const ehd = state.ehd || dash.ehd_state || {};
+        const ga4 = dash.ga4 || {};
+        const gc = dash.goatcounter || {};
+        const vqa = health.visual_qa || dash.visual_qa || null;
+        const summary = dash.summary || {};
+
+        const liveGcLink = document.getElementById("live-gc-link");
+        if (liveGcLink && gc.live_url) liveGcLink.href = gc.live_url;
+
+        const endpoints = health.endpoints || [];
+        const okEndpoints = endpoints.filter(function (e) { return e && e.ok; }).length;
+        const webOk = health.overall_status === "healthy" && endpoints.length > 0 && okEndpoints === endpoints.length;
+        const vqaOk = vqa ? (vqa.status === "pass" && Number(vqa.broken_images || 0) === 0) : null;
+        const gcState = gc.status === "ok" ? "ok" : (gc.status === "unconfigured" || !gc.status ? "warn" : "bad");
+        const ga4State = ga4.ga4_status === "ok" ? "ok" : (ga4.ga4_status === "unconfigured" ? "warn" : "bad");
+
+        const streams = [
+          {
+            label: "Web & SEO (2h)",
+            status: webOk ? "ok" : (endpoints.length ? "bad" : "warn"),
+            tip: "Cập nhật: " + (health.checked_at || "N/A") + " (" + okEndpoints + "/" + endpoints.length + " OK)"
+          },
+          {
+            label: "GoatCounter (" + (gc.site || "") + ")",
+            status: gcState,
+            tip: gc.status === "ok"
+              ? ("Visits 7d: " + fmtNum(gc.visits_7d || 0) + " · Live: " + (gc.live_url || "https://YOUR_GOATCOUNTER_SITE.goatcounter.com/"))
+              : "Đang gắn tracking YOUR_GOATCOUNTER_SITE.goatcounter.com — chờ GOATCOUNTER_API_TOKEN để kéo API"
+          },
+          {
+            label: "Visual QA",
+            status: vqaOk === true ? "ok" : (vqaOk === false ? "bad" : "warn"),
+            tip: vqa ? ("Status: " + vqa.status + ", Pages: " + (vqa.pages_audited || 0)) : "Chưa có dữ liệu"
+          },
+          {
+            label: "GA4 Telemetry",
+            status: ga4State,
+            tip: "GA4 status: " + (ga4.ga4_status || "unknown")
+          },
+          {
+            label: "FB 5 Reels Pages",
+            status: "ok",
+            tip: "Tổng Reels: " + fmtNum(summary.total_reels_posted || 0)
+          },
+          {
+            label: "EHD Photo Warmup",
+            status: ehd.website_unlocked ? "ok" : "warn",
+            tip: ehd.website_unlocked ? "Website unlocked (Day 7+)" : "Đang Clean Warmup (0 link)"
+          },
+          {
+            label: "Pinterest Daily",
+            status: "ok",
+            tip: "Tổng Pins: " + fmtNum(summary.total_pins_posted || 0)
+          },
+          {
+            label: "Bluesky Daily",
+            status: "ok",
+            tip: "Tổng bài Bluesky: " + fmtNum(summary.total_bluesky_posted || 0)
+          },
+          {
+            label: "Auto-Reply (4h)",
+            status: "ok",
+            tip: "Tổng phản hồi: " + fmtNum(summary.total_replies_sent || 0)
+          },
+          {
+            label: "Strategy Loop",
+            status: "ok",
+            tip: "Cập nhật: " + ((dash.strategy && dash.strategy.updated_at) || "Baseline")
+          }
+        ];
+
+        const okCount = streams.filter(function (s) { return s.status === "ok"; }).length;
+        const hasBad = streams.some(function (s) { return s.status === "bad"; });
+
+        const dotEl = document.getElementById("ops-dot");
+        const badgeEl = document.getElementById("ops-overall-badge");
+        const countEl = document.getElementById("ops-count");
+
+        dotEl.className = "ops-dot" + (hasBad ? " bad" : (okCount < streams.length ? " warn" : ""));
+        badgeEl.className = "badge " + (hasBad ? "badge-bad" : (okCount === streams.length ? "badge-ok" : "badge-warn"));
+        badgeEl.textContent = hasBad ? "Cảnh báo sự cố" : (okCount === streams.length ? "Hệ thống Xanh" : "Hoạt động ổn định");
+        countEl.textContent = okCount + "/" + streams.length + " luồng xanh";
+
+        document.getElementById("ops-pills-wrap").innerHTML = streams.map(function (st) {
+          return '<span class="ops-pill ' + st.status + '" title="' + esc(st.tip) + '">' +
+            '<span class="mini-dot"></span>' + esc(st.label) + '</span>';
+        }).join("");
+      }
+
+      function periodButtonsHtml() {
+        const periods = [
+          { id: "7d", label: "7 ngày" },
+          { id: "30d", label: "30 ngày" },
+          { id: "90d", label: "90 ngày" },
+          { id: "all", label: "Tất cả" }
+        ];
+        return '<div class="seg-group" role="group">' +
+          periods.map(function (p) {
+            return '<button type="button" class="seg-btn' + (state.period === p.id ? " active" : "") +
+              '" data-period="' + p.id + '">' + p.label + "</button>";
+          }).join("") + "</div>";
+      }
+
+      function renderKpi(label, val, sub, cls, isHero) {
+        return '<div class="kpi' + (isHero ? " kpi-hero" : "") + '">' +
+          '<div class="kpi-label">' + esc(label) + "</div>" +
+          '<div class="kpi-val num">' + esc(val) + "</div>" +
+          '<div class="kpi-sub ' + (cls || "") + '">' + esc(sub) + "</div>" +
+          "</div>";
+      }
+
+      function renderHorizontalList(rows, fillCls, emptyText) {
+        if (!rows || !rows.length) {
+          return '<div class="empty-state">' + esc(emptyText || "Chưa có dữ liệu.") + "</div>";
+        }
+        const maxVal = Math.max.apply(null, rows.map(function (r) { return Number(r.val || 0); }).concat([1]));
+        return '<div class="h-list">' + rows.map(function (r) {
+          const pct = Math.max(2, Math.round((Number(r.val || 0) / maxVal) * 100));
+          const lblHtml = r.href
+            ? '<a href="' + esc(r.href) + '" target="_blank" rel="noopener">' + esc(r.label) + " ↗</a>"
+            : esc(r.label);
+          return '<div class="h-row">' +
+            '<div class="h-label" title="' + esc(r.label) + '">' + lblHtml + "</div>" +
+            '<div class="h-track"><div class="h-fill ' + (fillCls || "") + '" style="width:' + pct + '%"></div></div>' +
+            '<div class="h-val num">' + esc(r.displayVal != null ? r.displayVal : fmtNum(r.val)) + "</div>" +
+            "</div>";
+        }).join("") + "</div>";
+      }
+
+      function renderWebTab() {
+        const dash = state.dash || {};
+        const health = state.health || {};
+        const ga4 = dash.ga4 || {};
+        const gc = dash.goatcounter || {};
+        const useGc = gc.status === "ok";
+        const news = state.news || {};
+        const articles = Array.isArray(news.articles) ? news.articles : [];
+        const endpoints = Array.isArray(health.endpoints) ? health.endpoints : [];
+        const vqa = health.visual_qa || dash.visual_qa || null;
+
+        function isVnCountry(c) {
+          const name = String((c && c.country) || "").toLowerCase();
+          const code = String((c && c.code) || "").toLowerCase();
+          return name === "vietnam" || name === "việt nam" || code === "vn";
+        }
+
+        const gcCountries = Array.isArray(gc.countries) ? gc.countries : [];
+        const gaCountries = Array.isArray(ga4.countries) ? ga4.countries : [];
+        const countries = (useGc && gcCountries.length) ? gcCountries : gaCountries;
+        const vnRow = countries.find(isVnCountry);
+        const vnCount = vnRow ? Number(vnRow.count != null ? vnRow.count : (vnRow.sessions || 0)) : 0;
+        const vnUsers = vnRow ? Number(vnRow.users != null ? vnRow.users : vnCount) : 0;
+        const vnViews = vnRow ? Number(vnRow.views != null ? vnRow.views : vnCount) : 0;
+
+        const rawVisits = useGc ? Number(gc.visits_7d || 0) : Number(ga4.users_7d || 0);
+        const rawSessions = useGc ? Number(gc.visits_7d || 0) : Number(ga4.sessions_7d || 0);
+        const rawViews = useGc ? Number(gc.pageviews_7d || 0) : Number(ga4.pageviews_7d || 0);
+
+        const visitsDisplay = state.filterVn ? Math.max(0, rawVisits - vnUsers) : rawVisits;
+        const sessionsDisplay = state.filterVn ? Math.max(0, rawSessions - vnCount) : rawSessions;
+        const viewsDisplay = state.filterVn ? Math.max(0, rawViews - vnViews) : rawViews;
+        const vnPct = rawSessions > 0 ? Math.round((vnCount / rawSessions) * 100) : 0;
+
+        const gaChannels = Array.isArray(ga4.channels) ? ga4.channels : [];
+        const gcReferrers = Array.isArray(gc.referrers) ? gc.referrers : [];
+        const useGcRefs = useGc && gcReferrers.length > 0;
+        const organicRow = gaChannels.find(function (c) {
+          return (c.channel || "").toLowerCase().indexOf("organic") >= 0;
+        });
+        const gcOrganicCount = gcReferrers.reduce(function (sum, r) {
+          const nm = String(r.name || "").toLowerCase();
+          return (nm.indexOf("google") >= 0 || nm.indexOf("bing") >= 0 || nm.indexOf("duckduckgo") >= 0) ? sum + Number(r.count || 0) : sum;
+        }, 0);
+        const organicSessions = organicRow ? Number(organicRow.sessions || 0) : gcOrganicCount;
+        const organicPct = rawSessions > 0 ? Math.round((organicSessions / rawSessions) * 100) : 0;
+
+        const homeEp = endpoints.find(function (e) {
+          return e.url === "https://pickstylego.com/" || (e.url || "").endsWith(".com/");
+        }) || endpoints[0];
+        const avgLatency = endpoints.length
+          ? Math.round(endpoints.reduce(function (a, b) { return a + Number(b.latency_ms || 0); }, 0) / endpoints.length)
+          : 0;
+        const okCount = endpoints.filter(function (e) { return e.ok; }).length;
+
+        const gcDaily = Array.isArray(gc.daily) ? gc.daily : [];
+        const gaDaily = Array.isArray(ga4.daily) ? ga4.daily : [];
+        const daily = (useGc && gcDaily.length ? gcDaily : gaDaily).slice();
+        const dailySlice = state.period === "7d" ? daily.slice(-7) : daily.slice(-14);
+
+        const gcDevices = Array.isArray(gc.devices) ? gc.devices : [];
+        const gaDevices = Array.isArray(ga4.devices) ? ga4.devices : [];
+        const devices = (useGc && gcDevices.length) ? gcDevices : gaDevices;
+        const filteredCountries = state.filterVn
+          ? countries.filter(function (c) { return !isVnCountry(c); })
+          : countries;
+
+        const gcPages = Array.isArray(gc.top_pages) ? gc.top_pages : [];
+        const gaPages = Array.isArray(ga4.top_pages) ? ga4.top_pages : [];
+        const topPages = (useGc && gcPages.length) ? gcPages : gaPages;
+        const usStates = Array.isArray(ga4.us_states) ? ga4.us_states : [];
+        const utmChannels = Array.isArray(ga4.utm_channels) ? ga4.utm_channels : [];
+
+        const strategyObj = (dash.strategy && dash.strategy.channels) || {};
+        const chList = Array.isArray(dash.channels) ? dash.channels.filter(function (c) { return c.mode === "reel"; }) : [];
+
+        const headHtml =
+          '<div class="page-head">' +
+            '<div>' +
+              '<h1 class="page-title">Sức khỏe &amp; Traffic Website — coda</h1>' +
+              '<div class="page-meta">Cập nhật Studio: ' + esc(fmtTime(dash.generated_at)) +
+              ' · Health check: ' + esc(fmtTime(health.checked_at)) +
+              ' · GoatCounter (' + esc(gc.site || "") + '): ' + esc(gc.status || "unconfigured") +
+              ' · GA4: ' + esc(ga4.ga4_status || "unconfigured") + "</div>" +
+            "</div>" +
+            '<div class="controls-wrap">' +
+              '<button id="btn-filter-vn" type="button" class="filter-btn' + (state.filterVn ? " active" : "") + '">' +
+                (state.filterVn ? "Lọc VN / Operator: Bật (-" + vnPct + "%)" : "Lọc VN / Operator: Tắt") +
+              "</button>" +
+              periodButtonsHtml() +
+            "</div>" +
+          "</div>";
+
+        const sourceLabel = useGc ? ("GoatCounter (" + (gc.site || "") + ")") : "GA4 7 ngày";
+        const kpiHtml =
+          '<div class="kpi-grid">' +
+            renderKpi("Khách duy nhất (Visits)", fmtNum(visitsDisplay), sessionsDisplay + " lượt (" + sourceLabel + ")", "ok", true) +
+            renderKpi("Tổng lượt xem (PV)", fmtNum(viewsDisplay), rawViews > 0 ? sourceLabel : "Chờ GOATCOUNTER_API_TOKEN / GA4", "") +
+            renderKpi("Organic Search", organicPct + "%", fmtNum(organicSessions) + " lượt tìm kiếm", organicSessions > 0 ? "ok" : "") +
+            renderKpi("Tốc độ tải (TTFB)", homeEp ? (homeEp.latency_ms + " ms") : (avgLatency + " ms"), "HTTP " + (homeEp ? homeEp.status_code : 200) + " · TB " + avgLatency + " ms", okCount === endpoints.length ? "ok" : "bad") +
+            renderKpi("Bài viết chuẩn SEO", fmtNum(articles.length), "feed.xml & sitemap.xml", articles.length > 0 ? "ok" : "") +
+          "</div>";
+
+        // Daily chart
+        let dailyChartHtml = '<div class="empty-state">Chưa có chuỗi ngày từ GoatCounter / GA4 (cần GOATCOUNTER_API_TOKEN hoặc GA4_PROPERTY_ID).</div>';
+        if (dailySlice.length) {
+          const maxViews = Math.max.apply(null, dailySlice.map(function (d) { return Number(d.views || d.visits || d.sessions || 0); }).concat([1]));
+          dailyChartHtml = '<div class="bar-chart-scroll"><div class="bar-chart">' +
+            dailySlice.map(function (d) {
+              const v = Number(d.views || d.visits || d.sessions || 0);
+              const hPct = Math.max(4, Math.round((v / maxViews) * 100));
+              return '<div class="bar-col">' +
+                '<div class="bar-val num">' + fmtNum(v) + "</div>" +
+                '<div class="bar-track-v"><div class="bar-rect sky" style="height:' + hPct + '%"></div></div>' +
+                '<div class="bar-lbl num">' + esc(fmtShortDate(d.date)) + "</div>" +
+                "</div>";
+            }).join("") +
+            "</div></div>";
+        }
+
+        const channelsHtml = useGcRefs
+          ? renderHorizontalList(
+              gcReferrers.map(function (r) {
+                return { label: r.name || "(direct)", val: r.count, displayVal: fmtNum(r.count) + " lượt" };
+              }),
+              "",
+              "Chưa có dữ liệu Referrer từ GoatCounter."
+            )
+          : renderHorizontalList(
+              gaChannels.map(function (c) {
+                return { label: c.channel || "(other)", val: c.sessions, displayVal: fmtNum(c.sessions) + " phiên" };
+              }),
+              "",
+              "Chưa có dữ liệu nguồn truy cập (GoatCounter / GA4)."
+            );
+
+        const row1Html =
+          '<div class="charts-grid">' +
+            '<div class="panel">' +
+              '<div class="panel-head"><div class="panel-title-wrap"><h2>Traffic Website theo ngày</h2><span class="badge badge-sky">' + (useGc ? "GoatCounter" : "GA4") + '</span></div>' +
+              '<div class="chart-legend"><span><span class="legend-dot" style="background:var(--sky)"></span>Lượt xem</span></div></div>' +
+              dailyChartHtml +
+            "</div>" +
+            '<div class="panel">' +
+              '<div class="panel-head"><div class="panel-title-wrap"><h2>' + (useGcRefs ? "Nguồn Referrer (GoatCounter)" : "Nguồn truy cập (Kênh)") + '</h2><span class="badge badge-muted">7 ngày</span></div></div>' +
+              channelsHtml +
+            "</div>" +
+          "</div>";
+
+        const devicesHtml = renderHorizontalList(
+          devices.map(function (d) {
+            const val = d.count != null ? d.count : (d.sessions || 0);
+            return { label: d.device || "unknown", val: val, displayVal: fmtNum(val) + " lượt" };
+          }),
+          "purple",
+          "Chưa có dữ liệu thiết bị (GoatCounter / GA4)."
+        );
+
+        const countriesTotal = filteredCountries.reduce(function (a, c) {
+          return a + Number(c.count != null ? c.count : (c.sessions || 0));
+        }, 0);
+        const countriesHtml = renderHorizontalList(
+          filteredCountries.slice(0, 10).map(function (c) {
+            const val = Number(c.count != null ? c.count : (c.sessions || 0));
+            const pct = countriesTotal > 0 ? Math.round((val / countriesTotal) * 100) : 0;
+            return { label: c.country || "Unknown", val: val, displayVal: fmtNum(val) + " (" + pct + "%)" };
+          }),
+          "green",
+          "Chưa có dữ liệu quốc gia (GoatCounter / GA4)."
+        );
+
+        const row2Html =
+          '<div class="charts-grid even">' +
+            '<div class="panel"><div class="panel-head"><div class="panel-title-wrap"><h2>Thiết bị truy cập</h2><span class="badge badge-purple">' + (useGc && gcDevices.length ? "GoatCounter" : "GA4") + '</span></div></div>' + devicesHtml + "</div>" +
+            '<div class="panel"><div class="panel-head"><div class="panel-title-wrap"><h2>Vị trí địa lý (Top Quốc gia)</h2><span class="badge badge-ok">Top 10</span></div></div>' + countriesHtml + "</div>" +
+          "</div>";
+
+        // Row 3: Top Pages + Endpoint Health
+        let topPagesHtml = '<div class="empty-state">Chưa có dữ liệu Top trang đích (GoatCounter / GA4).</div>';
+        if (topPages.length) {
+          const isGcPages = useGc && gcPages.length > 0;
+          topPagesHtml =
+            '<div class="table-wrap desktop-table"><table><thead><tr><th>Đường dẫn</th><th class="th-right">Lượt xem</th><th class="th-right">' + (isGcPages ? "Tiêu đề" : "Phiên") + '</th></tr></thead><tbody>' +
+            topPages.map(function (p) {
+              const path = p.path || "/";
+              const fullUrl = "https://pickstylego.com" + (path.startsWith("/") ? path : "/" + path);
+              const thirdCol = isGcPages ? esc(p.title || "-") : fmtNum(p.sessions || 0);
+              return '<tr><td><a class="link-ext" href="' + esc(fullUrl) + '" target="_blank" rel="noopener">' + esc(path) + " ↗</a></td>" +
+                '<td class="td-right num">' + fmtNum(p.views) + "</td>" +
+                '<td class="td-right">' + thirdCol + "</td></tr>";
+            }).join("") +
+            "</tbody></table></div>" +
+            '<div class="m-card-list">' +
+            topPages.map(function (p) {
+              return '<div class="m-card"><div class="m-card-top"><span>' + esc(p.path || "/") + '</span></div>' +
+                '<div class="m-card-grid"><div><div class="m-card-k">Lượt xem</div><div class="m-card-v num">' + fmtNum(p.views) + '</div></div>' +
+                '<div><div class="m-card-k">' + (isGcPages ? "Tiêu đề" : "Phiên") + '</div><div class="m-card-v">' + (isGcPages ? esc(p.title || "-") : fmtNum(p.sessions || 0)) + "</div></div></div></div>";
+            }).join("") +
+            "</div>";
+        }
+
+        const seoPct = endpoints.length ? Math.round((okCount / endpoints.length) * 100) : 0;
+        const epRowsHtml = endpoints.map(function (ep) {
+          const shortName = (ep.url || "").replace("https://pickstylego.com", "") || "/";
+          const pill = ep.ok ? '<span class="badge badge-ok">ỔN ĐỊNH</span>' : '<span class="badge badge-bad">LỖI</span>';
+          return '<tr><td><a class="link-ext" href="' + esc(ep.url) + '" target="_blank" rel="noopener">' + esc(shortName) + " ↗</a></td>" +
+            "<td>" + pill + "</td>" +
+            '<td class="td-right num">HTTP ' + esc(ep.status_code) + " · " + esc(ep.latency_ms) + " ms</td></tr>";
+        }).join("");
+
+        const vqaRowHtml = vqa
+          ? ('<tr><td>Visual QA (Headless)</td><td>' +
+              (vqa.status === "pass" ? '<span class="badge badge-ok">PASS</span>' : '<span class="badge badge-bad">FAIL</span>') +
+              '</td><td class="td-right num">' + esc(vqa.pages_audited || 0) + " trang · " + esc(vqa.broken_images || 0) + " ảnh lỗi</td></tr>")
+          : "";
+
+        const healthTableHtml = endpoints.length
+          ? ('<div class="table-wrap desktop-table"><table><thead><tr><th>Hạng mục</th><th>Trạng thái</th><th class="th-right">Chi tiết</th></tr></thead><tbody>' +
+              epRowsHtml + vqaRowHtml + "</tbody></table></div>" +
+              '<div class="m-card-list">' +
+              endpoints.map(function (ep) {
+                const shortName = (ep.url || "").replace("https://pickstylego.com", "") || "/";
+                return '<div class="m-card"><div class="m-card-top"><span>' + esc(shortName) + "</span>" +
+                  (ep.ok ? '<span class="badge badge-ok">ỔN ĐỊNH</span>' : '<span class="badge badge-bad">LỖI</span>') +
+                  '</div><div class="m-card-grid"><div><div class="m-card-k">HTTP</div><div class="m-card-v num">' + esc(ep.status_code) + '</div></div>' +
+                  '<div><div class="m-card-k">Latency</div><div class="m-card-v num">' + esc(ep.latency_ms) + " ms</div></div></div></div>";
+              }).join("") + "</div>")
+          : '<div class="empty-state">Chưa có dữ liệu endpoint từ web_health.json.</div>';
+
+        const row3Html =
+          '<div class="charts-grid even">' +
+            '<div class="panel"><div class="panel-head"><div class="panel-title-wrap"><h2>Top Bài viết &amp; Trang đích</h2><span class="badge badge-sky">' + (useGc && gcPages.length ? "GoatCounter" : "GA4") + ' · 7 ngày</span></div></div>' + topPagesHtml + "</div>" +
+            '<div class="panel"><div class="panel-head"><div class="panel-title-wrap"><h2>Sức khỏe Kỹ thuật &amp; SEO</h2><span class="badge ' + (seoPct === 100 ? "badge-ok" : "badge-warn") + '">SEO ' + seoPct + '%</span></div></div>' + healthTableHtml + "</div>" +
+          "</div>";
+
+        // Full-width GA4 Quality & Conversions
+        let utmHtml = '<div class="empty-state">Chưa có dữ liệu nguồn UTM từ GA4.</div>';
+        if (utmChannels.length) {
+          utmHtml =
+            '<div class="table-wrap desktop-table"><table><thead><tr><th>Kênh / Nguồn UTM</th><th class="th-right">Phiên</th><th class="th-right">Engaged</th><th class="th-right">Lượt xem</th><th class="th-right">Đọc TB</th></tr></thead><tbody>' +
+            utmChannels.map(function (u) {
+              return "<tr><td><code>" + esc(u.source || "(direct)") + "</code></td>" +
+                '<td class="td-right num">' + fmtNum(u.sessions) + "</td>" +
+                '<td class="td-right num">' + fmtNum(u.engaged_sessions) + "</td>" +
+                '<td class="td-right num">' + fmtNum(u.views) + "</td>" +
+                '<td class="td-right num">' + esc(fmtDuration(u.avg_duration_sec)) + "</td></tr>";
+            }).join("") +
+            "</tbody></table></div>";
+        }
+
+        const ga4PanelHtml =
+          '<div class="panel">' +
+            '<div class="panel-head"><div class="panel-title-wrap"><h2>Chất lượng đọc &amp; Chuyển đổi (GA4)</h2>' +
+            '<span class="badge ' + (ga4.ga4_status === "ok" ? "badge-ok" : "badge-warn") + '">' +
+            (ga4.ga4_status === "ok" ? "Đang hoạt động (7 ngày)" : "Chờ kết nối GA4") + "</span></div></div>" +
+            '<div class="kpi-grid" style="margin-bottom:16px">' +
+              renderKpi("Engaged Sessions", fmtNum(ga4.engaged_sessions_7d || 0), "Phiên tương tác sâu", "ok") +
+              renderKpi("Thời gian đọc TB", fmtDuration(ga4.avg_session_duration_sec || 0), "Trung bình mỗi phiên", "") +
+              renderKpi("Tỷ lệ tương tác", (ga4.engagement_rate_pct || 0) + "%", "GA4 Engagement Rate", "") +
+              renderKpi("Click Promo / Shop", fmtNum(ga4.promo_clicks_7d || 0), "Sự kiện promo_click", "") +
+              renderKpi("Visual QA", vqa ? String(vqa.status || "N/A").toUpperCase() : "N/A", vqa ? (vqa.pages_audited + " trang · " + vqa.mobile_overflow_pages + " lỗi mobile") : "Chưa audit", vqa && vqa.status === "pass" ? "ok" : "warn") +
+            "</div>" +
+            utmHtml +
+          "</div>";
+
+        // US States + Strategy Loop
+        const usHtml = renderHorizontalList(
+          usStates.map(function (s) {
+            return { label: s.region || "(not set)", val: s.sessions, displayVal: fmtNum(s.sessions) + " phiên" };
+          }),
+          "",
+          "Chưa có dữ liệu bang Mỹ từ GA4."
+        );
+
+        const strategyRows = chList.map(function (c) {
+          const st = strategyObj[c.code] || {};
+          return "<tr><td><code>" + esc(c.code) + "</code></td><td>" + esc(c.name) + "</td>" +
+            "<td><span class=\"badge badge-sky\">" + esc(st.preferred_layout || c.preferred_layout || "-") + "</span></td>" +
+            "<td>" + esc(st.hook_style || "-") + "</td>" +
+            '<td class="td-right num">' + esc(Number(st.avg_retention_pct || 0).toFixed(1)) + "%</td></tr>";
+        }).join("");
+
+        const row4Html =
+          '<div class="charts-grid even">' +
+            '<div class="panel"><div class="panel-head"><div class="panel-title-wrap"><h2>Top Bang Mỹ (GA4 · 7 ngày)</h2><span class="badge badge-sky">' + usStates.length + ' bang</span></div></div>' + usHtml + "</div>" +
+            '<div class="panel"><div class="panel-head"><div class="panel-title-wrap"><h2>Vòng lặp Tối ưu Tự động (Strategy Loop)</h2><span class="badge badge-purple">2 ngày/lần</span></div></div>' +
+              '<div class="opt-meta-row"><span><strong>Ghi chú:</strong> ' + esc((dash.strategy && dash.strategy.global_notes) || "Baseline rotation") + "</span></div>" +
+              '<div class="table-wrap"><table><thead><tr><th>Mã</th><th>Kênh</th><th>Layout thắng</th><th>Hook</th><th class="th-right">Retention TB</th></tr></thead><tbody>' +
+              (strategyRows || '<tr><td colspan="5" class="empty-state">Chưa có cấu hình strategy.</td></tr>') +
+              "</tbody></table></div>" +
+            "</div>" +
+          "</div>";
+
+        return headHtml + kpiHtml + row1Html + row2Html + row3Html + ga4PanelHtml + row4Html;
+      }
+
+      function renderFbTab() {
+        const dash = state.dash || {};
+        const summary = dash.summary || {};
+        const channels = Array.isArray(dash.channels) ? dash.channels : [];
+        const ehd = state.ehd || dash.ehd_state || {};
+        const dailyStudio = Array.isArray(dash.daily_studio) ? dash.daily_studio : [];
+
+        const headHtml =
+          '<div class="page-head">' +
+            '<div>' +
+              '<h1 class="page-title">Báo cáo vận hành nhóm 6 Fanpage — coda</h1>' +
+              '<div class="page-meta">Cập nhật: ' + esc(fmtTime(dash.generated_at)) + " · Tự làm mới 3 lần/ngày</div>" +
+            "</div>" +
+            '<div class="controls-wrap">' + periodButtonsHtml() + "</div>" +
+          "</div>";
+
+        const kpiHtml =
+          '<div class="kpi-grid">' +
+            renderKpi("Reels đã đăng", fmtNum(summary.total_reels_posted || 0), "5 kênh Reels tự động", "ok", true) +
+            renderKpi("EHD Photo Posts", fmtNum(summary.total_photo_posts || 0), ehd.website_unlocked ? "Đã mở link Web" : "Clean Warmup (0 link)", ehd.website_unlocked ? "ok" : "warn") +
+            renderKpi("Pinterest Pins", fmtNum(summary.total_pins_posted || 0), "6–8 Pins/ngày", "") +
+            renderKpi("Bluesky Posts", fmtNum(summary.total_bluesky_posted || 0), "4–6 bài/ngày", "") +
+            renderKpi("Auto Replies", fmtNum(summary.total_replies_sent || 0), "Quét bình luận mỗi 4h", "") +
+          "</div>";
+
+        // Dual bar daily chart
+        const sliceDays = state.period === "7d" ? dailyStudio.slice(-7) : dailyStudio.slice(-14);
+        const maxDay = Math.max.apply(null, sliceDays.map(function (d) { return Math.max(Number(d.fb_posts || 0), Number(d.social_posts || 0)); }).concat([1]));
+        const dailyHtml = sliceDays.length
+          ? ('<div class="bar-chart-scroll"><div class="bar-chart">' +
+              sliceDays.map(function (d) {
+                const fb = Number(d.fb_posts || 0);
+                const soc = Number(d.social_posts || 0);
+                const fbH = fb > 0 ? Math.max(6, Math.round((fb / maxDay) * 100)) : 4;
+                const socH = soc > 0 ? Math.max(6, Math.round((soc / maxDay) * 100)) : 4;
+                return '<div class="bar-col">' +
+                  '<div class="bar-val num">' + (fb + soc) + "</div>" +
+                  '<div class="bar-pair">' +
+                    '<div class="bar-rect purple" style="height:' + fbH + '%" title="FB: ' + fb + '"></div>' +
+                    '<div class="bar-rect green" style="height:' + socH + '%" title="Social: ' + soc + '"></div>' +
+                  "</div>" +
+                  '<div class="bar-lbl num">' + esc(fmtShortDate(d.date)) + "</div>" +
+                  "</div>";
+              }).join("") +
+              "</div></div>")
+          : '<div class="empty-state">Chưa có lịch sử đăng bài theo ngày.</div>';
+
+        const fbAllocHtml = renderHorizontalList(
+          channels.map(function (c) {
+            return { label: c.name, val: c.posts_count || 0, displayVal: fmtNum(c.posts_count || 0) + " bài" };
+          }),
+          "purple",
+          "Chưa có dữ liệu kênh."
+        );
+
+        const chartsRowHtml =
+          '<div class="charts-grid">' +
+            '<div class="panel">' +
+              '<div class="panel-head"><div class="panel-title-wrap"><h2>Hoạt động đăng bài theo ngày</h2></div>' +
+              '<div class="chart-legend"><span><span class="legend-dot" style="background:var(--purple)"></span>6 Fanpage</span><span><span class="legend-dot" style="background:var(--green)"></span>Pinterest + Bluesky</span></div></div>' +
+              dailyHtml +
+            "</div>" +
+            '<div class="panel"><div class="panel-head"><div class="panel-title-wrap"><h2>Phân bổ theo 6 Fanpage</h2><span class="badge badge-purple">6 Pages</span></div></div>' + fbAllocHtml + "</div>" +
+          "</div>";
+
+        const tableRows = channels.map(function (ch, idx) {
+          let badge = '<span class="badge badge-ok">Active</span>';
+          if (ch.code === "ehd") {
+            badge = ehd.website_unlocked
+              ? '<span class="badge badge-ok">Unlocked (Day 7+)</span>'
+              : '<span class="badge badge-warn">Clean Warmup</span>';
+          }
+          return "<tr><td class=\"num\">" + (idx + 1) + "</td>" +
+            "<td><code>" + esc(ch.code) + "</code></td>" +
+            "<td><strong>" + esc(ch.name) + "</strong></td>" +
+            "<td>" + esc(ch.mode) + "</td>" +
+            "<td><code>" + esc(ch.voice || "-") + "</code></td>" +
+            '<td class="td-right num">' + fmtNum(ch.posts_count || 0) + "</td>" +
+            "<td><span class=\"badge badge-sky\">" + esc(ch.preferred_layout || "-") + "</span></td>" +
+            "<td>" + badge + "</td></tr>";
+        }).join("");
+
+        const mobileCards = channels.map(function (ch) {
+          let badge = '<span class="badge badge-ok">Active</span>';
+          if (ch.code === "ehd") {
+            badge = ehd.website_unlocked
+              ? '<span class="badge badge-ok">Unlocked</span>'
+              : '<span class="badge badge-warn">Clean Warmup</span>';
+          }
+          return '<div class="m-card"><div class="m-card-top"><span>' + esc(ch.name) + " (<code>" + esc(ch.code) + "</code>)</span>" + badge + "</div>" +
+            '<div class="m-card-grid cols-3">' +
+              '<div><div class="m-card-k">Chế độ</div><div class="m-card-v">' + esc(ch.mode) + "</div></div>" +
+              '<div><div class="m-card-k">Bài đăng</div><div class="m-card-v num">' + fmtNum(ch.posts_count || 0) + "</div></div>" +
+              '<div><div class="m-card-k">Layout</div><div class="m-card-v">' + esc(ch.preferred_layout || "-") + "</div></div>" +
+            "</div></div>";
+        }).join("");
+
+        const tablePanel =
+          '<div class="panel">' +
+            '<div class="panel-head"><div class="panel-title-wrap"><h2>Chi tiết 6 Fanpage &amp; Trạng thái Warmup</h2><span class="badge badge-muted">6 kênh</span></div></div>' +
+            '<div class="table-wrap desktop-table"><table><thead><tr><th>#</th><th>Mã</th><th>Tên Fanpage</th><th>Chế độ</th><th>Giọng đọc</th><th class="th-right">Bài đã đăng</th><th>Winning Layout</th><th>Trạng thái</th></tr></thead><tbody>' +
+            (tableRows || '<tr><td colspan="8" class="empty-state">Chưa có dữ liệu Fanpage.</td></tr>') +
+            "</tbody></table></div>" +
+            '<div class="m-card-list">' + mobileCards + "</div>" +
+          "</div>";
+
+        return headHtml + kpiHtml + chartsRowHtml + tablePanel;
+      }
+
+      function renderSocialTab() {
+        const dash = state.dash || {};
+        const summary = dash.summary || {};
+        const ehd = state.ehd || dash.ehd_state || {};
+        const news = state.news || {};
+        const articles = Array.isArray(news.articles) ? news.articles : [];
+        const dailyStudio = Array.isArray(dash.daily_studio) ? dash.daily_studio : [];
+        const recent = Array.isArray(dash.recent_activity) ? dash.recent_activity : [];
+
+        const filters = [
+          { id: "all", label: "Tất cả" },
+          { id: "pinterest", label: "Pinterest" },
+          { id: "bluesky", label: "Bluesky" },
+          { id: "facebook", label: "Facebook" }
+        ];
+
+        const headHtml =
+          '<div class="page-head">' +
+            '<div>' +
+              '<h1 class="page-title">Phân phối Đa kênh — Pinterest &amp; Bluesky</h1>' +
+              '<div class="page-meta">Cập nhật: ' + esc(fmtTime(dash.generated_at)) + " · Tự động kéo traffic về pickstylego.com</div>" +
+            "</div>" +
+            '<div class="controls-wrap"><div class="seg-group">' +
+              filters.map(function (f) {
+                return '<button type="button" class="seg-btn' + (state.socialFilter === f.id ? " active" : "") +
+                  '" data-sfilter="' + f.id + '">' + f.label + "</button>";
+              }).join("") +
+            "</div></div>" +
+          "</div>";
+
+        const kpiHtml =
+          '<div class="kpi-grid">' +
+            renderKpi("Pinterest Pins", fmtNum(summary.total_pins_posted || 0), "Thẻ Pin dọc 1000x1500", "ok", true) +
+            renderKpi("Bluesky Posts", fmtNum(summary.total_bluesky_posted || 0), "AT Protocol + link UTM", "") +
+            renderKpi("Auto Replies", fmtNum(summary.total_replies_sent || 0), "Bình luận tự động", "") +
+            renderKpi("EHD Warmup", ehd.website_unlocked ? "Unlocked" : "Warmup", "Posts: " + fmtNum(ehd.posts_count || 0), ehd.website_unlocked ? "ok" : "warn") +
+            renderKpi("Bài viết trên Web", fmtNum(articles.length), "Nguồn bài đầu vào", "ok") +
+          "</div>";
+
+        const sliceDays = dailyStudio.slice(-14);
+        const maxSoc = Math.max.apply(null, sliceDays.map(function (d) { return Number(d.social_posts || 0); }).concat([1]));
+        const socialChartHtml = sliceDays.length
+          ? ('<div class="bar-chart-scroll"><div class="bar-chart">' +
+              sliceDays.map(function (d) {
+                const v = Number(d.social_posts || 0);
+                const hPct = v > 0 ? Math.max(6, Math.round((v / maxSoc) * 100)) : 4;
+                return '<div class="bar-col">' +
+                  '<div class="bar-val num">' + fmtNum(v) + "</div>" +
+                  '<div class="bar-track-v"><div class="bar-rect rose" style="height:' + hPct + '%"></div></div>' +
+                  '<div class="bar-lbl num">' + esc(fmtShortDate(d.date)) + "</div>" +
+                  "</div>";
+              }).join("") +
+              "</div></div>")
+          : '<div class="empty-state">Chưa có dữ liệu đăng Social theo ngày.</div>';
+
+        const distHtml = renderHorizontalList(
+          [
+            { label: "Pinterest Pins", val: summary.total_pins_posted || 0, displayVal: fmtNum(summary.total_pins_posted || 0) },
+            { label: "Bluesky Posts", val: summary.total_bluesky_posted || 0, displayVal: fmtNum(summary.total_bluesky_posted || 0) },
+            { label: "Facebook Reels", val: summary.total_reels_posted || 0, displayVal: fmtNum(summary.total_reels_posted || 0) },
+            { label: "EHD Photo Posts", val: summary.total_photo_posts || 0, displayVal: fmtNum(summary.total_photo_posts || 0) }
+          ],
+          "rose",
+          "Chưa có lượt phân phối."
+        );
+
+        const chartsRow =
+          '<div class="charts-grid">' +
+            '<div class="panel"><div class="panel-head"><div class="panel-title-wrap"><h2>Lượt đăng Social theo ngày</h2><span class="badge badge-bad">14 ngày</span></div></div>' + socialChartHtml + "</div>" +
+            '<div class="panel"><div class="panel-head"><div class="panel-title-wrap"><h2>Phân bổ kênh phân phối</h2></div></div>' + distHtml + "</div>" +
+          "</div>";
+
+        const filteredRecent = state.socialFilter === "all"
+          ? recent
+          : recent.filter(function (r) { return r.platform === state.socialFilter; });
+
+        let recentHtml = '<div class="empty-state">Chưa có bài đăng nào được ghi nhận trong lịch sử phân phối.</div>';
+        if (filteredRecent.length) {
+          recentHtml =
+            '<div class="table-wrap desktop-table"><table><thead><tr><th>Nền tảng</th><th>Kênh</th><th>Tiêu đề / ID</th><th>Thời gian</th><th class="th-right">Liên kết</th></tr></thead><tbody>' +
+            filteredRecent.map(function (r) {
+              const platBadge = r.platform === "pinterest" ? "badge-bad" : (r.platform === "bluesky" ? "badge-sky" : "badge-purple");
+              const linkCell = r.url ? '<a class="link-ext" href="' + esc(r.url) + '" target="_blank" rel="noopener">Mở ↗</a>' : "-";
+              return '<tr><td><span class="badge ' + platBadge + '">' + esc(r.platform) + "</span></td>" +
+                "<td><code>" + esc(r.channel) + "</code></td>" +
+                "<td>" + esc(r.title) + "</td>" +
+                '<td class="num">' + esc(fmtTime(r.posted_at)) + "</td>" +
+                '<td class="td-right">' + linkCell + "</td></tr>";
+            }).join("") +
+            "</tbody></table></div>";
+        }
+
+        const tablePanel =
+          '<div class="panel"><div class="panel-head"><div class="panel-title-wrap"><h2>Lịch sử phân phối gần nhất</h2><span class="badge badge-muted">' +
+          filteredRecent.length + " mục</span></div></div>" + recentHtml + "</div>";
+
+        return headHtml + kpiHtml + chartsRow + tablePanel;
+      }
+
+      function renderMain() {
+        const main = document.getElementById("app-main");
+        if (!state.dash && !state.health) {
+          main.innerHTML = '<div class="panel"><div class="empty-state">Đang tải dữ liệu...</div></div>';
+          return;
+        }
+        if (state.tab === "web") {
+          main.innerHTML = renderWebTab();
+        } else if (state.tab === "social") {
+          main.innerHTML = renderSocialTab();
+        } else {
+          main.innerHTML = renderFbTab();
+        }
+
+        const vnBtn = document.getElementById("btn-filter-vn");
+        if (vnBtn) {
+          vnBtn.addEventListener("click", function () {
+            state.filterVn = !state.filterVn;
+            renderMain();
+          });
+        }
+        document.querySelectorAll("[data-period]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.period = btn.getAttribute("data-period");
+            renderMain();
+          });
+        });
+        document.querySelectorAll("[data-sfilter]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.socialFilter = btn.getAttribute("data-sfilter");
+            renderMain();
+          });
+        });
+      }
+
+      async function fetchJson(url) {
+        const sep = url.indexOf("?") >= 0 ? "&" : "?";
+        const res = await fetch(url + sep + "v=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      }
+
+      async function init() {
+        setTab(getTabFromHash(), false);
+        const [dashRes, healthRes, ehdRes, newsRes] = await Promise.allSettled([
+          fetchJson(RAW_STUDIO_BASE + "/dashboard_data.json"),
+          fetchJson(RAW_STUDIO_BASE + "/web_health.json"),
+          fetchJson(RAW_STUDIO_BASE + "/ehd_state.json"),
+          fetchJson(LIVE_NEWS_URL).catch(function () { return fetchJson(RAW_WEB_NEWS); })
+        ]);
+
+        state.dash = dashRes.status === "fulfilled" ? dashRes.value : {};
+        state.health = healthRes.status === "fulfilled" ? healthRes.value : {};
+        state.ehd = ehdRes.status === "fulfilled" ? ehdRes.value : (state.dash.ehd_state || {});
+        state.news = newsRes.status === "fulfilled" ? newsRes.value : { articles: [] };
+
+        renderOpsBar();
+        renderMain();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

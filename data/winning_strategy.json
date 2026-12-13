@@ -1,4 +1,53 @@
 {
-  "updated_at": "",
-  "channels": {}
+  "updated_at": "2026-12-13T19:54:33Z",
+  "channels": {
+    "coda": {
+      "preferred_layout": "split_headline",
+      "hook_style": "question",
+      "best_hours_utc": [
+        14,
+        18,
+        22,
+        2
+      ],
+      "winning_topics": [],
+      "avg_retention_pct": 0.0
+    },
+    "runway": {
+      "preferred_layout": "split_headline",
+      "hook_style": "question",
+      "best_hours_utc": [
+        14,
+        18,
+        22,
+        2
+      ],
+      "winning_topics": [],
+      "avg_retention_pct": 0.0
+    },
+    "beauty": {
+      "preferred_layout": "split_headline",
+      "hook_style": "question",
+      "best_hours_utc": [
+        14,
+        18,
+        22,
+        2
+      ],
+      "winning_topics": [],
+      "avg_retention_pct": 0.0
+    },
+    "style": {
+      "preferred_layout": "split_headline",
+      "hook_style": "question",
+      "best_hours_utc": [
+        14,
+        18,
+        22,
+        2
+      ],
+      "winning_topics": [],
+      "avg_retention_pct": 0.0
+    }
+  }
 }

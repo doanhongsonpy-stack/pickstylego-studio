@@ -18,6 +18,7 @@ from composio_fb import (
 )
 from composio_ig import ComposioInstagramClient
 from composio_tiktok import ComposioTikTokClient
+from composio_youtube import ComposioYouTubeClient
 from config import (
     CHANNELS_JSON,
     NEWS_FEED_JSON_URL,
@@ -76,6 +77,11 @@ def _resolve_tiktok_account(ch: Dict[str, Any]) -> str:
     return os.environ.get(env_name, "").strip() if env_name else ""
 
 
+def _resolve_youtube_account(ch: Dict[str, Any]) -> str:
+    env_name = ch.get("youtube_account_env", "")
+    return os.environ.get(env_name, "").strip() if env_name else ""
+
+
 def _build_ig_caption(post_caption: str) -> str:
     clean = re.sub(r"https?://\S+", "", post_caption or "").strip()
     clean = re.sub(r"[ \t]+\n", "\n", clean)
@@ -123,6 +129,7 @@ def run_reels_pipeline(max_channels_per_run: int | None = None) -> int:
     fb = ComposioFacebookClient()
     ig = ComposioInstagramClient(fb)
     tt = ComposioTikTokClient(fb)
+    yt = ComposioYouTubeClient(fb)
     if not gemini.has_keys():
         print("[auto_pipeline] Missing Gemini API keys; aborting.")
         return 0
@@ -137,6 +144,7 @@ def run_reels_pipeline(max_channels_per_run: int | None = None) -> int:
     today_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     ig_max_per_day = int(os.environ.get("IG_MAX_POSTS_PER_DAY", "2"))
     tt_max_per_day = int(os.environ.get("TIKTOK_MAX_POSTS_PER_DAY", "2"))
+    yt_max_per_day = int(os.environ.get("YT_MAX_POSTS_PER_DAY", "2"))
 
     for idx, ch in enumerate(reel_channels):
         if posted_count >= max_channels_per_run:
@@ -146,10 +154,12 @@ def run_reels_pipeline(max_channels_per_run: int | None = None) -> int:
         page_id = _resolve_page_id(ch)
         ig_account = _resolve_ig_account(ch)
         tiktok_account = _resolve_tiktok_account(ch)
-        if not page_id and not ig_account and not tiktok_account:
+        youtube_account = _resolve_youtube_account(ch)
+        if not page_id and not ig_account and not tiktok_account and not youtube_account:
             print(
                 f"[auto_pipeline] Skipping {code}: missing {ch.get('page_id_env')}, "
-                f"{ch.get('ig_account_env')}, and {ch.get('tiktok_account_env')} env vars."
+                f"{ch.get('ig_account_env')}, {ch.get('tiktok_account_env')}, "
+                f"and {ch.get('youtube_account_env')} env vars."
             )
             continue
 
@@ -167,12 +177,21 @@ def run_reels_pipeline(max_channels_per_run: int | None = None) -> int:
             and h.get("tiktok_publish_id")
             and str(h.get("posted_at") or "").startswith(today_utc)
         )
+        yt_posted_today = sum(
+            1
+            for h in history
+            if h.get("channel") == code
+            and h.get("youtube_video_id")
+            and str(h.get("posted_at") or "").startswith(today_utc)
+        )
         can_post_ig = bool(ig.is_configured() and ig_account and ig_posted_today < ig_max_per_day)
         can_post_tt = bool(tt.is_configured() and tiktok_account and tt_posted_today < tt_max_per_day)
-        if not (fb.is_configured() and page_id) and not can_post_ig and not can_post_tt:
+        can_post_yt = bool(yt.is_configured() and youtube_account and yt_posted_today < yt_max_per_day)
+        if not (fb.is_configured() and page_id) and not can_post_ig and not can_post_tt and not can_post_yt:
             print(
-                f"[auto_pipeline] Skipping {code}: FB not configured and IG/TikTok daily warmup caps reached "
-                f"(IG {ig_posted_today}/{ig_max_per_day}, TT {tt_posted_today}/{tt_max_per_day})."
+                f"[auto_pipeline] Skipping {code}: FB not configured and IG/TikTok/YT daily warmup caps reached "
+                f"(IG {ig_posted_today}/{ig_max_per_day}, TT {tt_posted_today}/{tt_max_per_day}, "
+                f"YT {yt_posted_today}/{yt_max_per_day})."
             )
             continue
 
@@ -248,6 +267,8 @@ Return strictly JSON:
             ig_permalink = ""
             tiktok_publish_id = ""
             tiktok_status = ""
+            youtube_video_id = ""
+            youtube_url = ""
             if fb.is_configured() and page_id:
                 upload_res = fb.upload_reel(
                     page_id,
@@ -317,6 +338,41 @@ Return strictly JSON:
                 except Exception as tt_exc:
                     print(f"[auto_pipeline] TikTok cross-post warning for {code}: {tt_exc}")
 
+            if can_post_yt and Path(reel_mp4).is_file():
+                try:
+                    yt_utm_url = build_utm_article_url(
+                        candidate["url"], f"yt_{code}", f"short_{job_id}"
+                    )
+                    yt_title = f"{script_data['hook_text']} #Shorts"
+                    yt_desc = (
+                        f"{script_data['post_caption']}\n\n"
+                        f"Read the full editorial & shop guide: {yt_utm_url}\n\n"
+                        "#Shorts #Fashion #PickStyleGo"
+                    )
+                    yt_tags = [
+                        "fashion",
+                        "style",
+                        "luxury",
+                        "pickstylego",
+                        "shorts",
+                        str(candidate.get("category", "fashion")),
+                    ]
+                    yt_res = yt.publish_local_short(
+                        youtube_account,
+                        reel_mp4,
+                        yt_title,
+                        yt_desc,
+                        tags=yt_tags,
+                    )
+                    youtube_video_id = str(yt_res.get("video_id") or "")
+                    youtube_url = str(yt_res.get("url") or "")
+                    print(
+                        f"[auto_pipeline] Cross-posted YouTube Shorts {code} ({youtube_account}): "
+                        f"id={youtube_video_id} url={youtube_url}"
+                    )
+                except Exception as yt_exc:
+                    print(f"[auto_pipeline] YouTube Shorts warning for {code}: {yt_exc}")
+
             now_dt = datetime.now(timezone.utc)
             history.append(
                 {
@@ -335,6 +391,8 @@ Return strictly JSON:
                     "ig_permalink": ig_permalink,
                     "tiktok_publish_id": tiktok_publish_id,
                     "tiktok_status": tiktok_status,
+                    "youtube_video_id": youtube_video_id,
+                    "youtube_url": youtube_url,
                     "posted_at": now_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
                 }
             )

@@ -12,6 +12,7 @@
       "page_id_env": "FB_PAGE_ID_PSG",
       "ig_account_env": "COMPOSIO_IG_ACCOUNT_PSG",
       "tiktok_account_env": "COMPOSIO_TIKTOK_ACCOUNT_PSG",
+      "youtube_account_env": "COMPOSIO_YOUTUBE_ACCOUNT_PSG",
       "utm_source": "fb_reel_psg",
       "enabled": true
     },
@@ -25,6 +26,7 @@
       "page_id_env": "FB_PAGE_ID_RUNWAY",
       "ig_account_env": "COMPOSIO_IG_ACCOUNT_RUNWAY",
       "tiktok_account_env": "COMPOSIO_TIKTOK_ACCOUNT_RUNWAY",
+      "youtube_account_env": "COMPOSIO_YOUTUBE_ACCOUNT_RUNWAY",
       "utm_source": "fb_reel_runway",
       "enabled": true
     },
@@ -38,6 +40,7 @@
       "page_id_env": "FB_PAGE_ID_BEAUTY",
       "ig_account_env": "COMPOSIO_IG_ACCOUNT_BEAUTY",
       "tiktok_account_env": "COMPOSIO_TIKTOK_ACCOUNT_BEAUTY",
+      "youtube_account_env": "COMPOSIO_YOUTUBE_ACCOUNT_BEAUTY",
       "utm_source": "fb_reel_beauty",
       "enabled": true
     },
@@ -51,6 +54,7 @@
       "page_id_env": "FB_PAGE_ID_STYLE",
       "ig_account_env": "COMPOSIO_IG_ACCOUNT_STYLE",
       "tiktok_account_env": "COMPOSIO_TIKTOK_ACCOUNT_STYLE",
+      "youtube_account_env": "COMPOSIO_YOUTUBE_ACCOUNT_STYLE",
       "utm_source": "fb_reel_style",
       "enabled": true
     },
@@ -64,6 +68,7 @@
       "page_id_env": "FB_PAGE_ID_SHOP",
       "ig_account_env": "COMPOSIO_IG_ACCOUNT_SHOP",
       "tiktok_account_env": "COMPOSIO_TIKTOK_ACCOUNT_SHOP",
+      "youtube_account_env": "COMPOSIO_YOUTUBE_ACCOUNT_SHOP",
       "utm_source": "fb_reel_shop",
       "enabled": false
     },

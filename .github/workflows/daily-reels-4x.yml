@@ -59,6 +59,7 @@ jobs:
           MAX_CHANNELS_PER_RUN: ${{ github.event.inputs.max_channels || '4' }}
           IG_MAX_POSTS_PER_DAY: ${{ vars.IG_MAX_POSTS_PER_DAY || '2' }}
           TIKTOK_MAX_POSTS_PER_DAY: ${{ vars.TIKTOK_MAX_POSTS_PER_DAY || '2' }}
+          YT_MAX_POSTS_PER_DAY: ${{ vars.YT_MAX_POSTS_PER_DAY || '2' }}
           FB_PAGE_ID_PSG: ${{ secrets.FB_PAGE_ID_PSG }}
           FB_PAGE_ID_RUNWAY: ${{ secrets.FB_PAGE_ID_RUNWAY }}
           FB_PAGE_ID_BEAUTY: ${{ secrets.FB_PAGE_ID_BEAUTY }}
@@ -74,6 +75,11 @@ jobs:
           COMPOSIO_TIKTOK_ACCOUNT_BEAUTY: ${{ secrets.COMPOSIO_TIKTOK_ACCOUNT_BEAUTY }}
           COMPOSIO_TIKTOK_ACCOUNT_STYLE: ${{ secrets.COMPOSIO_TIKTOK_ACCOUNT_STYLE }}
           COMPOSIO_TIKTOK_ACCOUNT_SHOP: ${{ secrets.COMPOSIO_TIKTOK_ACCOUNT_SHOP }}
+          COMPOSIO_YOUTUBE_ACCOUNT_PSG: ${{ secrets.COMPOSIO_YOUTUBE_ACCOUNT_PSG }}
+          COMPOSIO_YOUTUBE_ACCOUNT_RUNWAY: ${{ secrets.COMPOSIO_YOUTUBE_ACCOUNT_RUNWAY }}
+          COMPOSIO_YOUTUBE_ACCOUNT_BEAUTY: ${{ secrets.COMPOSIO_YOUTUBE_ACCOUNT_BEAUTY }}
+          COMPOSIO_YOUTUBE_ACCOUNT_STYLE: ${{ secrets.COMPOSIO_YOUTUBE_ACCOUNT_STYLE }}
+          COMPOSIO_YOUTUBE_ACCOUNT_SHOP: ${{ secrets.COMPOSIO_YOUTUBE_ACCOUNT_SHOP }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           NEWS_FEED_JSON_URL: https://pickstylego.com/data/news.json

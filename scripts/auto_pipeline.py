@@ -33,9 +33,28 @@ from tts_kokoro import synthesize_voiceover
 
 
 def _fetch_latest_news() -> List[Dict[str, Any]]:
-    resp = requests.get(NEWS_FEED_JSON_URL, timeout=20)
-    resp.raise_for_status()
-    return resp.json().get("articles", [])
+    fallback_url = os.environ.get(
+        "NEWS_FEED_FALLBACK_URL",
+        "https://raw.githubusercontent.com/doanhongsonpy-stack/pickstylego-web/main/data/news.json",
+    ).strip()
+    urls = [u for u in (NEWS_FEED_JSON_URL, fallback_url) if u]
+    last_exc: Optional[Exception] = None
+    for url in urls:
+        try:
+            resp = requests.get(url, timeout=20)
+            resp.raise_for_status()
+            data = resp.json()
+            articles = data.get("articles", [])
+            if isinstance(articles, list):
+                if url != NEWS_FEED_JSON_URL:
+                    print(f"[auto_pipeline] Used fallback news feed: {url}")
+                return articles
+        except Exception as exc:
+            last_exc = exc
+            print(f"[auto_pipeline] Feed fetch warning ({url}): {exc}")
+    if last_exc:
+        raise last_exc
+    return []
 
 
 def _resolve_page_id(ch: Dict[str, Any]) -> str:

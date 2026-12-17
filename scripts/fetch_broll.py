@@ -3,12 +3,57 @@
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 from typing import List
 
 import requests
 
 from config import TMP_DIR
+
+OFF_NICHE_BLOCKLIST = {
+    "dog", "dogs", "cat", "cats", "pet", "pets", "puppy", "puppies",
+    "kitten", "kittens", "animal", "animals", "bird", "birds", "fish",
+    "horse", "horses", "cow", "cows", "vet", "veterinary",
+    "cleaning", "kitchen", "cooking", "food", "recipe",
+    "car", "cars", "truck", "trucks", "traffic", "construction",
+    "gaming", "football", "soccer", "basketball",
+    "baby", "toddler", "hospital", "medical", "dentist",
+    "office", "laptop", "coding", "crypto", "farming", "tractor",
+}
+
+CATEGORY_ANCHOR_KEYWORDS = {
+    "beauty": "skincare",
+    "runway": "runway fashion",
+    "shopping": "luxury fashion",
+    "style": "fashion style",
+    "culture": "art fashion",
+    "fashion": "fashion",
+}
+
+FASHION_ANCHOR_WORDS = {
+    "fashion", "style", "beauty", "skincare", "makeup", "perfume",
+    "runway", "couture", "model", "outfit", "dress", "bag", "handbag",
+    "jewelry", "editorial", "luxury", "art", "museum", "gallery", "chic",
+}
+
+
+def _is_on_niche_hit(text_blob: str) -> bool:
+    """Return False if any word token matches OFF_NICHE_BLOCKLIST (word-level avoids blocking 'catwalk')."""
+    tokens = set(re.findall(r"[a-z]+", (text_blob or "").lower()))
+    return not bool(tokens & OFF_NICHE_BLOCKLIST)
+
+
+def _sanitize_query(query: str, category: str) -> str:
+    """Strip off-niche words from B-roll query and ensure a category anchor keyword is present."""
+    raw_tokens = re.findall(r"[a-zA-Z0-9-]+", (query or "").strip())
+    kept = [t for t in raw_tokens if t.lower() not in OFF_NICHE_BLOCKLIST]
+    lower_kept = {t.lower() for t in kept}
+    anchor = CATEGORY_ANCHOR_KEYWORDS.get(category, "fashion")
+    if not (lower_kept & FASHION_ANCHOR_WORDS):
+        kept.extend(anchor.split())
+    return " ".join(kept).strip() or anchor
+
 
 CATEGORY_FALLBACK_QUERIES = {
     "fashion": ["luxury fashion editorial model", "paris street style coat", "designer handbag trench coat"],
@@ -35,6 +80,8 @@ def _search_pexels_videos(query: str, count: int = 3) -> List[str]:
         urls: List[str] = []
         seen: set[str] = set()
         for vid in resp.json().get("videos", []):
+            if not _is_on_niche_hit(str(vid.get("url") or "")):
+                continue
             files = sorted(
                 vid.get("video_files", []),
                 key=lambda f: abs((f.get("height") or 0) - 1920),
@@ -70,6 +117,9 @@ def _search_pixabay_videos(query: str, count: int = 3) -> List[str]:
             ),
         )
         for hit in hits:
+            hit_meta = f"{hit.get('tags', '')} {hit.get('pageURL', '')}"
+            if not _is_on_niche_hit(hit_meta):
+                continue
             vids = hit.get("videos", {})
             # Prefer Full HD (large) first to avoid blurry upscaling on 1080x1920 Reels
             mp4 = next(
@@ -91,7 +141,8 @@ def _search_pixabay_videos(query: str, count: int = 3) -> List[str]:
 
 
 def _gather_unique_urls(query: str, target_count: int, category: str) -> List[str]:
-    queries = [query] + CATEGORY_FALLBACK_QUERIES.get(category, CATEGORY_FALLBACK_QUERIES["fashion"])
+    safe_query = _sanitize_query(query, category)
+    queries = [safe_query] + CATEGORY_FALLBACK_QUERIES.get(category, CATEGORY_FALLBACK_QUERIES["fashion"])
     urls: List[str] = []
     seen: set[str] = set()
 

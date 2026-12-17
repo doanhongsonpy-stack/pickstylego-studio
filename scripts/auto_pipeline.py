@@ -96,11 +96,17 @@ def _pick_candidate_article(
     posted_keys: set[tuple[Any, Any]],
     code: str,
     winning_topics: List[str],
+    posted_today_articles: set[str] | None = None,
 ) -> Optional[Dict[str, Any]]:
+    blocked_today = posted_today_articles or set()
+    allowed_norm = {str(c).strip().lower() for c in allowed_cats}
     fresh = [
         a
         for a in articles
-        if a.get("category") in allowed_cats and (code, a.get("id")) not in posted_keys
+        if str(a.get("category") or "").strip().lower() in allowed_norm
+        and str(a.get("url") or "").startswith("https://pickstylego.com/")
+        and (code, a.get("id")) not in posted_keys
+        and a.get("id") not in blocked_today
     ]
     if not fresh:
         return None
@@ -142,6 +148,11 @@ def run_reels_pipeline(max_channels_per_run: int | None = None) -> int:
     reel_channels = [c for c in channels_cfg if c.get("enabled") and c.get("mode") == "reel"]
     posted_count = 0
     today_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    posted_today_articles: set[str] = {
+        str(h.get("article_id"))
+        for h in history
+        if h.get("article_id") and str(h.get("posted_at") or "").startswith(today_utc)
+    }
     ig_max_per_day = int(os.environ.get("IG_MAX_POSTS_PER_DAY", "2"))
     tt_max_per_day = int(os.environ.get("TIKTOK_MAX_POSTS_PER_DAY", "2"))
     yt_max_per_day = int(os.environ.get("YT_MAX_POSTS_PER_DAY", "2"))
@@ -200,11 +211,25 @@ def run_reels_pipeline(max_channels_per_run: int | None = None) -> int:
         hook_style = ch_strat.get("hook_style", "question")
         winning_topics = ch_strat.get("winning_topics", [])
 
-        allowed_cats = set(ch.get("categories", ["fashion", "style"]))
-        candidate = _pick_candidate_article(articles, allowed_cats, posted_keys, code, winning_topics)
+        allowed_cats = {str(c).strip().lower() for c in ch.get("categories", ["fashion", "style"])}
+        candidate = _pick_candidate_article(
+            articles,
+            allowed_cats,
+            posted_keys,
+            code,
+            winning_topics,
+            posted_today_articles=posted_today_articles,
+        )
         if not candidate:
             print(f"[auto_pipeline] No unposted article left for {code}.")
             continue
+        cand_cat = str(candidate.get("category") or "").strip().lower()
+        cand_url = str(candidate.get("url") or "")
+        if cand_cat not in allowed_cats or not cand_url.startswith("https://pickstylego.com/"):
+            raise RuntimeError(
+                f"Niche/domain guard blocked {candidate.get('id')} for channel {code}: "
+                f"cat={cand_cat}, url={cand_url}"
+            )
 
         prompt = f"""Create a chic 35-second luxury fashion Reel script for "{ch['name']}" ({ch['niche']}), styled like ELLE and Vogue editorial video dispatches.
 Hook style: {hook_style}
@@ -258,6 +283,11 @@ Return strictly JSON:
                 voiceover_script=script_data.get("voiceover_script", ""),
                 channel_code=code,
             )
+
+            if not Path(reel_mp4).name.startswith(f"{code}-"):
+                raise RuntimeError(
+                    f"Channel isolation guard blocked upload: {Path(reel_mp4).name} does not match '{code}-'"
+                )
 
             post_id = ""
             video_id = ""
@@ -397,6 +427,7 @@ Return strictly JSON:
                 }
             )
             posted_keys.add((code, candidate["id"]))
+            posted_today_articles.add(str(candidate["id"]))
             posted_count += 1
         except Exception as exc:
             print(f"[auto_pipeline] Channel {code} failed: {exc}")

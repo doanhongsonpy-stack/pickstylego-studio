@@ -13,6 +13,7 @@ from urllib.parse import urlencode
 import requests
 from PIL import Image, ImageDraw, ImageFont
 
+from composio_fb import ComposioFacebookClient
 from config import (
     FONTS_DIR,
     NEWS_FEED_JSON_URL,
@@ -23,9 +24,23 @@ from config import (
 from gemini_client import GeminiClient
 
 # PickStyleGo Monochrome Luxury Palette
-NAVY = (0, 0, 0)           # #000000
+NAVY = (0, 0, 0)              # #000000
 TERRACOTTA = (196, 168, 114)  # #C4A872
-CREAM = (255, 255, 255)    # #FFFFFF
+CREAM = (255, 255, 255)       # #FFFFFF
+
+DEFAULT_NEWS_FALLBACK_URL = (
+    "https://raw.githubusercontent.com/doanhongsonpy-stack/pickstylego-web/main/data/news.json"
+)
+RAW_WEB_BASE_URL = "https://raw.githubusercontent.com/doanhongsonpy-stack/pickstylego-web/main/"
+
+CATEGORY_BADGES: Dict[str, tuple[str, tuple[int, int, int]]] = {
+    "beauty": ("BEAUTY & SKINCARE", TERRACOTTA),
+    "shopping": ("SHOP THE EDIT", TERRACOTTA),
+    "runway": ("RUNWAY", NAVY),
+    "culture": ("CULTURE", NAVY),
+    "style": ("STYLE GUIDE", NAVY),
+    "fashion": ("FASHION & BAGS", NAVY),
+}
 
 FONT_CANDIDATES: Dict[str, List[str]] = {
     "serif": [
@@ -107,8 +122,8 @@ def _build_pin_card_bytes(photo_bytes: bytes, title: str, category: str) -> byte
     draw.rectangle([(0, 872), (1000, 1500)], fill=CREAM)
 
     badge_font = _load_font("sans", 30)
-    badge_txt = "PETS & VET CARE" if category == "pet" else "HOME & LIVING"
-    badge_color = NAVY if category == "pet" else TERRACOTTA
+    cat_key = (category or "fashion").strip().lower()
+    badge_txt, badge_color = CATEGORY_BADGES.get(cat_key, ("FASHION & BAGS", NAVY))
     b_box = draw.textbbox((0, 0), badge_txt, font=badge_font)
     pill_w = (b_box[2] - b_box[0]) + 48
     pill_h = 54
@@ -145,15 +160,56 @@ def _build_pin_card_bytes(photo_bytes: bytes, title: str, category: str) -> byte
     return buf.getvalue()
 
 
+def _fetch_articles() -> List[Dict[str, Any]]:
+    """Fetch articles from NEWS_FEED_JSON_URL with GitHub raw fallback before DNS cutover."""
+    fallback_url = os.environ.get("NEWS_FEED_FALLBACK_URL", DEFAULT_NEWS_FALLBACK_URL).strip()
+    urls = [u for u in (NEWS_FEED_JSON_URL, fallback_url) if u]
+    for url in dict.fromkeys(urls):
+        try:
+            resp = requests.get(url, timeout=20)
+            if not resp.ok:
+                continue
+            data = resp.json()
+            articles = data.get("articles", [])
+            if isinstance(articles, list) and articles:
+                return articles
+        except Exception as exc:
+            print(f"[publish_pinterest] Feed fetch warning ({url}): {exc}")
+    return []
+
+
+def _download_image_bytes(image_url: str) -> bytes:
+    """Download hero image with GitHub raw fallback for pickstylego.com URLs."""
+    candidates = [image_url]
+    if image_url.startswith("https://pickstylego.com/"):
+        candidates.append(
+            image_url.replace("https://pickstylego.com/", RAW_WEB_BASE_URL, 1)
+        )
+    last_err: Exception | None = None
+    for candidate in candidates:
+        try:
+            resp = requests.get(candidate, timeout=20)
+            resp.raise_for_status()
+            if resp.content:
+                return resp.content
+        except Exception as exc:
+            last_err = exc
+    raise RuntimeError(f"Failed to download Pin image from {image_url}: {last_err}")
+
+
 def _build_pin_card_base64(image_url: str, title: str, category: str) -> str:
     """Download hero image and encode 1000x1500 vertical Pin card as base64."""
-    resp = requests.get(image_url, timeout=20)
-    resp.raise_for_status()
-    return base64.b64encode(_build_pin_card_bytes(resp.content, title, category)).decode("ascii")
+    img_bytes = _download_image_bytes(image_url)
+    return base64.b64encode(_build_pin_card_bytes(img_bytes, title, category)).decode("ascii")
 
 
 def publish_daily_pins(target_pins: int = 7) -> int:
+    target_pins = int(os.environ.get("PINTEREST_TARGET_PINS", str(target_pins)))
+    composio_account = os.environ.get("COMPOSIO_PINTEREST_ACCOUNT", "").strip()
+    composio_client = ComposioFacebookClient()
+    use_composio = bool(composio_account and composio_client.is_configured())
     token = os.environ.get("PINTEREST_ACCESS_TOKEN", "").strip()
+
     board_fashion = (
         os.environ.get("PINTEREST_BOARD_ID_FASHION", "").strip()
         or os.environ.get("PINTEREST_BOARD_ID_PET", "").strip()
@@ -162,15 +218,20 @@ def publish_daily_pins(target_pins: int = 7) -> int:
         os.environ.get("PINTEREST_BOARD_ID_BEAUTY", "").strip()
         or os.environ.get("PINTEREST_BOARD_ID_HOME", "").strip()
     )
-    if not token or (not board_fashion and not board_beauty):
-        print("[publish_pinterest] Missing PINTEREST_ACCESS_TOKEN or board IDs; skipping.")
+    if (not use_composio and not token) or (not board_fashion and not board_beauty):
+        print(
+            "[publish_pinterest] Missing Composio/Pinterest credentials or board IDs; skipping."
+        )
         return 0
 
     posted: List[Dict[str, Any]] = load_json(PINTEREST_POSTED_JSON, [])
     posted_ids = {p.get("article_id") for p in posted}
-    articles = requests.get(NEWS_FEED_JSON_URL, timeout=20).json().get("articles", [])
-    gemini = GeminiClient()
+    articles = _fetch_articles()
+    if not articles:
+        print("[publish_pinterest] No articles fetched from primary or fallback feed.")
+        return 0
 
+    gemini = GeminiClient()
     created = 0
     for art in articles:
         if created >= target_pins:
@@ -178,11 +239,8 @@ def publish_daily_pins(target_pins: int = 7) -> int:
         if art.get("id") in posted_ids:
             continue
 
-        cat = art.get("category", "fashion")
-        if cat == "beauty":
-            board_id = board_beauty or board_fashion
-        else:
-            board_id = board_fashion or board_beauty
+        cat = str(art.get("category") or "fashion").strip().lower()
+        board_id = (board_beauty or board_fashion) if cat == "beauty" else (board_fashion or board_beauty)
         if not board_id:
             continue
 
@@ -201,41 +259,62 @@ def publish_daily_pins(target_pins: int = 7) -> int:
             except Exception:
                 pass
 
-        utm_link = f"{art['url']}?{urlencode({'utm_source': 'pinterest', 'utm_medium': 'pin', 'utm_campaign': cat})}"
-        img_b64 = _build_pin_card_base64(art["image_url"], art["title"], cat)
+        sep = "&" if "?" in art["url"] else "?"
+        utm_qs = urlencode({"utm_source": "pinterest", "utm_medium": "pin", "utm_campaign": cat})
+        utm_link = f"{art['url']}{sep}{utm_qs}"
 
-        resp = requests.post(
-            "https://api.pinterest.com/v5/pins",
-            headers={
-                "Authorization": f"Bearer {token}",
-                "Content-Type": "application/json",
-            },
-            json={
+        try:
+            img_b64 = _build_pin_card_base64(art["image_url"], art["title"], cat)
+            pin_payload: Dict[str, Any] = {
                 "board_id": board_id,
                 "title": art["title"][:100],
-                "description": seo_desc,
+                "description": seo_desc[:800],
+                "alt_text": art["title"][:500],
                 "link": utm_link,
                 "media_source": {
                     "source_type": "image_base64",
                     "content_type": "image/jpeg",
                     "data": img_b64,
                 },
-            },
-            timeout=30,
-        )
-        if resp.ok:
+            }
+
+            pin_id = ""
+            if use_composio:
+                res_data = composio_client.execute_action(
+                    "PINTEREST_CREATE_PIN",
+                    pin_payload,
+                    account=composio_account,
+                )
+                pin_id = str(res_data.get("id") or res_data.get("pin_id") or "")
+            else:
+                resp = requests.post(
+                    "https://api.pinterest.com/v5/pins",
+                    headers={
+                        "Authorization": f"Bearer {token}",
+                        "Content-Type": "application/json",
+                    },
+                    json=pin_payload,
+                    timeout=30,
+                )
+                if not resp.ok:
+                    print(f"[publish_pinterest] API error {resp.status_code}: {resp.text[:200]}")
+                    continue
+                pin_id = str(resp.json().get("id", ""))
+
             posted.append(
                 {
                     "article_id": art["id"],
-                    "pin_id": resp.json().get("id", ""),
+                    "pin_id": pin_id,
+                    "board_id": board_id,
                     "category": cat,
+                    "via": "composio" if use_composio else "pinterest_v5",
                     "posted_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 }
             )
             posted_ids.add(art["id"])
             created += 1
-        else:
-            print(f"[publish_pinterest] API error {resp.status_code}: {resp.text[:200]}")
+        except Exception as exc:
+            print(f"[publish_pinterest] Failed to create Pin for {art.get('id')}: {exc}")
 
     save_json(PINTEREST_POSTED_JSON, posted[-2000:])
     print(f"[publish_pinterest] Created {created} Pins.")

@@ -11,12 +11,12 @@ import requests
 from config import TMP_DIR
 
 CATEGORY_FALLBACK_QUERIES = {
-    "fashion": ["editorial fashion street style", "luxury tailoring coat paris", "woman walking city chic"],
-    "beauty": ["luxury skincare beauty studio", "minimalist makeup portrait", "perfume bottle editorial"],
-    "runway": ["fashion runway model catwalk", "haute couture atelier dress", "fashion week backstage"],
-    "culture": ["modern art museum gallery", "cinema fashion editorial", "paris architecture afternoon"],
-    "shopping": ["luxury leather handbag closeup", "boutique wardrobe rack", "minimalist fashion accessories"],
-    "style": ["minimalist chic outfit lookbook", "monochrome knitwear street style", "sunglasses trench coat"],
+    "fashion": ["luxury fashion editorial model", "paris street style coat", "designer handbag trench coat"],
+    "beauty": ["luxury skincare serum studio", "editorial makeup glow portrait", "luxury perfume glass bottle"],
+    "runway": ["fashion runway model catwalk", "haute couture atelier dress", "backstage fashion week"],
+    "culture": ["modern art museum gallery", "classic cinema fashion editorial", "paris haussmann architecture"],
+    "shopping": ["luxury leather handbag closeup", "boutique designer wardrobe rack", "gold jewelry accessories"],
+    "style": ["minimalist chic outfit lookbook", "quiet luxury cashmere coat", "sunglasses tailored blazer"],
 }
 
 
@@ -63,7 +63,13 @@ def _search_pixabay_videos(query: str, count: int = 3) -> List[str]:
         resp.raise_for_status()
         urls: List[str] = []
         seen: set[str] = set()
-        for hit in resp.json().get("hits", []):
+        hits = sorted(
+            resp.json().get("hits", []),
+            key=lambda h: (
+                0 if ((h.get("videos", {}).get("large") or {}).get("height", 0) >= (h.get("videos", {}).get("large") or {}).get("width", 1)) else 1
+            ),
+        )
+        for hit in hits:
             vids = hit.get("videos", {})
             # Prefer Full HD (large) first to avoid blurry upscaling on 1080x1920 Reels
             mp4 = next(

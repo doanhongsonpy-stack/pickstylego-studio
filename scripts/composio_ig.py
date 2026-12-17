@@ -9,17 +9,57 @@ import requests
 
 from composio_fb import ComposioFacebookClient
 
+TMPFILES_API_URL = "https://tmpfiles.org/api/v1/upload"
+UGUU_API_URL = "https://uguu.se/upload"
 LITTERBOX_API_URL = "https://litterbox.catbox.moe/resources/internals/api.php"
+UPLOAD_USER_AGENT = (
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
 
 
-def upload_temp_video_url(video_path: Path, expiry: str = "1h") -> str:
-    """Upload a local MP4 to Litterbox temporary hosting and return a clean HTTPS URL."""
-    p = Path(video_path)
-    if not p.is_file():
-        raise FileNotFoundError(f"Local video file not found: {p}")
+def _upload_tmpfiles(p: Path, headers: Dict[str, str]) -> str:
+    with p.open("rb") as fh:
+        resp = requests.post(
+            TMPFILES_API_URL,
+            headers=headers,
+            files={"file": (p.name, fh, "video/mp4")},
+            timeout=120,
+        )
+    resp.raise_for_status()
+    raw_url = str(resp.json().get("data", {}).get("url") or "").strip()
+    if not raw_url:
+        raise RuntimeError(f"Unexpected tmpfiles.org payload: {resp.text[:200]}")
+    if raw_url.startswith("http://"):
+        raw_url = "https://" + raw_url[len("http://"):]
+    if "://tmpfiles.org/dl/" not in raw_url:
+        raw_url = raw_url.replace("://tmpfiles.org/", "://tmpfiles.org/dl/", 1)
+    if not raw_url.startswith("https://"):
+        raise RuntimeError(f"Invalid tmpfiles.org URL: {raw_url[:200]}")
+    return raw_url
+
+
+def _upload_uguu(p: Path, headers: Dict[str, str]) -> str:
+    with p.open("rb") as fh:
+        resp = requests.post(
+            UGUU_API_URL,
+            headers=headers,
+            files={"files[]": (p.name, fh, "video/mp4")},
+            timeout=120,
+        )
+    resp.raise_for_status()
+    files_list = resp.json().get("files") or []
+    url = str(files_list[0].get("url") or "").strip() if files_list else ""
+    if not url.startswith("https://"):
+        raise RuntimeError(f"Unexpected uguu.se payload: {resp.text[:200]}")
+    return url
+
+
+def _upload_litterbox(p: Path, headers: Dict[str, str], expiry: str) -> str:
     with p.open("rb") as fh:
         resp = requests.post(
             LITTERBOX_API_URL,
+            headers=headers,
             data={"reqtype": "fileupload", "time": expiry},
             files={"fileToUpload": (p.name, fh, "video/mp4")},
             timeout=120,
@@ -29,6 +69,28 @@ def upload_temp_video_url(video_path: Path, expiry: str = "1h") -> str:
     if not url.startswith("https://"):
         raise RuntimeError(f"Unexpected Litterbox response: {url[:200]}")
     return url
+
+
+def upload_temp_video_url(video_path: Path, expiry: str = "1h") -> str:
+    """Upload a local MP4 to temporary public hosting with multi-host fallback."""
+    p = Path(video_path)
+    if not p.is_file():
+        raise FileNotFoundError(f"Local video file not found: {p}")
+    headers = {"User-Agent": UPLOAD_USER_AGENT}
+    errors: list[str] = []
+    for host_name, fn in (
+        ("tmpfiles.org", lambda: _upload_tmpfiles(p, headers)),
+        ("uguu.se", lambda: _upload_uguu(p, headers)),
+        ("litterbox.catbox.moe", lambda: _upload_litterbox(p, headers, expiry)),
+    ):
+        try:
+            url = fn()
+            print(f"[composio_ig] Uploaded temp MP4 via {host_name}: {url}")
+            return url
+        except Exception as exc:
+            print(f"[composio_ig] Temp host {host_name} failed: {exc}")
+            errors.append(f"{host_name}: {exc}")
+    raise RuntimeError(f"All temporary video upload hosts failed: {' | '.join(errors)}")
 
 
 class ComposioInstagramClient:

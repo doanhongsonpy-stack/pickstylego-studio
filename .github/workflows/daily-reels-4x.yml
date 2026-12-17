@@ -54,6 +54,8 @@ jobs:
           GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
           GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3-flash-preview' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
           COMPOSIO_FB_ACCOUNT: ${{ secrets.COMPOSIO_FB_ACCOUNT || 'YOUR_COMPOSIO_FB_ACCOUNT' }}
           MAX_CHANNELS_PER_RUN: ${{ github.event.inputs.max_channels || '4' }}

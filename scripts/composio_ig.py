@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+import time
 from pathlib import Path
 from typing import Any, Dict
 
@@ -9,6 +11,7 @@ import requests
 
 from composio_fb import ComposioFacebookClient
 
+GITHUB_TEMP_RELEASE_TAG = "media-temp"
 UGUU_API_URL = "https://uguu.se/upload"
 CATBOX_API_URL = "https://catbox.moe/user/api.php"
 LITTERBOX_API_URL = "https://litterbox.catbox.moe/resources/internals/api.php"
@@ -26,6 +29,78 @@ def _verify_direct_media_url(url: str, headers: Dict[str, str]) -> None:
     ctype = (head_resp.headers.get("Content-Type") or "").lower()
     if ctype.startswith("text/html"):
         raise RuntimeError(f"Temporary host returned HTML instead of media ({ctype}): {url}")
+
+
+def _upload_github_release(p: Path) -> str:
+    """Upload MP4 as a release asset on a rolling prerelease (GitHub CDN, no 412/500 blocks)."""
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    repo = os.environ.get("GITHUB_REPOSITORY", "doanhongsonpy-stack/pickstylego-studio").strip()
+    if not token:
+        raise RuntimeError("GITHUB_TOKEN not set in environment.")
+
+    api_headers = {
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "pickstylego-media-cdn",
+    }
+    rel_url = f"https://api.github.com/repos/{repo}/releases/tags/{GITHUB_TEMP_RELEASE_TAG}"
+    rel_resp = requests.get(rel_url, headers=api_headers, timeout=20)
+    if rel_resp.status_code == 404:
+        create_resp = requests.post(
+            f"https://api.github.com/repos/{repo}/releases",
+            headers=api_headers,
+            json={
+                "tag_name": GITHUB_TEMP_RELEASE_TAG,
+                "name": "Temporary Social Media CDN",
+                "body": "Ephemeral MP4 assets for Instagram/TikTok server-side pulls.",
+                "draft": False,
+                "prerelease": True,
+            },
+            timeout=20,
+        )
+        create_resp.raise_for_status()
+        release = create_resp.json()
+    else:
+        rel_resp.raise_for_status()
+        release = rel_resp.json()
+
+    release_id = release["id"]
+    assets = release.get("assets", [])
+    asset_name = f"{int(time.time())}_{p.name}"
+
+    for existing in assets:
+        if existing.get("name") == asset_name:
+            requests.delete(
+                f"https://api.github.com/repos/{repo}/releases/assets/{existing['id']}",
+                headers=api_headers,
+                timeout=15,
+            )
+
+    if len(assets) > 15:
+        for old_asset in sorted(assets, key=lambda a: a.get("created_at", ""))[: len(assets) - 12]:
+            try:
+                requests.delete(
+                    f"https://api.github.com/repos/{repo}/releases/assets/{old_asset['id']}",
+                    headers=api_headers,
+                    timeout=15,
+                )
+            except Exception:
+                pass
+
+    upload_url = f"https://uploads.github.com/repos/{repo}/releases/{release_id}/assets?name={asset_name}"
+    with p.open("rb") as fh:
+        up_resp = requests.post(
+            upload_url,
+            headers={**api_headers, "Content-Type": "video/mp4"},
+            data=fh,
+            timeout=180,
+        )
+    up_resp.raise_for_status()
+    dl_url = str(up_resp.json().get("browser_download_url") or "").strip()
+    if not dl_url.startswith("https://"):
+        raise RuntimeError(f"Unexpected GitHub Release asset response: {up_resp.text[:200]}")
+    return dl_url
 
 
 def _upload_uguu(p: Path, headers: Dict[str, str]) -> str:
@@ -84,8 +159,9 @@ def upload_temp_video_url(video_path: Path, expiry: str = "1h") -> str:
     headers = {"User-Agent": UPLOAD_USER_AGENT}
     errors: list[str] = []
     for host_name, fn in (
-        ("uguu.se", lambda: _upload_uguu(p, headers)),
+        ("github_release", lambda: _upload_github_release(p)),
         ("catbox.moe", lambda: _upload_catbox(p, headers)),
+        ("uguu.se", lambda: _upload_uguu(p, headers)),
         ("litterbox.catbox.moe", lambda: _upload_litterbox(p, headers, expiry)),
     ):
         try:

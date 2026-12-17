@@ -17,6 +17,7 @@ from composio_fb import (
     format_composite_post_id,
 )
 from composio_ig import ComposioInstagramClient
+from composio_tiktok import ComposioTikTokClient
 from config import (
     CHANNELS_JSON,
     NEWS_FEED_JSON_URL,
@@ -70,6 +71,11 @@ def _resolve_ig_account(ch: Dict[str, Any]) -> str:
     return os.environ.get(env_name, "").strip() if env_name else ""
 
 
+def _resolve_tiktok_account(ch: Dict[str, Any]) -> str:
+    env_name = ch.get("tiktok_account_env", "")
+    return os.environ.get(env_name, "").strip() if env_name else ""
+
+
 def _build_ig_caption(post_caption: str) -> str:
     clean = re.sub(r"https?://\S+", "", post_caption or "").strip()
     clean = re.sub(r"[ \t]+\n", "\n", clean)
@@ -116,6 +122,7 @@ def run_reels_pipeline(max_channels_per_run: int | None = None) -> int:
     gemini = GeminiClient()
     fb = ComposioFacebookClient()
     ig = ComposioInstagramClient(fb)
+    tt = ComposioTikTokClient(fb)
     if not gemini.has_keys():
         print("[auto_pipeline] Missing Gemini API keys; aborting.")
         return 0
@@ -129,6 +136,7 @@ def run_reels_pipeline(max_channels_per_run: int | None = None) -> int:
     posted_count = 0
     today_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     ig_max_per_day = int(os.environ.get("IG_MAX_POSTS_PER_DAY", "2"))
+    tt_max_per_day = int(os.environ.get("TIKTOK_MAX_POSTS_PER_DAY", "2"))
 
     for idx, ch in enumerate(reel_channels):
         if posted_count >= max_channels_per_run:
@@ -137,9 +145,11 @@ def run_reels_pipeline(max_channels_per_run: int | None = None) -> int:
         code = ch["code"]
         page_id = _resolve_page_id(ch)
         ig_account = _resolve_ig_account(ch)
-        if not page_id and not ig_account:
+        tiktok_account = _resolve_tiktok_account(ch)
+        if not page_id and not ig_account and not tiktok_account:
             print(
-                f"[auto_pipeline] Skipping {code}: missing both {ch.get('page_id_env')} and {ch.get('ig_account_env')} env vars."
+                f"[auto_pipeline] Skipping {code}: missing {ch.get('page_id_env')}, "
+                f"{ch.get('ig_account_env')}, and {ch.get('tiktok_account_env')} env vars."
             )
             continue
 
@@ -150,11 +160,19 @@ def run_reels_pipeline(max_channels_per_run: int | None = None) -> int:
             and h.get("ig_media_id")
             and str(h.get("posted_at") or "").startswith(today_utc)
         )
+        tt_posted_today = sum(
+            1
+            for h in history
+            if h.get("channel") == code
+            and h.get("tiktok_publish_id")
+            and str(h.get("posted_at") or "").startswith(today_utc)
+        )
         can_post_ig = bool(ig.is_configured() and ig_account and ig_posted_today < ig_max_per_day)
-        if not (fb.is_configured() and page_id) and not can_post_ig:
+        can_post_tt = bool(tt.is_configured() and tiktok_account and tt_posted_today < tt_max_per_day)
+        if not (fb.is_configured() and page_id) and not can_post_ig and not can_post_tt:
             print(
-                f"[auto_pipeline] Skipping {code}: FB not configured and IG daily warmup cap reached "
-                f"({ig_posted_today}/{ig_max_per_day})."
+                f"[auto_pipeline] Skipping {code}: FB not configured and IG/TikTok daily warmup caps reached "
+                f"(IG {ig_posted_today}/{ig_max_per_day}, TT {tt_posted_today}/{tt_max_per_day})."
             )
             continue
 
@@ -228,6 +246,8 @@ Return strictly JSON:
             comment_id = ""
             ig_media_id = ""
             ig_permalink = ""
+            tiktok_publish_id = ""
+            tiktok_status = ""
             if fb.is_configured() and page_id:
                 upload_res = fb.upload_reel(
                     page_id,
@@ -280,6 +300,23 @@ Return strictly JSON:
                 except Exception as ig_exc:
                     print(f"[auto_pipeline] IG cross-post warning for {code}: {ig_exc}")
 
+            if can_post_tt and Path(reel_mp4).is_file():
+                try:
+                    tt_caption = _build_ig_caption(script_data["post_caption"])
+                    tt_res = tt.publish_local_video(
+                        tiktok_account,
+                        reel_mp4,
+                        tt_caption,
+                    )
+                    tiktok_publish_id = str(tt_res.get("publish_id") or "")
+                    tiktok_status = str(tt_res.get("status") or "")
+                    print(
+                        f"[auto_pipeline] Cross-posted TikTok {code} ({tiktok_account}): "
+                        f"publish_id={tiktok_publish_id} status={tiktok_status} privacy={tt_res.get('privacy_level')}"
+                    )
+                except Exception as tt_exc:
+                    print(f"[auto_pipeline] TikTok cross-post warning for {code}: {tt_exc}")
+
             now_dt = datetime.now(timezone.utc)
             history.append(
                 {
@@ -296,6 +333,8 @@ Return strictly JSON:
                     "permalink_url": permalink_url,
                     "ig_media_id": ig_media_id,
                     "ig_permalink": ig_permalink,
+                    "tiktok_publish_id": tiktok_publish_id,
+                    "tiktok_status": tiktok_status,
                     "posted_at": now_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
                 }
             )

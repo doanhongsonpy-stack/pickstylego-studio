@@ -127,6 +127,8 @@ def run_reels_pipeline(max_channels_per_run: int | None = None) -> int:
 
     reel_channels = [c for c in channels_cfg if c.get("enabled") and c.get("mode") == "reel"]
     posted_count = 0
+    today_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    ig_max_per_day = int(os.environ.get("IG_MAX_POSTS_PER_DAY", "2"))
 
     for idx, ch in enumerate(reel_channels):
         if posted_count >= max_channels_per_run:
@@ -134,8 +136,26 @@ def run_reels_pipeline(max_channels_per_run: int | None = None) -> int:
 
         code = ch["code"]
         page_id = _resolve_page_id(ch)
-        if not page_id:
-            print(f"[auto_pipeline] Skipping {code}: missing {ch.get('page_id_env')} env var.")
+        ig_account = _resolve_ig_account(ch)
+        if not page_id and not ig_account:
+            print(
+                f"[auto_pipeline] Skipping {code}: missing both {ch.get('page_id_env')} and {ch.get('ig_account_env')} env vars."
+            )
+            continue
+
+        ig_posted_today = sum(
+            1
+            for h in history
+            if h.get("channel") == code
+            and h.get("ig_media_id")
+            and str(h.get("posted_at") or "").startswith(today_utc)
+        )
+        can_post_ig = bool(ig.is_configured() and ig_account and ig_posted_today < ig_max_per_day)
+        if not (fb.is_configured() and page_id) and not can_post_ig:
+            print(
+                f"[auto_pipeline] Skipping {code}: FB not configured and IG daily warmup cap reached "
+                f"({ig_posted_today}/{ig_max_per_day})."
+            )
             continue
 
         ch_strat = strategy.get(code, {})
@@ -232,7 +252,7 @@ Return strictly JSON:
                         c_res = fb.post_first_comment_utm(
                             page_id=page_id,
                             post_id=post_id,
-                            message=f"Read the full checklist & safety guide here: {utm_url}",
+                            message=f"Read the full editorial & shop guide here: {utm_url}",
                         )
                         comment_id = str(c_res.get("id") or c_res.get("comment_id") or "")
                     except Exception as c_exc:
@@ -242,24 +262,23 @@ Return strictly JSON:
                         f"comment_id={comment_id or 'pending'}"
                     )
 
-                ig_account = _resolve_ig_account(ch)
-                if ig.is_configured() and ig_account and Path(reel_mp4).is_file():
-                    try:
-                        ig_caption = _build_ig_caption(script_data["post_caption"])
-                        ig_res = ig.publish_local_reel(
-                            ig_account,
-                            reel_mp4,
-                            ig_caption,
-                            share_to_feed=True,
-                        )
-                        ig_media_id = str(ig_res.get("id") or "")
-                        ig_permalink = str(ig_res.get("permalink") or "")
-                        print(
-                            f"[auto_pipeline] Cross-posted IG {code} (@{ig_res.get('username') or ig_account}): "
-                            f"id={ig_media_id} permalink={ig_permalink}"
-                        )
-                    except Exception as ig_exc:
-                        print(f"[auto_pipeline] IG cross-post warning for {code}: {ig_exc}")
+            if can_post_ig and Path(reel_mp4).is_file():
+                try:
+                    ig_caption = _build_ig_caption(script_data["post_caption"])
+                    ig_res = ig.publish_local_reel(
+                        ig_account,
+                        reel_mp4,
+                        ig_caption,
+                        share_to_feed=True,
+                    )
+                    ig_media_id = str(ig_res.get("id") or "")
+                    ig_permalink = str(ig_res.get("permalink") or "")
+                    print(
+                        f"[auto_pipeline] Cross-posted IG {code} (@{ig_res.get('username') or ig_account}): "
+                        f"id={ig_media_id} permalink={ig_permalink}"
+                    )
+                except Exception as ig_exc:
+                    print(f"[auto_pipeline] IG cross-post warning for {code}: {ig_exc}")
 
             now_dt = datetime.now(timezone.utc)
             history.append(

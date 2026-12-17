@@ -64,7 +64,7 @@ class ComposioFacebookClient:
             "method": "tools/call",
             "params": {"name": tool_name, "arguments": arguments},
         }
-        resp = requests.post(self.mcp_url, headers=headers, json=payload, timeout=60)
+        resp = requests.post(self.mcp_url, headers=headers, json=payload, timeout=300)
         resp.raise_for_status()
 
         raw_text = resp.text.strip()

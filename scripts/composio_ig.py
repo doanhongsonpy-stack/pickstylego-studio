@@ -116,7 +116,7 @@ class ComposioInstagramClient:
         self,
         ig_account: str,
         media_params: Dict[str, Any],
-        max_wait_seconds: int = 120,
+        max_wait_seconds: int = 240,
         poll_interval_seconds: int = 5,
     ) -> Dict[str, Any]:
         acct = str(ig_account).strip()
@@ -180,7 +180,7 @@ class ComposioInstagramClient:
         caption: str,
         share_to_feed: bool = True,
         cover_url: str = "",
-        max_wait_seconds: int = 120,
+        max_wait_seconds: int = 240,
     ) -> Dict[str, Any]:
         """Create and publish an Instagram Reel container from a public video URL."""
         media_params: Dict[str, Any] = {
@@ -205,7 +205,7 @@ class ComposioInstagramClient:
         caption: str,
         share_to_feed: bool = True,
         cover_url: str = "",
-        max_wait_seconds: int = 120,
+        max_wait_seconds: int = 240,
     ) -> Dict[str, Any]:
         """Upload a local MP4 to temporary public storage and publish it as an IG Reel."""
         public_url = upload_temp_video_url(Path(video_path))

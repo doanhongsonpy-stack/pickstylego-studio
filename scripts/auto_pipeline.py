@@ -30,6 +30,12 @@ from config import (
 )
 from fetch_broll import download_broll_clips
 from gemini_client import GeminiClient
+from platform_guard import (
+    build_platform_caption,
+    can_post_to_platform,
+    human_jitter,
+    is_rate_limit_error,
+)
 from render_reel import LAYOUT_STYLES, render_reel_mp4
 from tts_kokoro import synthesize_voiceover
 
@@ -156,6 +162,8 @@ def run_reels_pipeline(max_channels_per_run: int | None = None) -> int:
     ig_max_per_day = int(os.environ.get("IG_MAX_POSTS_PER_DAY", "2"))
     tt_max_per_day = int(os.environ.get("TIKTOK_MAX_POSTS_PER_DAY", "2"))
     yt_max_per_day = int(os.environ.get("YT_MAX_POSTS_PER_DAY", "2"))
+    tripped_platforms: set[str] = set()
+    now_run = datetime.now(timezone.utc)
 
     for idx, ch in enumerate(reel_channels):
         if posted_count >= max_channels_per_run:
@@ -174,36 +182,43 @@ def run_reels_pipeline(max_channels_per_run: int | None = None) -> int:
             )
             continue
 
-        ig_posted_today = sum(
-            1
-            for h in history
-            if h.get("channel") == code
-            and h.get("ig_media_id")
-            and str(h.get("posted_at") or "").startswith(today_utc)
-        )
-        tt_posted_today = sum(
-            1
-            for h in history
-            if h.get("channel") == code
-            and h.get("tiktok_publish_id")
-            and str(h.get("posted_at") or "").startswith(today_utc)
-        )
-        yt_posted_today = sum(
-            1
-            for h in history
-            if h.get("channel") == code
-            and h.get("youtube_video_id")
-            and str(h.get("posted_at") or "").startswith(today_utc)
-        )
-        can_post_ig = bool(ig.is_configured() and ig_account and ig_posted_today < ig_max_per_day)
-        can_post_tt = bool(tt.is_configured() and tiktok_account and tt_posted_today < tt_max_per_day)
-        can_post_yt = bool(yt.is_configured() and youtube_account and yt_posted_today < yt_max_per_day)
-        if not (fb.is_configured() and page_id) and not can_post_ig and not can_post_tt and not can_post_yt:
-            print(
-                f"[auto_pipeline] Skipping {code}: FB not configured and IG/TikTok/YT daily warmup caps reached "
-                f"(IG {ig_posted_today}/{ig_max_per_day}, TT {tt_posted_today}/{tt_max_per_day}, "
-                f"YT {yt_posted_today}/{yt_max_per_day})."
+        reasons: list[str] = []
+        can_post_fb = False
+        if "facebook" not in tripped_platforms and fb.is_configured() and page_id:
+            ok_fb, r_fb = can_post_to_platform(history, "facebook", channel_code=code, now_dt=now_run)
+            can_post_fb = ok_fb
+            if not ok_fb:
+                reasons.append(r_fb)
+
+        can_post_ig = False
+        if "instagram" not in tripped_platforms and ig.is_configured() and ig_account:
+            ok_ig, r_ig = can_post_to_platform(
+                history, "instagram", channel_code=code, now_dt=now_run, env_cap_override=ig_max_per_day
             )
+            can_post_ig = ok_ig
+            if not ok_ig:
+                reasons.append(r_ig)
+
+        can_post_tt = False
+        if "tiktok" not in tripped_platforms and tt.is_configured() and tiktok_account:
+            ok_tt, r_tt = can_post_to_platform(
+                history, "tiktok", channel_code=code, now_dt=now_run, env_cap_override=tt_max_per_day
+            )
+            can_post_tt = ok_tt
+            if not ok_tt:
+                reasons.append(r_tt)
+
+        can_post_yt = False
+        if "youtube" not in tripped_platforms and yt.is_configured() and youtube_account:
+            ok_yt, r_yt = can_post_to_platform(
+                history, "youtube", channel_code=code, now_dt=now_run, env_cap_override=yt_max_per_day
+            )
+            can_post_yt = ok_yt
+            if not ok_yt:
+                reasons.append(r_yt)
+
+        if not (can_post_fb or can_post_ig or can_post_tt or can_post_yt):
+            print(f"[auto_pipeline] Skipping {code} (warmup/cooldown/circuit guard): {', '.join(reasons) or 'none configured'}")
             continue
 
         ch_strat = strategy.get(code, {})
@@ -299,43 +314,60 @@ Return strictly JSON:
             tiktok_status = ""
             youtube_video_id = ""
             youtube_url = ""
-            if fb.is_configured() and page_id:
-                upload_res = fb.upload_reel(
-                    page_id,
-                    str(reel_mp4),
-                    script_data["post_caption"],
-                    title=script_data.get("hook_text", ""),
-                )
-                video_id = str(upload_res.get("video_id") or "")
-                post_id = str(
-                    upload_res.get("post_id")
-                    or upload_res.get("data", {}).get("id")
-                    or upload_res.get("id")
-                    or ""
-                )
-                permalink_url = str(upload_res.get("permalink_url") or "")
+            posted_any_platform = False
+            if can_post_fb:
+                try:
+                    fb_caption = build_platform_caption(
+                        "facebook", script_data["post_caption"], script_data.get("hook_text", ""), cand_cat
+                    )
+                    upload_res = fb.upload_reel(
+                        page_id,
+                        str(reel_mp4),
+                        fb_caption,
+                        title=script_data.get("hook_text", ""),
+                    )
+                    video_id = str(upload_res.get("video_id") or "")
+                    post_id = str(
+                        upload_res.get("post_id")
+                        or upload_res.get("data", {}).get("id")
+                        or upload_res.get("id")
+                        or ""
+                    )
+                    permalink_url = str(upload_res.get("permalink_url") or "")
+                    posted_any_platform = True
 
-                if post_id:
-                    utm_url = build_utm_article_url(
-                        candidate["url"], ch["utm_source"], f"reel_{job_id}"
-                    )
-                    try:
-                        c_res = fb.post_first_comment_utm(
-                            page_id=page_id,
-                            post_id=post_id,
-                            message=f"Read the full editorial & shop guide here: {utm_url}",
+                    if post_id:
+                        human_jitter(12, 22)
+                        utm_url = build_utm_article_url(
+                            candidate["url"], ch["utm_source"], f"reel_{job_id}"
                         )
-                        comment_id = str(c_res.get("id") or c_res.get("comment_id") or "")
-                    except Exception as c_exc:
-                        print(f"[auto_pipeline] First comment warning for {code}: {c_exc}")
-                    print(
-                        f"[auto_pipeline] Published {code}: post={format_composite_post_id(page_id, post_id)} "
-                        f"comment_id={comment_id or 'pending'}"
-                    )
+                        try:
+                            c_res = fb.post_first_comment_utm(
+                                page_id=page_id,
+                                post_id=post_id,
+                                message=f"Read the full editorial & shop guide here: {utm_url}",
+                            )
+                            comment_id = str(c_res.get("id") or c_res.get("comment_id") or "")
+                        except Exception as c_exc:
+                            print(f"[auto_pipeline] First comment warning for {code}: {c_exc}")
+                        print(
+                            f"[auto_pipeline] Published {code}: post={format_composite_post_id(page_id, post_id)} "
+                            f"comment_id={comment_id or 'pending'}"
+                        )
+                except Exception as fb_exc:
+                    if is_rate_limit_error(fb_exc):
+                        tripped_platforms.add("facebook")
+                        print(f"[platform_guard] Circuit breaker TRIPPED for facebook: {fb_exc}")
+                    else:
+                        print(f"[auto_pipeline] FB upload warning for {code}: {fb_exc}")
 
             if can_post_ig and Path(reel_mp4).is_file():
+                if posted_any_platform:
+                    human_jitter(8, 16)
                 try:
-                    ig_caption = _build_ig_caption(script_data["post_caption"])
+                    ig_caption = build_platform_caption(
+                        "instagram", script_data["post_caption"], script_data.get("hook_text", ""), cand_cat
+                    )
                     ig_res = ig.publish_local_reel(
                         ig_account,
                         reel_mp4,
@@ -344,16 +376,25 @@ Return strictly JSON:
                     )
                     ig_media_id = str(ig_res.get("id") or "")
                     ig_permalink = str(ig_res.get("permalink") or "")
+                    posted_any_platform = True
                     print(
                         f"[auto_pipeline] Cross-posted IG {code} (@{ig_res.get('username') or ig_account}): "
                         f"id={ig_media_id} permalink={ig_permalink}"
                     )
                 except Exception as ig_exc:
-                    print(f"[auto_pipeline] IG cross-post warning for {code}: {ig_exc}")
+                    if is_rate_limit_error(ig_exc):
+                        tripped_platforms.add("instagram")
+                        print(f"[platform_guard] Circuit breaker TRIPPED for instagram: {ig_exc}")
+                    else:
+                        print(f"[auto_pipeline] IG cross-post warning for {code}: {ig_exc}")
 
             if can_post_tt and Path(reel_mp4).is_file():
+                if posted_any_platform:
+                    human_jitter(8, 16)
                 try:
-                    tt_caption = _build_ig_caption(script_data["post_caption"])
+                    tt_caption = build_platform_caption(
+                        "tiktok", script_data["post_caption"], script_data.get("hook_text", ""), cand_cat
+                    )
                     tt_res = tt.publish_local_video(
                         tiktok_account,
                         reel_mp4,
@@ -361,14 +402,21 @@ Return strictly JSON:
                     )
                     tiktok_publish_id = str(tt_res.get("publish_id") or "")
                     tiktok_status = str(tt_res.get("status") or "")
+                    posted_any_platform = True
                     print(
                         f"[auto_pipeline] Cross-posted TikTok {code} ({tiktok_account}): "
                         f"publish_id={tiktok_publish_id} status={tiktok_status} privacy={tt_res.get('privacy_level')}"
                     )
                 except Exception as tt_exc:
-                    print(f"[auto_pipeline] TikTok cross-post warning for {code}: {tt_exc}")
+                    if is_rate_limit_error(tt_exc):
+                        tripped_platforms.add("tiktok")
+                        print(f"[platform_guard] Circuit breaker TRIPPED for tiktok: {tt_exc}")
+                    else:
+                        print(f"[auto_pipeline] TikTok cross-post warning for {code}: {tt_exc}")
 
             if can_post_yt and Path(reel_mp4).is_file():
+                if posted_any_platform:
+                    human_jitter(8, 16)
                 try:
                     yt_utm_url = build_utm_article_url(
                         candidate["url"], f"yt_{code}", f"short_{job_id}"
@@ -396,12 +444,17 @@ Return strictly JSON:
                     )
                     youtube_video_id = str(yt_res.get("video_id") or "")
                     youtube_url = str(yt_res.get("url") or "")
+                    posted_any_platform = True
                     print(
                         f"[auto_pipeline] Cross-posted YouTube Shorts {code} ({youtube_account}): "
                         f"id={youtube_video_id} url={youtube_url}"
                     )
                 except Exception as yt_exc:
-                    print(f"[auto_pipeline] YouTube Shorts warning for {code}: {yt_exc}")
+                    if is_rate_limit_error(yt_exc):
+                        tripped_platforms.add("youtube")
+                        print(f"[platform_guard] Circuit breaker TRIPPED for youtube: {yt_exc}")
+                    else:
+                        print(f"[auto_pipeline] YouTube Shorts warning for {code}: {yt_exc}")
 
             now_dt = datetime.now(timezone.utc)
             history.append(

@@ -22,6 +22,12 @@ from config import (
     save_json,
 )
 from gemini_client import GeminiClient
+from platform_guard import (
+    get_account_age_days,
+    get_platform_limits,
+    human_jitter,
+    is_rate_limit_error,
+)
 
 # PickStyleGo Monochrome Luxury Palette
 NAVY = (0, 0, 0)              # #000000
@@ -204,7 +210,7 @@ def _build_pin_card_base64(image_url: str, title: str, category: str) -> str:
 
 
 def publish_daily_pins(target_pins: int = 7) -> int:
-    target_pins = int(os.environ.get("PINTEREST_TARGET_PINS", str(target_pins)))
+    env_target = os.environ.get("PINTEREST_TARGET_PINS", "").strip()
     composio_account = os.environ.get("COMPOSIO_PINTEREST_ACCOUNT", "").strip()
     composio_client = ComposioFacebookClient()
     use_composio = bool(composio_account and composio_client.is_configured())
@@ -225,6 +231,18 @@ def publish_daily_pins(target_pins: int = 7) -> int:
         return 0
 
     posted: List[Dict[str, Any]] = load_json(PINTEREST_POSTED_JSON, [])
+    now_utc = datetime.now(timezone.utc)
+    today_utc = now_utc.strftime("%Y-%m-%d")
+    age_days = get_account_age_days(posted, "pinterest", now_dt=now_utc)
+    warmup_cap, _ = get_platform_limits("pinterest", age_days)
+    requested_target = int(env_target) if env_target else target_pins
+    daily_limit = min(warmup_cap, requested_target)
+    posted_today = sum(1 for p in posted if p.get("pin_id") and str(p.get("posted_at") or "").startswith(today_utc))
+    remaining_quota = max(0, daily_limit - posted_today)
+    if remaining_quota <= 0:
+        print(f"[publish_pinterest] Daily warmup quota reached ({posted_today}/{daily_limit}, age={age_days}d).")
+        return 0
+
     posted_ids = {p.get("article_id") for p in posted}
     articles = _fetch_articles()
     if not articles:
@@ -234,7 +252,7 @@ def publish_daily_pins(target_pins: int = 7) -> int:
     gemini = GeminiClient()
     created = 0
     for art in articles:
-        if created >= target_pins:
+        if created >= remaining_quota:
             break
         if art.get("id") in posted_ids:
             continue
@@ -297,7 +315,11 @@ def publish_daily_pins(target_pins: int = 7) -> int:
                     timeout=30,
                 )
                 if not resp.ok:
-                    print(f"[publish_pinterest] API error {resp.status_code}: {resp.text[:200]}")
+                    err_msg = f"API error {resp.status_code}: {resp.text[:200]}"
+                    print(f"[publish_pinterest] {err_msg}")
+                    if is_rate_limit_error(err_msg):
+                        print("[platform_guard] Circuit breaker TRIPPED for pinterest; stopping run.")
+                        break
                     continue
                 pin_id = str(resp.json().get("id", ""))
 
@@ -313,8 +335,13 @@ def publish_daily_pins(target_pins: int = 7) -> int:
             )
             posted_ids.add(art["id"])
             created += 1
+            if created < remaining_quota:
+                human_jitter(20, 40)
         except Exception as exc:
             print(f"[publish_pinterest] Failed to create Pin for {art.get('id')}: {exc}")
+            if is_rate_limit_error(exc):
+                print("[platform_guard] Circuit breaker TRIPPED for pinterest; stopping run.")
+                break
 
     save_json(PINTEREST_POSTED_JSON, posted[-2000:])
     print(f"[publish_pinterest] Created {created} Pins.")

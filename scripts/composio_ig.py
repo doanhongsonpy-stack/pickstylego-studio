@@ -9,8 +9,8 @@ import requests
 
 from composio_fb import ComposioFacebookClient
 
-TMPFILES_API_URL = "https://tmpfiles.org/api/v1/upload"
 UGUU_API_URL = "https://uguu.se/upload"
+CATBOX_API_URL = "https://catbox.moe/user/api.php"
 LITTERBOX_API_URL = "https://litterbox.catbox.moe/resources/internals/api.php"
 UPLOAD_USER_AGENT = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
@@ -18,25 +18,14 @@ UPLOAD_USER_AGENT = (
 )
 
 
-def _upload_tmpfiles(p: Path, headers: Dict[str, str]) -> str:
-    with p.open("rb") as fh:
-        resp = requests.post(
-            TMPFILES_API_URL,
-            headers=headers,
-            files={"file": (p.name, fh, "video/mp4")},
-            timeout=120,
-        )
-    resp.raise_for_status()
-    raw_url = str(resp.json().get("data", {}).get("url") or "").strip()
-    if not raw_url:
-        raise RuntimeError(f"Unexpected tmpfiles.org payload: {resp.text[:200]}")
-    if raw_url.startswith("http://"):
-        raw_url = "https://" + raw_url[len("http://"):]
-    if "://tmpfiles.org/dl/" not in raw_url:
-        raw_url = raw_url.replace("://tmpfiles.org/", "://tmpfiles.org/dl/", 1)
-    if not raw_url.startswith("https://"):
-        raise RuntimeError(f"Invalid tmpfiles.org URL: {raw_url[:200]}")
-    return raw_url
+def _verify_direct_media_url(url: str, headers: Dict[str, str]) -> None:
+    """Ensure the returned temporary URL serves raw media bytes rather than an HTML page."""
+    head_resp = requests.head(url, headers=headers, allow_redirects=True, timeout=15)
+    if head_resp.status_code >= 400:
+        raise RuntimeError(f"HEAD verification failed ({head_resp.status_code}) for {url}")
+    ctype = (head_resp.headers.get("Content-Type") or "").lower()
+    if ctype.startswith("text/html"):
+        raise RuntimeError(f"Temporary host returned HTML instead of media ({ctype}): {url}")
 
 
 def _upload_uguu(p: Path, headers: Dict[str, str]) -> str:
@@ -52,6 +41,22 @@ def _upload_uguu(p: Path, headers: Dict[str, str]) -> str:
     url = str(files_list[0].get("url") or "").strip() if files_list else ""
     if not url.startswith("https://"):
         raise RuntimeError(f"Unexpected uguu.se payload: {resp.text[:200]}")
+    return url
+
+
+def _upload_catbox(p: Path, headers: Dict[str, str]) -> str:
+    with p.open("rb") as fh:
+        resp = requests.post(
+            CATBOX_API_URL,
+            headers=headers,
+            data={"reqtype": "fileupload"},
+            files={"fileToUpload": (p.name, fh, "video/mp4")},
+            timeout=120,
+        )
+    resp.raise_for_status()
+    url = resp.text.strip()
+    if not url.startswith("https://"):
+        raise RuntimeError(f"Unexpected catbox.moe response: {url[:200]}")
     return url
 
 
@@ -72,20 +77,21 @@ def _upload_litterbox(p: Path, headers: Dict[str, str], expiry: str) -> str:
 
 
 def upload_temp_video_url(video_path: Path, expiry: str = "1h") -> str:
-    """Upload a local MP4 to temporary public hosting with multi-host fallback."""
+    """Upload a local MP4 to temporary public hosting with Content-Type verification."""
     p = Path(video_path)
     if not p.is_file():
         raise FileNotFoundError(f"Local video file not found: {p}")
     headers = {"User-Agent": UPLOAD_USER_AGENT}
     errors: list[str] = []
     for host_name, fn in (
-        ("tmpfiles.org", lambda: _upload_tmpfiles(p, headers)),
         ("uguu.se", lambda: _upload_uguu(p, headers)),
+        ("catbox.moe", lambda: _upload_catbox(p, headers)),
         ("litterbox.catbox.moe", lambda: _upload_litterbox(p, headers, expiry)),
     ):
         try:
             url = fn()
-            print(f"[composio_ig] Uploaded temp MP4 via {host_name}: {url}")
+            _verify_direct_media_url(url, headers)
+            print(f"[composio_ig] Uploaded verified temp MP4 via {host_name}: {url}")
             return url
         except Exception as exc:
             print(f"[composio_ig] Temp host {host_name} failed: {exc}")

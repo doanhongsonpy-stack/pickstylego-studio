@@ -156,14 +156,14 @@ def check_web_health(
 
     if failures:
         send_telegram_alert(
-            "[ALERT] coda Web Health Degraded:\n" + "\n".join(failures)
+            "[ALERT] PickStyleGo Web Health Degraded:\n" + "\n".join(failures)
         )
     print(f"[update_web_health] Status: {overall} ({len(results)} endpoints checked).")
     return payload
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Check coda web health & Visual QA.")
+    parser = argparse.ArgumentParser(description="Check PickStyleGo web health & Visual QA.")
     parser.add_argument(
         "--with-visual-audit",
         action="store_true",

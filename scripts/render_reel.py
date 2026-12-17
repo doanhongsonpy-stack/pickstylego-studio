@@ -19,7 +19,7 @@ LAYOUT_STYLES = (
     "checklist_overlay",
 )
 
-# CODA Monochrome Luxury Palette: Black #000000, Charcoal #141414, Champagne Gold #C4A872, White #FFFFFF
+# PickStyleGo Monochrome Luxury Palette: Black #000000, Charcoal #141414, Champagne Gold #C4A872, White #FFFFFF
 NAVY = (0, 0, 0)
 TERRACOTTA = (20, 20, 20)
 WARM_GOLD = (196, 168, 114)
@@ -97,7 +97,7 @@ def _measure_line_height(draw: ImageDraw.ImageDraw, font: ImageFont.FreeTypeFont
 
 
 CHANNEL_SUBLABELS: Dict[str, str] = {
-    "CODA": "FASHION",
+    "PSG": "FASHION",
     "RUNWAY": "RUNWAY",
     "BEAUTY": "BEAUTY",
     "STYLE": "STYLE",
@@ -230,7 +230,7 @@ def _create_hook_overlay_png(
     draw = ImageDraw.Draw(img)
 
     safe_max_w = 880
-    page_txt = (channel_name or "CODA").strip().upper()
+    page_txt = (channel_name or "PICKSTYLEGO").strip().upper()
     page_font = _load_font("sans", 28)
 
     title_upper = (hook_text or "").strip().upper()
@@ -462,7 +462,7 @@ def _create_outro_card_png(
         cy += hl_step
 
     # Channel name
-    page_txt = (channel_name or "CODA").strip().upper()
+    page_txt = (channel_name or "PICKSTYLEGO").strip().upper()
     pb = draw.textbbox((0, 0), page_txt, font=page_font)
     pw = pb[2] - pb[0]
     page_y = cy + 22

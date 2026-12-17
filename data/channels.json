@@ -1,22 +1,22 @@
 {
-  "brand": "CODA",
+  "brand": "PickStyleGo",
   "domain": "pickstylego.com",
   "channels": [
     {
-      "code": "coda",
-      "name": "CODA Fashion Dispatch",
+      "code": "psg",
+      "name": "PickStyleGo Fashion Dispatch",
       "mode": "reel",
       "voice": "af_heart",
       "categories": ["fashion", "style", "culture"],
       "niche": "Global luxury fashion, street style & cultural dispatches",
-      "page_id_env": "FB_PAGE_ID_CODA",
-      "ig_account_env": "COMPOSIO_IG_ACCOUNT_CODA",
-      "utm_source": "fb_reel_coda",
+      "page_id_env": "FB_PAGE_ID_PSG",
+      "ig_account_env": "COMPOSIO_IG_ACCOUNT_PSG",
+      "utm_source": "fb_reel_psg",
       "enabled": true
     },
     {
       "code": "runway",
-      "name": "CODA Runway Front Row",
+      "name": "PickStyleGo Runway Front Row",
       "mode": "reel",
       "voice": "am_michael",
       "categories": ["runway", "fashion"],
@@ -28,7 +28,7 @@
     },
     {
       "code": "beauty",
-      "name": "CODA Beauty Studio",
+      "name": "PickStyleGo Beauty Studio",
       "mode": "reel",
       "voice": "af_bella",
       "categories": ["beauty"],
@@ -40,7 +40,7 @@
     },
     {
       "code": "style",
-      "name": "CODA Style Edit",
+      "name": "PickStyleGo Style Edit",
       "mode": "reel",
       "voice": "bm_george",
       "categories": ["style", "fashion"],
@@ -52,7 +52,7 @@
     },
     {
       "code": "shop",
-      "name": "CODA Shop The Edit",
+      "name": "PickStyleGo Shop The Edit",
       "mode": "reel",
       "voice": "bm_lewis",
       "categories": ["shopping", "style"],
@@ -64,7 +64,7 @@
     },
     {
       "code": "lookbook",
-      "name": "CODA Lookbook Daily",
+      "name": "PickStyleGo Lookbook Daily",
       "mode": "photo_post",
       "voice": null,
       "categories": ["fashion", "beauty", "runway"],

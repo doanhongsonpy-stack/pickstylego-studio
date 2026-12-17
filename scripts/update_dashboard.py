@@ -205,7 +205,7 @@ def update_dashboard(notify: bool = False) -> Dict[str, Any]:
 
     if notify:
         send_telegram_alert(
-            f"[coda Studio]\n"
+            f"[PickStyleGo Studio]\n"
             f"Reels: {reels_total} | EHD Photos: {photos_total} | Pins: {len(pins)} | Bluesky: {len(bsky)}\n"
             f"GA4 7d: {ga4['sessions_7d']} sessions / {ga4['pageviews_7d']} views"
         )

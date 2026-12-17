@@ -49,7 +49,7 @@ def run_auto_reply() -> int:
 
     for page in pages:
         page_id = str(page.get("id") or "")
-        page_name = page.get("name") or "coda"
+        page_name = page.get("name") or "PickStyleGo"
         if not page_id:
             continue
 

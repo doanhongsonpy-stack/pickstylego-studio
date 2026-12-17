@@ -1,4 +1,4 @@
-"""Fetch GoatCounter API v0 stats for coda."""
+"""Fetch GoatCounter API v0 stats for PickStyleGo."""
 
 from __future__ import annotations
 

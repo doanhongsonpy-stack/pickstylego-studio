@@ -22,7 +22,7 @@ from config import (
 )
 from gemini_client import GeminiClient
 
-# CODA Monochrome Luxury Palette
+# PickStyleGo Monochrome Luxury Palette
 NAVY = (0, 0, 0)           # #000000
 TERRACOTTA = (196, 168, 114)  # #C4A872
 CREAM = (255, 255, 255)    # #FFFFFF
@@ -85,7 +85,7 @@ def _wrap_text_px(
 
 
 def _build_pin_card_bytes(photo_bytes: bytes, title: str, category: str) -> bytes:
-    """Create crisp 1000x1500 vertical Pin card in coda palette."""
+    """Create crisp 1000x1500 vertical Pin card in PickStyleGo palette."""
     with Image.open(io.BytesIO(photo_bytes)) as photo:
         photo = photo.convert("RGB")
         target_w, photo_h = 1000, 860

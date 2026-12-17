@@ -90,11 +90,11 @@ def _optimize_bluesky(strategy: Dict[str, Any], gemini: GeminiClient) -> None:
 
         if gemini.has_keys():
             rec = gemini.generate_json(
-                f"Analyze top-performing Bluesky posts for coda (U.S. pets & home).\n"
+                f"Analyze top-performing Bluesky posts for PickStyleGo (fashion, beauty & style).\n"
                 f"Top posts: {rows[:10]}\n"
                 f"Bottom posts: {rows[-5:]}\n"
                 f'Return JSON: {{"winning_angles": ["..."], "best_hashtags": ["#..."], '
-                f'"top_categories": ["pet", "home"], "hook_template": "..."}}',
+                f'"top_categories": ["fashion", "beauty", "runway"], "hook_template": "..."}}',
                 max_output_tokens=1024,
                 temperature=0.2,
             )

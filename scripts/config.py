@@ -1,4 +1,4 @@
-"""Central configuration & shared helpers for coda Studio (Repo 2)."""
+"""Central configuration & shared helpers for PickStyleGo Studio (Repo 2)."""
 
 from __future__ import annotations
 

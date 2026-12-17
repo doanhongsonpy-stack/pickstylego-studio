@@ -1,4 +1,4 @@
-"""Fetch GA4 telemetry via Google Analytics Data API for coda."""
+"""Fetch GA4 telemetry via Google Analytics Data API for PickStyleGo."""
 
 from __future__ import annotations
 

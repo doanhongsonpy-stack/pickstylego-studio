@@ -328,7 +328,7 @@ def _render_subtitle_png(
     highlight_color: Tuple[int, int, int],
     out_png: Path,
 ) -> Path:
-    """Render 1080x220 transparent single-line uppercase caption with keyword highlight pill."""
+    """Render 1080x220 frosted dark pill caption with Champagne Gold keyword highlight."""
     w, h = 1080, 220
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
@@ -336,14 +336,14 @@ def _render_subtitle_png(
     upper_words = [wd.upper() for wd in words]
     kw_idx = _pick_keyword_index(upper_words)
 
-    font_size = 56
+    font_size = 58
     font = _load_font("sans", font_size)
     space_w = 18
     pad_x = 16
-    pad_y = 10
-    max_line_w = 900
+    pad_y = 9
+    max_line_w = 820
 
-    while font_size > 38:
+    while font_size > 36:
         font = _load_font("sans", font_size)
         widths = [draw.textbbox((0, 0), wd, font=font)[2] - draw.textbbox((0, 0), wd, font=font)[0] for wd in upper_words]
         total_w = sum(widths) + space_w * max(len(upper_words) - 1, 0) + pad_x * 2
@@ -356,6 +356,19 @@ def _render_subtitle_png(
     text_h = sample_box[3] - sample_box[1]
     total_w = sum(widths) + space_w * max(len(upper_words) - 1, 0)
 
+    box_pad_x, box_pad_y = 32, 22
+    bg_box = [
+        ((w - total_w) // 2 - box_pad_x, (h - text_h) // 2 - box_pad_y),
+        ((w + total_w) // 2 + box_pad_x, (h + text_h) // 2 + box_pad_y),
+    ]
+    draw.rounded_rectangle(
+        bg_box,
+        radius=24,
+        fill=(0, 0, 0, 195),
+        outline=(*WARM_GOLD, 165),
+        width=2,
+    )
+
     cur_x = (w - total_w) // 2
     text_y = (h - text_h) // 2 - sample_box[1]
 
@@ -366,14 +379,12 @@ def _render_subtitle_png(
                 (cur_x - pad_x, (h - text_h) // 2 - pad_y),
                 (cur_x + wd_w + pad_x, (h + text_h) // 2 + pad_y),
             ]
-            draw.rounded_rectangle(pill_box, radius=14, fill=(*highlight_color, 250))
+            draw.rounded_rectangle(pill_box, radius=14, fill=(*WARM_GOLD, 255))
             draw.text(
                 (cur_x, text_y),
                 wd,
-                fill=(*WHITE, 255),
+                fill=(*NAVY, 255),
                 font=font,
-                stroke_width=3,
-                stroke_fill=(0, 0, 0, 210),
             )
         else:
             draw.text(
@@ -381,8 +392,8 @@ def _render_subtitle_png(
                 wd,
                 fill=(*WHITE, 255),
                 font=font,
-                stroke_width=6,
-                stroke_fill=(0, 0, 0, 245),
+                stroke_width=3,
+                stroke_fill=(0, 0, 0, 220),
             )
         cur_x += wd_w + space_w
 
@@ -548,7 +559,7 @@ def _build_cover_hook_clip(cover_image_url: str, work_dir: Path) -> Optional[Pat
                     f"d={total_frames}:s=1080x1920:fps=30,"
                     "eq=contrast=1.10:saturation=1.08:brightness=-0.02,"
                     "unsharp=5:5:0.45:3:3:0.0,vignette=PI/5,"
-                    "fade=t=in:st=0:d=0.20,settb=AVTB,setsar=1"
+                    "settb=AVTB,setsar=1"
                 ),
                 "-t", str(HOOK_DURATION),
                 "-r", "30",
@@ -614,14 +625,13 @@ def render_reel_mp4(
     )
     for idx, clip in enumerate(clips_to_use):
         norm_out = work_dir / f"norm_{idx}.mp4"
-        vf = base_grade if (cover_clip or idx > 0) else f"{base_grade},fade=t=in:st=0:d=0.20"
         subprocess.run(
             [
                 "ffmpeg", "-y",
                 "-stream_loop", "-1",
                 "-i", str(clip),
                 "-t", str(broll_clip_dur),
-                "-vf", vf,
+                "-vf", base_grade,
                 "-r", "30",
                 "-an",
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
@@ -665,25 +675,26 @@ def render_reel_mp4(
     )
     broll_dur = max(audio_duration, cum_dur)
 
-    # 2. Build PNG assets: Watermark + Hook (0-3.2s animated slide-up) + Dynamic Subtitles (3.2s+)
+    # 2. Build PNG assets: Watermark + Hook (0-3.2s bright Frame 0 cover) + Dynamic Subtitles (3.2s+)
     watermark_png = _create_watermark_png(channel_code, channel_name, work_dir / "watermark.png")
     hook_png = _create_hook_overlay_png(hook_text, channel_name, work_dir / "hook.png")
     sub_items = _build_timed_subtitles(voiceover_script, caption_points, audio_duration, work_dir)
+    print(f"[render_reel] Built {len(sub_items)} timed subtitle cards for {job_id}.")
 
     cmd_overlay: List[str] = ["ffmpeg", "-y", "-i", str(broll_base), "-i", str(watermark_png), "-i", str(hook_png)]
     for sub_png, _, _ in sub_items:
         cmd_overlay.extend(["-i", str(sub_png)])
 
     filter_lines: List[str] = [
-        "[0:v][1:v]overlay=x=56:y=124[v_wm]",
-        f"[v_wm][2:v]overlay=x=0:y='if(lt(t,0.40),120*(1-t/0.40),0)':enable='between(t,0,{HOOK_DURATION:.1f})'[v_0]",
+        "[0:v][1:v]overlay=x=56:y=124:eof_action=repeat[v_wm]",
+        f"[v_wm][2:v]overlay=x=0:y=0:eof_action=repeat:enable='between(t,0,{HOOK_DURATION:.1f})'[v_0]",
     ]
     prev_label = "v_0"
     for idx, (_, start_t, end_t) in enumerate(sub_items):
         inp_idx = 3 + idx
         next_label = f"v_{idx + 1}"
         filter_lines.append(
-            f"[{prev_label}][{inp_idx}:v]overlay=x=0:y=1180:enable='between(t,{start_t:.2f},{end_t:.2f})'[{next_label}]"
+            f"[{prev_label}][{inp_idx}:v]overlay=x=0:y=1120:eof_action=repeat:enable='between(t,{start_t:.2f},{end_t:.2f})'[{next_label}]"
         )
         prev_label = next_label
 

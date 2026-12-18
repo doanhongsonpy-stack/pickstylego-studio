@@ -37,7 +37,11 @@ jobs:
           GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
           GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3-flash-preview' }}
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          COMPOSIO_PINTEREST_ACCOUNT: ${{ secrets.COMPOSIO_PINTEREST_ACCOUNT }}
           PINTEREST_ACCESS_TOKEN: ${{ secrets.PINTEREST_ACCESS_TOKEN }}
+          PINTEREST_BOARD_ID_FASHION: ${{ secrets.PINTEREST_BOARD_ID_FASHION }}
+          PINTEREST_BOARD_ID_BEAUTY: ${{ secrets.PINTEREST_BOARD_ID_BEAUTY }}
           PINTEREST_BOARD_ID_PET: ${{ secrets.PINTEREST_BOARD_ID_PET }}
           PINTEREST_BOARD_ID_HOME: ${{ secrets.PINTEREST_BOARD_ID_HOME }}
           NEWS_FEED_JSON_URL: https://pickstylego.com/data/news.json

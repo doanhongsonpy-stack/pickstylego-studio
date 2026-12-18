@@ -16,7 +16,7 @@ from composio_fb import (
     build_utm_article_url,
     format_composite_post_id,
 )
-from composio_ig import ComposioInstagramClient
+from composio_ig import ComposioInstagramClient, upload_temp_video_url
 from composio_tiktok import ComposioTikTokClient
 from composio_youtube import ComposioYouTubeClient
 from config import (
@@ -361,16 +361,23 @@ Return strictly JSON:
                     else:
                         print(f"[auto_pipeline] FB upload warning for {code}: {fb_exc}")
 
-            if can_post_ig and Path(reel_mp4).is_file():
+            shared_temp_video_url = ""
+            if (can_post_ig or can_post_tt) and Path(reel_mp4).is_file():
+                try:
+                    shared_temp_video_url = upload_temp_video_url(Path(reel_mp4))
+                except Exception as up_exc:
+                    print(f"[auto_pipeline] Shared temp MP4 upload warning for {code}: {up_exc}")
+
+            if can_post_ig and shared_temp_video_url:
                 if posted_any_platform:
                     human_jitter(8, 16)
                 try:
                     ig_caption = build_platform_caption(
                         "instagram", script_data["post_caption"], script_data.get("hook_text", ""), cand_cat
                     )
-                    ig_res = ig.publish_local_reel(
+                    ig_res = ig.publish_reel(
                         ig_account,
-                        reel_mp4,
+                        shared_temp_video_url,
                         ig_caption,
                         share_to_feed=True,
                     )
@@ -388,16 +395,16 @@ Return strictly JSON:
                     else:
                         print(f"[auto_pipeline] IG cross-post warning for {code}: {ig_exc}")
 
-            if can_post_tt and Path(reel_mp4).is_file():
+            if can_post_tt and shared_temp_video_url:
                 if posted_any_platform:
                     human_jitter(8, 16)
                 try:
                     tt_caption = build_platform_caption(
                         "tiktok", script_data["post_caption"], script_data.get("hook_text", ""), cand_cat
                     )
-                    tt_res = tt.publish_local_video(
+                    tt_res = tt.publish_video_url(
                         tiktok_account,
-                        reel_mp4,
+                        shared_temp_video_url,
                         tt_caption,
                     )
                     tiktok_publish_id = str(tt_res.get("publish_id") or "")

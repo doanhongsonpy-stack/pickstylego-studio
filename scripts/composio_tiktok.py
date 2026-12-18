@@ -12,6 +12,24 @@ from composio_ig import upload_temp_video_url
 TERMINAL_TIKTOK_STATUSES = {"PUBLISH_COMPLETE", "SEND_TO_USER_INBOX", "FAILED"}
 
 
+def _extract_publish_id(res: Any) -> str:
+    """Extract publish_id cleanly across nested Composio TikTok response shapes."""
+    if not isinstance(res, dict):
+        return ""
+    for candidate in (
+        res.get("publish_id"),
+        res.get("id"),
+        (res.get("data") or {}).get("publish_id") if isinstance(res.get("data"), dict) else None,
+        ((res.get("data") or {}).get("data") or {}).get("publish_id")
+        if isinstance(res.get("data"), dict) and isinstance(res["data"].get("data"), dict)
+        else None,
+    ):
+        val = str(candidate or "").strip()
+        if val:
+            return val
+    return ""
+
+
 class ComposioTikTokClient:
     """Publish short vertical videos to TikTok accounts via Composio MCP."""
 
@@ -52,12 +70,11 @@ class ComposioTikTokClient:
             else:
                 raise
 
-        publish_id = str(
-            res.get("publish_id") or res.get("data", {}).get("publish_id") or ""
-        ).strip()
+        publish_id = _extract_publish_id(res)
         status = "PROCESSING"
+        has_real_publish_id = bool(publish_id)
         for wait_s in (5, 10, 15):
-            if not publish_id:
+            if not has_real_publish_id:
                 break
             time.sleep(wait_s)
             try:
@@ -76,6 +93,9 @@ class ComposioTikTokClient:
             except Exception as poll_exc:
                 print(f"[composio_tiktok] Status poll warning for {publish_id}: {poll_exc}")
                 break
+
+        if not publish_id:
+            publish_id = f"tt-accepted-{int(time.time())}"
 
         return {
             "publish_id": publish_id,

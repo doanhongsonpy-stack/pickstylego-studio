@@ -39,13 +39,12 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3-flash-preview' }}
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
           COMPOSIO_FB_ACCOUNT: ${{ secrets.COMPOSIO_FB_ACCOUNT || 'YOUR_COMPOSIO_FB_ACCOUNT' }}
-          FB_PAGE_ID_CHD: ${{ secrets.FB_PAGE_ID_CHD }}
-          FB_PAGE_ID_PHD: ${{ secrets.FB_PAGE_ID_PHD }}
-          FB_PAGE_ID_DPA: ${{ secrets.FB_PAGE_ID_DPA }}
-          FB_PAGE_ID_CCI: ${{ secrets.FB_PAGE_ID_CCI }}
-          FB_PAGE_ID_CCH: ${{ secrets.FB_PAGE_ID_CCH }}
-          FB_PAGE_ID_SKL: ${{ secrets.FB_PAGE_ID_SKL }}
-          FB_PAGE_ID_EHD: ${{ secrets.FB_PAGE_ID_EHD }}
+          FB_PAGE_ID_PSG: ${{ secrets.FB_PAGE_ID_PSG }}
+          FB_PAGE_ID_RUNWAY: ${{ secrets.FB_PAGE_ID_RUNWAY }}
+          FB_PAGE_ID_BEAUTY: ${{ secrets.FB_PAGE_ID_BEAUTY }}
+          FB_PAGE_ID_STYLE: ${{ secrets.FB_PAGE_ID_STYLE }}
+          FB_PAGE_ID_SHOP: ${{ secrets.FB_PAGE_ID_SHOP }}
+          FB_PAGE_ID_LOOKBOOK: ${{ secrets.FB_PAGE_ID_LOOKBOOK }}
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
         run: python scripts/analyze_top3.py

@@ -38,5 +38,37 @@
     "category": "beauty",
     "via": "composio",
     "posted_at": "2026-12-18T19:45:02Z"
+  },
+  {
+    "article_id": "rss-8e78bb30",
+    "pin_id": "1086352741418607504",
+    "board_id": "1086352810056713725",
+    "category": "style",
+    "via": "composio",
+    "posted_at": "2026-12-19T16:03:01Z"
+  },
+  {
+    "article_id": "rss-92eadad2",
+    "pin_id": "1086352741418607563",
+    "board_id": "1086352810056713725",
+    "category": "shopping",
+    "via": "composio",
+    "posted_at": "2026-12-19T16:03:42Z"
+  },
+  {
+    "article_id": "rss-690c47d4",
+    "pin_id": "1086352741418607600",
+    "board_id": "1086352810056713725",
+    "category": "runway",
+    "via": "composio",
+    "posted_at": "2026-12-19T16:04:10Z"
+  },
+  {
+    "article_id": "rss-d53f301a",
+    "pin_id": "1086352741418607647",
+    "board_id": "1086352810056713725",
+    "category": "fashion",
+    "via": "composio",
+    "posted_at": "2026-12-19T16:04:53Z"
   }
 ]

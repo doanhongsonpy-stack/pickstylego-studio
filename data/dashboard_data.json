@@ -1,1 +1,408 @@
-{}
+{
+  "generated_at": "2026-12-19T17:13:17Z",
+  "summary": {
+    "total_reels_posted": 15,
+    "total_photo_posts": 0,
+    "total_pins_posted": 9,
+    "total_bluesky_posted": 0,
+    "total_replies_sent": 0
+  },
+  "channels": [
+    {
+      "code": "psg",
+      "name": "PickStyleGo Fashion Dispatch",
+      "mode": "reel",
+      "voice": "af_heart",
+      "posts_count": 10,
+      "preferred_layout": "split_headline"
+    },
+    {
+      "code": "runway",
+      "name": "PickStyleGo Runway Front Row",
+      "mode": "reel",
+      "voice": "am_michael",
+      "posts_count": 0,
+      "preferred_layout": "split_headline"
+    },
+    {
+      "code": "beauty",
+      "name": "PickStyleGo Beauty Studio",
+      "mode": "reel",
+      "voice": "af_bella",
+      "posts_count": 5,
+      "preferred_layout": "split_headline"
+    },
+    {
+      "code": "style",
+      "name": "PickStyleGo Style Edit",
+      "mode": "reel",
+      "voice": "bm_george",
+      "posts_count": 0,
+      "preferred_layout": "split_headline"
+    },
+    {
+      "code": "shop",
+      "name": "PickStyleGo Shop The Edit",
+      "mode": "reel",
+      "voice": "bm_lewis",
+      "posts_count": 0,
+      "preferred_layout": "-"
+    },
+    {
+      "code": "lookbook",
+      "name": "PickStyleGo Lookbook Daily",
+      "mode": "photo_post",
+      "voice": null,
+      "posts_count": 0,
+      "preferred_layout": "-"
+    }
+  ],
+  "ga4": {
+    "ga4_status": "unconfigured",
+    "sessions_7d": 0,
+    "users_7d": 0,
+    "pageviews_7d": 0,
+    "engaged_sessions_7d": 0,
+    "avg_session_duration_sec": 0.0,
+    "engagement_rate_pct": 0.0,
+    "promo_clicks_7d": 0,
+    "top_pages": [],
+    "daily": [],
+    "channels": [],
+    "devices": [],
+    "countries": [],
+    "us_states": [],
+    "utm_channels": []
+  },
+  "goatcounter": {
+    "status": "unconfigured",
+    "site": "",
+    "live_url": "https://.goatcounter.com/",
+    "visits_7d": 0,
+    "pageviews_7d": 0,
+    "daily": [],
+    "countries": [],
+    "devices": [],
+    "referrers": [],
+    "top_pages": []
+  },
+  "ehd_state": {
+    "warmup_started_at": null,
+    "website_unlocked": false,
+    "unlocked_at": null,
+    "posts_count": 0
+  },
+  "strategy": {
+    "updated_at": "2026-12-19T10:45:25Z",
+    "channels": {
+      "coda": {
+        "preferred_layout": "split_headline",
+        "hook_style": "question",
+        "best_hours_utc": [
+          14,
+          18,
+          22,
+          2
+        ],
+        "winning_topics": [],
+        "avg_retention_pct": 0.0
+      },
+      "runway": {
+        "preferred_layout": "split_headline",
+        "hook_style": "question",
+        "best_hours_utc": [
+          14,
+          18,
+          22,
+          2
+        ],
+        "winning_topics": [],
+        "avg_retention_pct": 0.0
+      },
+      "beauty": {
+        "preferred_layout": "split_headline",
+        "hook_style": "question",
+        "best_hours_utc": [
+          6,
+          0,
+          18
+        ],
+        "winning_topics": [
+          "Mature Skin Foundation",
+          "Beauty Forecast & Investment",
+          "Winter Skincare Routines"
+        ],
+        "avg_retention_pct": 21.4
+      },
+      "style": {
+        "preferred_layout": "split_headline",
+        "hook_style": "question",
+        "best_hours_utc": [
+          14,
+          18,
+          22,
+          2
+        ],
+        "winning_topics": [],
+        "avg_retention_pct": 0.0
+      },
+      "psg": {
+        "preferred_layout": "split_headline",
+        "hook_style": "question",
+        "best_hours_utc": [
+          0,
+          18,
+          6
+        ],
+        "winning_topics": [
+          "Celebrity Style Analysis",
+          "Red Carpet Trends",
+          "Fashion Architecture"
+        ],
+        "avg_retention_pct": 0.0
+      }
+    }
+  },
+  "daily_studio": [
+    {
+      "date": "2026-12-06",
+      "fb_posts": 0,
+      "social_posts": 0
+    },
+    {
+      "date": "2026-12-07",
+      "fb_posts": 0,
+      "social_posts": 0
+    },
+    {
+      "date": "2026-12-08",
+      "fb_posts": 0,
+      "social_posts": 0
+    },
+    {
+      "date": "2026-12-09",
+      "fb_posts": 0,
+      "social_posts": 0
+    },
+    {
+      "date": "2026-12-10",
+      "fb_posts": 0,
+      "social_posts": 0
+    },
+    {
+      "date": "2026-12-11",
+      "fb_posts": 0,
+      "social_posts": 0
+    },
+    {
+      "date": "2026-12-12",
+      "fb_posts": 0,
+      "social_posts": 0
+    },
+    {
+      "date": "2026-12-13",
+      "fb_posts": 0,
+      "social_posts": 0
+    },
+    {
+      "date": "2026-12-14",
+      "fb_posts": 0,
+      "social_posts": 0
+    },
+    {
+      "date": "2026-12-15",
+      "fb_posts": 0,
+      "social_posts": 0
+    },
+    {
+      "date": "2026-12-16",
+      "fb_posts": 0,
+      "social_posts": 0
+    },
+    {
+      "date": "2026-12-17",
+      "fb_posts": 6,
+      "social_posts": 1
+    },
+    {
+      "date": "2026-12-18",
+      "fb_posts": 4,
+      "social_posts": 4
+    },
+    {
+      "date": "2026-12-19",
+      "fb_posts": 5,
+      "social_posts": 4
+    }
+  ],
+  "recent_activity": [
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "rss-8e78bb30",
+      "url": "",
+      "posted_at": "2026-12-19T16:05:04Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "fashion",
+      "title": "rss-d53f301a",
+      "url": "https://www.pinterest.com/pin/1086352741418607647/",
+      "posted_at": "2026-12-19T16:04:53Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "runway",
+      "title": "rss-690c47d4",
+      "url": "https://www.pinterest.com/pin/1086352741418607600/",
+      "posted_at": "2026-12-19T16:04:10Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "shopping",
+      "title": "rss-92eadad2",
+      "url": "https://www.pinterest.com/pin/1086352741418607563/",
+      "posted_at": "2026-12-19T16:03:42Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "style",
+      "title": "rss-8e78bb30",
+      "url": "https://www.pinterest.com/pin/1086352741418607504/",
+      "posted_at": "2026-12-19T16:03:01Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "beauty",
+      "title": "rss-7ae72f21",
+      "url": "https://www.facebook.com/1633151596544734_122097593703591637",
+      "posted_at": "2026-12-19T06:14:41Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "rss-d53f301a",
+      "url": "https://www.facebook.com/1573567612496154_122102897949585150",
+      "posted_at": "2026-12-19T06:11:30Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "beauty",
+      "title": "rss-33a7843c",
+      "url": "https://www.facebook.com/1633151596544734_122097414039591637",
+      "posted_at": "2026-12-19T00:31:24Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "rss-3c3f5027",
+      "url": "https://www.facebook.com/1573567612496154_122102711505585150",
+      "posted_at": "2026-12-19T00:28:15Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "beauty",
+      "title": "rss-c5e00d97",
+      "url": "https://www.pinterest.com/pin/1086352741418541919/",
+      "posted_at": "2026-12-18T19:45:02Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "style",
+      "title": "rss-cabeb8e1",
+      "url": "https://www.pinterest.com/pin/1086352741418541889/",
+      "posted_at": "2026-12-18T19:44:33Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "fashion",
+      "title": "rss-93858c9d",
+      "url": "https://www.pinterest.com/pin/1086352741418541840/",
+      "posted_at": "2026-12-18T19:43:54Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "culture",
+      "title": "rss-9f2d2327",
+      "url": "https://www.pinterest.com/pin/1086352741418541819/",
+      "posted_at": "2026-12-18T19:43:17Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "beauty",
+      "title": "rss-c5e00d97",
+      "url": "https://www.facebook.com/1633151596544734_122097193155591637",
+      "posted_at": "2026-12-18T18:11:07Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "rss-3956fa8c",
+      "url": "https://www.facebook.com/1573567612496154_122102510571585150",
+      "posted_at": "2026-12-18T18:08:22Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "beauty",
+      "title": "rss-5818fa27",
+      "url": "https://www.facebook.com/1633151596544734_122096637249591637",
+      "posted_at": "2026-12-18T00:36:17Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "rss-6ee425e5",
+      "url": "https://www.facebook.com/1573567612496154_122101808835585150",
+      "posted_at": "2026-12-18T00:33:37Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "beauty",
+      "title": "shopmy-winter-beauty-2026",
+      "url": "https://www.facebook.com/1633151596544734_122096464581591637",
+      "posted_at": "2026-12-17T18:35:07Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "rss-8b3a9391",
+      "url": "",
+      "posted_at": "2026-12-17T18:32:36Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "rss-1903978c",
+      "url": "https://www.facebook.com/1573567612496154_122101571673585150",
+      "posted_at": "2026-12-17T18:00:35Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "shopmy-offduty-lounge-2026",
+      "url": "https://www.facebook.com/1573567612496154_122101560537585150",
+      "posted_at": "2026-12-17T17:37:57Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "shopmy-bags-sneakers-2026",
+      "url": "",
+      "posted_at": "2026-12-17T17:19:59Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "rss-ca30f394",
+      "url": "",
+      "posted_at": "2026-12-17T17:07:38Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "culture",
+      "title": "rss-ca30f394",
+      "url": "https://www.pinterest.com/pin/1086352741418445465/",
+      "posted_at": "2026-12-17T16:42:18Z"
+    }
+  ]
+}

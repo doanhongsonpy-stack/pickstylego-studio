@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -678,8 +679,13 @@ def render_reel_mp4(
     # 2. Build PNG assets: Watermark + Hook (0-3.2s bright Frame 0 cover) + Dynamic Subtitles (3.2s+)
     watermark_png = _create_watermark_png(channel_code, channel_name, work_dir / "watermark.png")
     hook_png = _create_hook_overlay_png(hook_text, channel_name, work_dir / "hook.png")
-    sub_items = _build_timed_subtitles(voiceover_script, caption_points, audio_duration, work_dir)
-    print(f"[render_reel] Built {len(sub_items)} timed subtitle cards for {job_id}.")
+    enable_subs = os.environ.get("ENABLE_VIDEO_SUBTITLES", "0").strip().lower() in ("1", "true", "yes")
+    if enable_subs:
+        sub_items = _build_timed_subtitles(voiceover_script, caption_points, audio_duration, work_dir)
+        print(f"[render_reel] Built {len(sub_items)} timed subtitle cards for {job_id}.")
+    else:
+        sub_items = []
+        print(f"[render_reel] Subtitles disabled (clean editorial visual mode) for {job_id}.")
 
     cmd_overlay: List[str] = ["ffmpeg", "-y", "-i", str(broll_base), "-i", str(watermark_png), "-i", str(hook_png)]
     for sub_png, _, _ in sub_items:

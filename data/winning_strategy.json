@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T11:39:23Z",
+  "updated_at": "2026-12-19T10:45:25Z",
   "channels": {
     "coda": {
       "preferred_layout": "split_headline",
@@ -29,13 +29,16 @@
       "preferred_layout": "split_headline",
       "hook_style": "question",
       "best_hours_utc": [
-        14,
-        18,
-        22,
-        2
+        6,
+        0,
+        18
       ],
-      "winning_topics": [],
-      "avg_retention_pct": 0.0
+      "winning_topics": [
+        "Mature Skin Foundation",
+        "Beauty Forecast & Investment",
+        "Winter Skincare Routines"
+      ],
+      "avg_retention_pct": 21.4
     },
     "style": {
       "preferred_layout": "split_headline",
@@ -47,6 +50,21 @@
         2
       ],
       "winning_topics": [],
+      "avg_retention_pct": 0.0
+    },
+    "psg": {
+      "preferred_layout": "split_headline",
+      "hook_style": "question",
+      "best_hours_utc": [
+        0,
+        18,
+        6
+      ],
+      "winning_topics": [
+        "Celebrity Style Analysis",
+        "Red Carpet Trends",
+        "Fashion Architecture"
+      ],
       "avg_retention_pct": 0.0
     }
   }

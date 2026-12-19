@@ -9,8 +9,16 @@ from typing import Any, Dict, List, Set
 from composio_fb import ComposioFacebookClient
 from config import CHANNELS_JSON, DATA_DIR, load_json, save_json
 from gemini_client import GeminiClient
+from platform_guard import human_jitter
 
 REPLIED_LOG_JSON = DATA_DIR / "replied_comments.json"
+SHOPMY_URL = "https://shopmy.us/shop/doanhongson1593gmailcom"
+HFB_URL = (
+    "https://herfantasybox.com/?growi=sean1"
+    "&utm_source=growi&utm_medium=affiliatedtc"
+    "&utm_campaign=ambassador-program&utm_term=sean1"
+)
+SITE_URL = "https://pickstylego.com/"
 
 
 def _allowed_page_ids() -> Set[str]:
@@ -46,6 +54,7 @@ def run_auto_reply() -> int:
     replied_ids: List[str] = load_json(REPLIED_LOG_JSON, [])
     seen = set(replied_ids)
     replies_sent = 0
+    buying_replies = 0
 
     for page in pages:
         page_id = str(page.get("id") or "")
@@ -61,6 +70,7 @@ def run_auto_reply() -> int:
 
         for post in posts:
             post_id = str(post.get("id") or "")
+            post_message = str(post.get("message") or post.get("story") or "")[:300].strip()
             if not post_id:
                 continue
             try:
@@ -75,15 +85,30 @@ def run_auto_reply() -> int:
                 if not cid or cid in seen or author_id == page_id or not text:
                     continue
 
-                prompt = f"""You manage the U.S. lifestyle Facebook Page "{page_name}".
+                prompt = f"""You manage the U.S. luxury fashion & beauty Facebook Page "{page_name}".
+Post context: "{post_message}"
 Reader comment: "{text}"
 
-Classify whether this comment is safe and friendly to reply to, or negative/hostile/spam (which MUST be skipped).
-If safe, write a warm, concise 1-2 sentence reply as the Page.
-Return JSON:
+Official PickStyleGo links (ONLY use one when intent is "buying_question"):
+- Her Fantasy Box clean botanical body care: {HFB_URL}
+- Curated fashion & beauty storefront (ShopMy): {SHOPMY_URL}
+- Full editorial magazine & buying guides: {SITE_URL}
+
+Classify the comment intent into exactly one of:
+- "buying_question": reader asks for a link, where to buy, brand name, price, or product recommendation.
+- "engagement": compliment, emoji, fashion opinion, or friendly general comment (NO links allowed in reply).
+- "negative": hostile, abusive, or complaint (MUST skip).
+- "spam": promotional bot/link spam (MUST skip).
+
+Rules:
+- If "negative" or "spam": set should_reply to false.
+- If "buying_question": reply warmly in 1-2 concise sentences as the Page and include the SINGLE most relevant official link above (use Her Fantasy Box URL only if the post or comment mentions Her Fantasy Box, botanical body wash, or body oil; use ShopMy URL for product/shopping requests; use {SITE_URL} for general style guide requests).
+- If "engagement": reply warmly in 1 crisp editorial sentence with NO URLs.
+
+Return strictly JSON:
 {{
   "should_reply": true/false,
-  "sentiment": "positive" | "question" | "neutral" | "negative" | "spam",
+  "intent": "buying_question" | "engagement" | "negative" | "spam",
   "reply_text": "..."
 }}"""
                 try:
@@ -91,20 +116,24 @@ Return JSON:
                     seen.add(cid)
                     replied_ids.append(cid)
 
-                    if not verdict.get("should_reply") or verdict.get("sentiment") in ("negative", "spam"):
+                    intent = str(verdict.get("intent") or "").strip().lower()
+                    if not verdict.get("should_reply") or intent in ("negative", "spam"):
                         continue
 
                     reply_msg = (verdict.get("reply_text") or "").strip()
                     if reply_msg:
                         fb.reply_to_comment_as_page(page_id=page_id, comment_id=cid, message=reply_msg)
                         replies_sent += 1
+                        if intent == "buying_question":
+                            buying_replies += 1
+                        human_jitter(3.0, 7.0)
                 except Exception:
                     continue
 
     save_json(REPLIED_LOG_JSON, replied_ids[-5000:])
     print(
         f"[auto_reply] Scanned {len(pages)}/{len(all_pages)} active pages at {datetime.now(timezone.utc).isoformat()}; "
-        f"sent {replies_sent} replies."
+        f"sent {replies_sent} replies ({buying_replies} buying_question)."
     )
     return replies_sent
 

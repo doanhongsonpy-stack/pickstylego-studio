@@ -337,6 +337,70 @@ class ComposioFacebookClient:
             },
         )
 
+    def publish_multi_photo_post(
+        self, page_id: str, image_urls: List[str], caption: str
+    ) -> Dict[str, Any]:
+        """Upload 3-8 unpublished photos and publish them as one Facebook multi-photo grid album post."""
+        page_token = self.get_page_access_token(page_id)
+        if not page_token:
+            raise RuntimeError(f"No Page access_token cached from Composio for page_id={page_id}.")
+
+        media_fbids: List[str] = []
+        for idx, img_url in enumerate(image_urls[:8], start=1):
+            clean_url = str(img_url or "").strip()
+            if not clean_url:
+                continue
+            try:
+                resp = requests.post(
+                    f"{FB_GRAPH_BASE}/{page_id}/photos",
+                    data={
+                        "url": clean_url,
+                        "published": "false",
+                        "access_token": page_token,
+                    },
+                    timeout=30,
+                )
+                if not resp.ok:
+                    print(
+                        f"[composio_fb] Photo {idx} upload failed HTTP {resp.status_code}: {resp.text[:200]}"
+                    )
+                    continue
+                photo_id = str(resp.json().get("id") or "").strip()
+                if photo_id:
+                    media_fbids.append(photo_id)
+            except Exception as exc:
+                print(f"[composio_fb] Photo {idx} upload error ({clean_url}): {exc}")
+
+        if len(media_fbids) < 3:
+            raise RuntimeError(
+                f"Need at least 3 uploaded photos for lookbook album, got {len(media_fbids)}."
+            )
+
+        feed_data: Dict[str, Any] = {
+            "message": caption,
+            "access_token": page_token,
+        }
+        for idx, mid in enumerate(media_fbids):
+            feed_data[f"attached_media[{idx}]"] = json.dumps({"media_fbid": mid})
+
+        feed_resp = requests.post(
+            f"{FB_GRAPH_BASE}/{page_id}/feed",
+            data=feed_data,
+            timeout=60,
+        )
+        if not feed_resp.ok:
+            raise RuntimeError(
+                f"Multi-photo feed publish failed HTTP {feed_resp.status_code}: {feed_resp.text[:300]}"
+            )
+        raw_post_id = str(feed_resp.json().get("id") or "").strip()
+        post_id = format_composite_post_id(page_id, raw_post_id) if raw_post_id else ""
+        return {
+            "id": post_id or raw_post_id,
+            "post_id": post_id or raw_post_id,
+            "media_count": len(media_fbids),
+            "media_fbids": media_fbids,
+        }
+
     def get_page_posts(self, page_id: str, limit: int = 10) -> List[Dict[str, Any]]:
         data = self.execute_action(
             "FACEBOOK_GET_PAGE_POSTS",

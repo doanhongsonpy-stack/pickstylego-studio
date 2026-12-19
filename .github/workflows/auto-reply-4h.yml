@@ -38,7 +38,7 @@ jobs:
           GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3-flash-preview' }}
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
-          COMPOSIO_FB_ACCOUNT: ${{ secrets.COMPOSIO_FB_ACCOUNT || 'YOUR_COMPOSIO_FB_ACCOUNT' }}
+          COMPOSIO_FB_ACCOUNT: ${{ secrets.COMPOSIO_FB_ACCOUNT || 'facebook_kerana-ninon' }}
           FB_PAGE_ID_PSG: ${{ secrets.FB_PAGE_ID_PSG }}
           FB_PAGE_ID_RUNWAY: ${{ secrets.FB_PAGE_ID_RUNWAY }}
           FB_PAGE_ID_BEAUTY: ${{ secrets.FB_PAGE_ID_BEAUTY }}

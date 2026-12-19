@@ -1,0 +1,74 @@
+name: Lookbook Multi-Photo Albums Daily
+
+on:
+  workflow_dispatch:
+    inputs:
+      force_test:
+        description: "Bypass warmup cooldown for manual Lookbook album test"
+        required: false
+        type: boolean
+        default: false
+  schedule:
+    - cron: "30 14,22 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: studio-data-write
+  cancel-in-progress: false
+
+jobs:
+  publish-lookbook:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run post_lookbook_album.py
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3-flash-preview' }}
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          COMPOSIO_FB_ACCOUNT: ${{ secrets.COMPOSIO_FB_ACCOUNT || 'facebook_kerana-ninon' }}
+          FB_PAGE_ID_PSG: ${{ secrets.FB_PAGE_ID_PSG }}
+          FB_PAGE_ID_RUNWAY: ${{ secrets.FB_PAGE_ID_RUNWAY }}
+          FB_PAGE_ID_BEAUTY: ${{ secrets.FB_PAGE_ID_BEAUTY }}
+          FB_PAGE_ID_STYLE: ${{ secrets.FB_PAGE_ID_STYLE }}
+          FB_PAGE_ID_SHOP: ${{ secrets.FB_PAGE_ID_SHOP }}
+          FB_PAGE_ID_LOOKBOOK: ${{ secrets.FB_PAGE_ID_LOOKBOOK }}
+          SITE_URL: https://pickstylego.com
+        run: |
+          if [ "${{ inputs.force_test }}" = "true" ]; then
+            python scripts/post_lookbook_album.py --force
+          else
+            python scripts/post_lookbook_album.py
+          fi
+
+      - name: Safe Git Push (studio-data-write)
+        run: |
+          rm -rf scripts/__pycache__
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(lookbook): log published multi-photo editorial albums"
+          git pull --rebase -X ours origin main
+          git push origin main

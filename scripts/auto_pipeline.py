@@ -35,6 +35,7 @@ from platform_guard import (
     can_post_to_platform,
     human_jitter,
     is_rate_limit_error,
+    score_commerce_intent,
 )
 from render_reel import LAYOUT_STYLES, render_reel_mp4
 from tts_kokoro import synthesize_voiceover
@@ -117,15 +118,14 @@ def _pick_candidate_article(
     if not fresh:
         return None
     topics_lower = [t.lower().strip() for t in (winning_topics or []) if str(t).strip()]
-    if topics_lower:
-        scored: List[tuple[int, int, Dict[str, Any]]] = []
-        for idx, art in enumerate(fresh):
-            hay = f"{art.get('title', '')} {art.get('excerpt', '')}".lower()
-            hits = sum(1 for kw in topics_lower if kw in hay)
-            scored.append((hits, -idx, art))
-        scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
-        return scored[0][2]
-    return fresh[0]
+    scored: List[tuple[int, int, Dict[str, Any]]] = []
+    for idx, art in enumerate(fresh):
+        hay = f"{art.get('title', '')} {art.get('excerpt', '')}".lower()
+        topic_hits = sum(1 for kw in topics_lower if kw in hay)
+        total_score = score_commerce_intent(art) + topic_hits * 15
+        scored.append((total_score, -idx, art))
+    scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    return scored[0][2]
 
 
 def run_reels_pipeline(max_channels_per_run: int | None = None) -> int:

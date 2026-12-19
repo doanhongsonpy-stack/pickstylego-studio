@@ -27,6 +27,7 @@ from platform_guard import (
     get_platform_limits,
     human_jitter,
     is_rate_limit_error,
+    score_commerce_intent,
 )
 
 # PickStyleGo Monochrome Luxury Palette
@@ -248,6 +249,17 @@ def publish_daily_pins(target_pins: int = 7) -> int:
     if not articles:
         print("[publish_pinterest] No articles fetched from primary or fallback feed.")
         return 0
+
+    ranked = sorted(
+        enumerate(articles),
+        key=lambda pair: (score_commerce_intent(pair[1]), -pair[0]),
+        reverse=True,
+    )
+    articles = [art for _, art in ranked]
+    print(
+        f"[publish_pinterest] Prioritized {len(articles)} articles by ShopMy commerce intent "
+        f"(top={articles[0].get('id')} score={score_commerce_intent(articles[0])})."
+    )
 
     gemini = GeminiClient()
     created = 0

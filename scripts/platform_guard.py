@@ -198,6 +198,38 @@ def build_platform_caption(
     return clean or (hook_text or "")
 
 
+COMMERCE_INTENT_KEYWORDS = (
+    "bag", "tote", "sneaker", "serum", "peptide", "led", "blush", "lip",
+    "perfume", "fragrance", "skincare", "makeup", "coat", "cashmere", "jacket",
+    "jogger", "legging", "gift", "edit", "worth buying", "routine", "wardrobe",
+    "dior", "vuori", "lululemon", "rhode", "laneige", "currentbody", "niod",
+    "misela", "adidas", "samba", "quiet luxury", "best", "shop",
+)
+
+
+def score_commerce_intent(article: Dict[str, Any]) -> int:
+    """Rank articles by ShopMy affiliate conversion potential for Pinterest & Reels."""
+    art_id = str(article.get("id") or "").strip().lower()
+    cat = str(article.get("category") or "").strip().lower()
+    hay = f"{article.get('title', '')} {article.get('excerpt', '')}".lower()
+
+    score = 0
+    if art_id.startswith("shopmy-"):
+        score += 50
+    if cat in ("shopping", "beauty"):
+        score += 25
+    elif cat in ("fashion", "style"):
+        score += 15
+
+    kw_points = 0
+    for kw in COMMERCE_INTENT_KEYWORDS:
+        if kw in hay:
+            kw_points += 10
+            if kw_points >= 60:
+                break
+    return score + kw_points
+
+
 def human_jitter(min_s: float = 8.0, max_s: float = 16.0) -> None:
     """Random human-like delay between consecutive API actions (no-op if DISABLE_JITTER=1)."""
     if os.environ.get("DISABLE_JITTER", "").strip() == "1":

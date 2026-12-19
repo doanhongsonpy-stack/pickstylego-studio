@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Báo cáo Điều hành CHD — coda</title>
+  <title>Báo cáo Điều hành PickStyleGo — Studio &amp; Website</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -759,23 +759,23 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-badge">CHD</div>
+        <div class="brand-badge">PSG</div>
         <div>
-          <div class="brand-title">Báo cáo Điều hành CHD</div>
-          <div class="brand-sub">6 Fanpage · Website · Social</div>
+          <div class="brand-title">Báo cáo Điều hành PickStyleGo</div>
+          <div class="brand-sub">PickStyleGo · Website · Social · ShopMy</div>
         </div>
       </div>
 
       <nav class="top-tabs" role="tablist" aria-label="Dashboard tabs">
-        <button id="tab-btn-fb" class="pill" type="button" data-tab="fb">6 Fanpage</button>
-        <button id="tab-btn-web" class="pill" type="button" data-tab="web">Website CHD</button>
+        <button id="tab-btn-fb" class="pill" type="button" data-tab="fb">Fanpage &amp; Reels</button>
+        <button id="tab-btn-web" class="pill" type="button" data-tab="web">Website PickStyleGo</button>
         <button id="tab-btn-social" class="pill" type="button" data-tab="social">Pinterest &amp; Bluesky</button>
       </nav>
 
       <div class="util-links">
-        <a id="live-gc-link" class="util-btn" href="https://YOUR_GOATCOUNTER_SITE.goatcounter.com/" target="_blank" rel="noopener">Live GC ↗</a>
+        <a id="live-gc-link" class="util-btn" href="https://analytics.google.com/" target="_blank" rel="noopener">GA4 Live ↗</a>
         <a class="util-btn" href="https://pickstylego.com/" target="_blank" rel="noopener">Trang báo</a>
-        <a class="util-btn util-hide-xs" href="https://shop.pickstylego.com/" target="_blank" rel="noopener">Shop ↗</a>
+        <a class="util-btn util-hide-xs" href="https://shopmy.us/shop/doanhongson1593gmailcom" target="_blank" rel="noopener">ShopMy ↗</a>
         <button class="util-btn util-hide-xs" type="button" onclick="window.print()">In báo cáo</button>
       </div>
     </div>
@@ -804,8 +804,8 @@
     (function () {
       "use strict";
 
-      const RAW_STUDIO_BASE = "https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/pet-home-studio/main/data";
-      const RAW_WEB_NEWS = "https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_GITHUB_USERNAME.github.io/main/data/news.json";
+      const RAW_STUDIO_BASE = "https://raw.githubusercontent.com/doanhongsonpy-stack/pickstylego-studio/main/data";
+      const RAW_WEB_NEWS = "https://raw.githubusercontent.com/doanhongsonpy-stack/pickstylego-web/main/data/news.json";
       const LIVE_NEWS_URL = "https://pickstylego.com/data/news.json";
 
       const state = {
@@ -928,11 +928,11 @@
             tip: "Cập nhật: " + (health.checked_at || "N/A") + " (" + okEndpoints + "/" + endpoints.length + " OK)"
           },
           {
-            label: "GoatCounter (" + (gc.site || "") + ")",
-            status: gcState,
+            label: "GA4 Live (G-9QR25W98ZH)",
+            status: gc.status === "ok" ? "ok" : ga4State,
             tip: gc.status === "ok"
-              ? ("Visits 7d: " + fmtNum(gc.visits_7d || 0) + " · Live: " + (gc.live_url || "https://YOUR_GOATCOUNTER_SITE.goatcounter.com/"))
-              : "Đang gắn tracking YOUR_GOATCOUNTER_SITE.goatcounter.com — chờ GOATCOUNTER_API_TOKEN để kéo API"
+              ? ("Visits 7d: " + fmtNum(gc.visits_7d || 0) + " · Live: " + (gc.live_url || "https://analytics.google.com/"))
+              : "GA4 G-9QR25W98ZH đang đo lường — thêm GA4_SERVICE_ACCOUNT_JSON để kéo số liệu vào bảng"
           },
           {
             label: "Visual QA",
@@ -1113,7 +1113,7 @@
         const headHtml =
           '<div class="page-head">' +
             '<div>' +
-              '<h1 class="page-title">Sức khỏe &amp; Traffic Website — coda</h1>' +
+              '<h1 class="page-title">Sức khỏe &amp; Traffic Website — PickStyleGo</h1>' +
               '<div class="page-meta">Cập nhật Studio: ' + esc(fmtTime(dash.generated_at)) +
               ' · Health check: ' + esc(fmtTime(health.checked_at)) +
               ' · GoatCounter (' + esc(gc.site || "") + '): ' + esc(gc.status || "unconfigured") +
@@ -1340,7 +1340,7 @@
         const headHtml =
           '<div class="page-head">' +
             '<div>' +
-              '<h1 class="page-title">Báo cáo vận hành nhóm 6 Fanpage — coda</h1>' +
+              '<h1 class="page-title">Báo cáo vận hành Studio &amp; Social — PickStyleGo</h1>' +
               '<div class="page-meta">Cập nhật: ' + esc(fmtTime(dash.generated_at)) + " · Tự làm mới 3 lần/ngày</div>" +
             "</div>" +
             '<div class="controls-wrap">' + periodButtonsHtml() + "</div>" +

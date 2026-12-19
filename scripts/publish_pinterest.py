@@ -10,8 +10,12 @@ from pathlib import Path
 from typing import Any, Dict, List
 from urllib.parse import urlencode
 
+import numpy as np
 import requests
 from PIL import Image, ImageDraw, ImageFont
+
+MAX_PINS_PER_COMMERCE_ARTICLE = 3
+REPIN_COOLDOWN_DAYS = 7
 
 from composio_fb import ComposioFacebookClient
 from config import (
@@ -106,61 +110,132 @@ def _wrap_text_px(
     return lines[:max_lines]
 
 
-def _build_pin_card_bytes(photo_bytes: bytes, title: str, category: str) -> bytes:
-    """Create crisp 1000x1500 vertical Pin card in PickStyleGo palette."""
+def _crop_cover_image(photo_bytes: bytes, target_w: int, target_h: int) -> Image.Image:
     with Image.open(io.BytesIO(photo_bytes)) as photo:
         photo = photo.convert("RGB")
-        target_w, photo_h = 1000, 860
-        scale = max(target_w / photo.width, photo_h / photo.height)
+        scale = max(target_w / photo.width, target_h / photo.height)
         resized = photo.resize(
-            (int(photo.width * scale), int(photo.height * scale)),
+            (int(photo.width * scale) + 2, int(photo.height * scale) + 2),
             Image.Resampling.LANCZOS,
         )
-        left = (resized.width - target_w) // 2
-        top = (resized.height - photo_h) // 2
-        hero = resized.crop((left, top, left + target_w, top + photo_h))
+        left = max(0, (resized.width - target_w) // 2)
+        top = max(0, (resized.height - target_h) // 2)
+        return resized.crop((left, top, left + target_w, top + target_h))
 
-    canvas = Image.new("RGB", (1000, 1500), CREAM)
-    canvas.paste(hero, (0, 0))
 
-    draw = ImageDraw.Draw(canvas)
-    # Terracotta divider strip between photo and Cream card
-    draw.rectangle([(0, 860), (1000, 872)], fill=TERRACOTTA)
-    draw.rectangle([(0, 872), (1000, 1500)], fill=CREAM)
-
-    badge_font = _load_font("sans", 30)
+def _build_pin_card_bytes(
+    photo_bytes: bytes,
+    title: str,
+    category: str,
+    variant: int = 0,
+) -> bytes:
+    """Create crisp 1000x1500 vertical Pin card using 3 rotating PickStyleGo templates."""
+    v = int(variant) % 3
     cat_key = (category or "fashion").strip().lower()
     badge_txt, badge_color = CATEGORY_BADGES.get(cat_key, ("FASHION & BAGS", NAVY))
-    b_box = draw.textbbox((0, 0), badge_txt, font=badge_font)
-    pill_w = (b_box[2] - b_box[0]) + 48
-    pill_h = 54
-    pill_x, pill_y = 60, 908
-    draw.rounded_rectangle(
-        [(pill_x, pill_y), (pill_x + pill_w, pill_y + pill_h)],
-        radius=12,
-        fill=badge_color,
-    )
-    draw.text((pill_x + 24, pill_y + 11), badge_txt, fill=CREAM, font=badge_font)
 
-    # Headline (58px-64px Merriweather Bold in Navy)
-    max_text_w = 880  # x=60..940
-    title_font = _load_font("serif", 64)
-    lines = _wrap_text_px(draw, title, title_font, max_text_w, max_lines=5)
-    if len(lines) > 4:
-        title_font = _load_font("serif", 58)
-        lines = _wrap_text_px(draw, title, title_font, max_text_w, max_lines=4)
+    if v == 1:
+        # Template 1: Full-Bleed Magazine Cover
+        hero = _crop_cover_image(photo_bytes, 1000, 1500).convert("RGBA")
+        arr = np.zeros((1500, 1000, 4), dtype=np.uint8)
+        top_end = 260
+        ys_top = np.arange(0, top_end, dtype=np.float32)
+        arr[:top_end, :, 3] = np.clip(((1.0 - ys_top / top_end) ** 1.4) * 145.0, 0, 145).astype(np.uint8)[:, None]
+        grad_start = 760
+        ys = np.arange(grad_start, 1500, dtype=np.float32)
+        t = (ys - grad_start) / float(1500 - grad_start)
+        arr[grad_start:, :, 3] = np.clip((t ** 1.25) * 245.0, 0, 245).astype(np.uint8)[:, None]
+        canvas = Image.alpha_composite(hero, Image.fromarray(arr, mode="RGBA")).convert("RGB")
+        draw = ImageDraw.Draw(canvas)
+        draw.rectangle([(34, 34), (966, 1466)], outline=TERRACOTTA, width=2)
 
-    line_box = draw.textbbox((0, 0), "Ag", font=title_font)
-    line_step = (line_box[3] - line_box[1]) + 16
-    y = 994
-    for ln in lines[:4]:
-        draw.text((60, y), ln, fill=NAVY, font=title_font)
-        y += line_step
+        kicker_txt = "THE EDIT  •  PICKSTYLEGO"
+        kicker_font = _load_font("sans", 24)
+        kb = draw.textbbox((0, 0), kicker_txt, font=kicker_font)
+        kw, kh = kb[2] - kb[0], kb[3] - kb[1]
+        pw, ph = kw + 56, kh + 28
+        px0 = (1000 - pw) // 2
+        draw.rounded_rectangle([(px0, 74), (px0 + pw, 74 + ph)], radius=999, fill=NAVY, outline=TERRACOTTA, width=2)
+        draw.text((px0 + 28, 74 + (ph - kh) // 2 - kb[1]), kicker_txt, fill=TERRACOTTA, font=kicker_font)
 
-    # Footer bar
-    draw.line([(60, 1392), (940, 1392)], fill=NAVY, width=2)
-    footer_font = _load_font("sans", 28)
-    draw.text((60, 1418), "PICKSTYLEGO.COM", fill=TERRACOTTA, font=footer_font)
+        title_font = _load_font("serif", 66)
+        lines = _wrap_text_px(draw, title.upper(), title_font, 840, max_lines=4)
+        if len(lines) > 3:
+            title_font = _load_font("serif", 58)
+            lines = _wrap_text_px(draw, title.upper(), title_font, 840, max_lines=4)
+        step = (draw.textbbox((0, 0), "Ag", font=title_font)[3] - draw.textbbox((0, 0), "Ag", font=title_font)[1]) + 18
+        y = 1350 - len(lines) * step
+        draw.rounded_rectangle([(430, y - 34), (570, y - 28)], radius=3, fill=TERRACOTTA)
+        for ln in lines:
+            lb = draw.textbbox((0, 0), ln, font=title_font)
+            draw.text(((1000 - (lb[2] - lb[0])) // 2, y), ln, fill=CREAM, font=title_font)
+            y += step
+        ft_font = _load_font("sans", 24)
+        fb = draw.textbbox((0, 0), badge_txt, font=ft_font)
+        draw.text(((1000 - (fb[2] - fb[0])) // 2, 1392), badge_txt, fill=TERRACOTTA, font=ft_font)
+    elif v == 2:
+        # Template 2: Dark Luxury Editorial Card
+        canvas = Image.new("RGB", (1000, 1500), NAVY)
+        hero = _crop_cover_image(photo_bytes, 880, 820)
+        canvas.paste(hero, (60, 60))
+        draw = ImageDraw.Draw(canvas)
+        draw.rectangle([(56, 56), (944, 884)], outline=TERRACOTTA, width=2)
+        draw.line([(60, 922), (940, 922)], fill=TERRACOTTA, width=3)
+        draw.line([(60, 932), (940, 932)], fill=TERRACOTTA, width=1)
+
+        title_font = _load_font("serif", 60)
+        lines = _wrap_text_px(draw, title, title_font, 880, max_lines=4)
+        if len(lines) > 3:
+            title_font = _load_font("serif", 54)
+            lines = _wrap_text_px(draw, title, title_font, 880, max_lines=4)
+        step = (draw.textbbox((0, 0), "Ag", font=title_font)[3] - draw.textbbox((0, 0), "Ag", font=title_font)[1]) + 16
+        y = 978
+        for ln in lines[:4]:
+            draw.text((60, y), ln, fill=CREAM, font=title_font)
+            y += step
+
+        pill_txt = "EDITOR'S PICK  •  PICKSTYLEGO.COM"
+        pf = _load_font("sans", 24)
+        pb = draw.textbbox((0, 0), pill_txt, font=pf)
+        pw, ph = (pb[2] - pb[0]) + 52, (pb[3] - pb[1]) + 28
+        draw.rounded_rectangle([(60, 1384), (60 + pw, 1384 + ph)], radius=999, fill=TERRACOTTA)
+        draw.text((86, 1384 + (ph - (pb[3] - pb[1])) // 2 - pb[1]), pill_txt, fill=NAVY, font=pf)
+    else:
+        # Template 0: Classic White Editorial Card
+        hero = _crop_cover_image(photo_bytes, 1000, 860)
+        canvas = Image.new("RGB", (1000, 1500), CREAM)
+        canvas.paste(hero, (0, 0))
+        draw = ImageDraw.Draw(canvas)
+        draw.rectangle([(0, 860), (1000, 872)], fill=TERRACOTTA)
+        draw.rectangle([(0, 872), (1000, 1500)], fill=CREAM)
+
+        badge_font = _load_font("sans", 30)
+        b_box = draw.textbbox((0, 0), badge_txt, font=badge_font)
+        pill_w = (b_box[2] - b_box[0]) + 48
+        pill_h = 54
+        pill_x, pill_y = 60, 908
+        draw.rounded_rectangle(
+            [(pill_x, pill_y), (pill_x + pill_w, pill_y + pill_h)],
+            radius=12,
+            fill=badge_color,
+        )
+        draw.text((pill_x + 24, pill_y + 11), badge_txt, fill=CREAM, font=badge_font)
+
+        title_font = _load_font("serif", 64)
+        lines = _wrap_text_px(draw, title, title_font, 880, max_lines=5)
+        if len(lines) > 4:
+            title_font = _load_font("serif", 58)
+            lines = _wrap_text_px(draw, title, title_font, 880, max_lines=4)
+        line_box = draw.textbbox((0, 0), "Ag", font=title_font)
+        line_step = (line_box[3] - line_box[1]) + 16
+        y = 994
+        for ln in lines[:4]:
+            draw.text((60, y), ln, fill=NAVY, font=title_font)
+            y += line_step
+
+        draw.line([(60, 1392), (940, 1392)], fill=NAVY, width=2)
+        footer_font = _load_font("sans", 28)
+        draw.text((60, 1418), "PICKSTYLEGO.COM", fill=TERRACOTTA, font=footer_font)
 
     buf = io.BytesIO()
     canvas.save(buf, format="JPEG", quality=90, optimize=True)
@@ -204,10 +279,62 @@ def _download_image_bytes(image_url: str) -> bytes:
     raise RuntimeError(f"Failed to download Pin image from {image_url}: {last_err}")
 
 
-def _build_pin_card_base64(image_url: str, title: str, category: str) -> str:
+def _parse_iso_dt(iso_str: str) -> datetime | None:
+    raw = (iso_str or "").strip()
+    if not raw:
+        return None
+    try:
+        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        return dt if dt.tzinfo is not None else dt.replace(tzinfo=timezone.utc)
+    except Exception:
+        return None
+
+
+def _select_pin_candidates(
+    articles: List[Dict[str, Any]],
+    posted: List[Dict[str, Any]],
+    now_utc: datetime,
+) -> List[tuple[Dict[str, Any], int]]:
+    """Select eligible (article, variant) pairs: up to 3 variants spaced 7+ days for ShopMy/commerce articles."""
+    prior: Dict[str, Dict[str, Any]] = {}
+    for p in posted:
+        aid = str(p.get("article_id") or "")
+        if not aid:
+            continue
+        info = prior.setdefault(aid, {"count": 0, "latest_dt": None})
+        info["count"] += 1
+        dt = _parse_iso_dt(str(p.get("posted_at") or ""))
+        if dt and (info["latest_dt"] is None or dt > info["latest_dt"]):
+            info["latest_dt"] = dt
+
+    candidates: List[tuple[int, int, int, Dict[str, Any], int]] = []
+    for idx, art in enumerate(articles):
+        aid = str(art.get("id") or "")
+        if not aid:
+            continue
+        score = score_commerce_intent(art)
+        info = prior.get(aid)
+        if not info:
+            variant = 0
+        elif (
+            score >= 50
+            and info["count"] < MAX_PINS_PER_COMMERCE_ARTICLE
+            and info["latest_dt"] is not None
+            and (now_utc - info["latest_dt"]).days >= REPIN_COOLDOWN_DAYS
+        ):
+            variant = int(info["count"])
+        else:
+            continue
+        candidates.append((score, 1 if variant == 0 else 0, -idx, art, variant))
+
+    candidates.sort(key=lambda x: (x[0], x[1], x[2]), reverse=True)
+    return [(art, variant) for _, _, _, art, variant in candidates]
+
+
+def _build_pin_card_base64(image_url: str, title: str, category: str, variant: int = 0) -> str:
     """Download hero image and encode 1000x1500 vertical Pin card as base64."""
     img_bytes = _download_image_bytes(image_url)
-    return base64.b64encode(_build_pin_card_bytes(img_bytes, title, category)).decode("ascii")
+    return base64.b64encode(_build_pin_card_bytes(img_bytes, title, category, variant=variant)).decode("ascii")
 
 
 def publish_daily_pins(target_pins: int = 7) -> int:
@@ -244,62 +371,76 @@ def publish_daily_pins(target_pins: int = 7) -> int:
         print(f"[publish_pinterest] Daily warmup quota reached ({posted_today}/{daily_limit}, age={age_days}d).")
         return 0
 
-    posted_ids = {p.get("article_id") for p in posted}
     articles = _fetch_articles()
     if not articles:
         print("[publish_pinterest] No articles fetched from primary or fallback feed.")
         return 0
 
-    ranked = sorted(
-        enumerate(articles),
-        key=lambda pair: (score_commerce_intent(pair[1]), -pair[0]),
-        reverse=True,
-    )
-    articles = [art for _, art in ranked]
+    candidates = _select_pin_candidates(articles, posted, now_utc)
+    if not candidates:
+        print("[publish_pinterest] No eligible fresh or cooldown-ready articles to pin.")
+        return 0
     print(
-        f"[publish_pinterest] Prioritized {len(articles)} articles by ShopMy commerce intent "
-        f"(top={articles[0].get('id')} score={score_commerce_intent(articles[0])})."
+        f"[publish_pinterest] Selected {len(candidates)} Multi-Pin candidates "
+        f"(top={candidates[0][0].get('id')} v{candidates[0][1] + 1} score={score_commerce_intent(candidates[0][0])})."
     )
 
     gemini = GeminiClient()
     created = 0
-    for art in articles:
+    for art, variant in candidates:
         if created >= remaining_quota:
             break
-        if art.get("id") in posted_ids:
-            continue
 
         cat = str(art.get("category") or "fashion").strip().lower()
         board_id = (board_beauty or board_fashion) if cat == "beauty" else (board_fashion or board_beauty)
         if not board_id:
             continue
 
+        pin_title = art["title"]
         seo_desc = f"{art['title']} — {art.get('excerpt', '')}"
         if gemini.has_keys():
             try:
-                res = gemini.generate_json(
-                    f"Write a Pinterest SEO description between 440 and 490 characters for U.S. readers.\n"
-                    f"Title: {art['title']}\nSummary: {art.get('excerpt', '')}\n"
-                    f"Include 4 relevant keywords naturally and end with a gentle save-for-later call to action.\n"
-                    f'Return JSON: {{"description": "..."}}',
-                    max_output_tokens=1024,
-                    temperature=0.4,
-                )
-                seo_desc = res["description"].strip()[:495]
+                if variant > 0:
+                    res = gemini.generate_json(
+                        f"Create a fresh alternative Pinterest hook title (max 88 chars) and SEO description (440-490 chars) for U.S. readers.\n"
+                        f"Original Title: {art['title']}\nSummary: {art.get('excerpt', '')}\n"
+                        f"Angle: Highlight a distinct search angle (variant #{variant + 1}, e.g. styling tip, gift edit, or quiet-luxury staple).\n"
+                        f'Return JSON: {{"title": "...", "description": "..."}}',
+                        max_output_tokens=1024,
+                        temperature=0.6,
+                    )
+                    if res.get("title"):
+                        pin_title = str(res["title"]).strip()[:95]
+                    seo_desc = str(res.get("description") or seo_desc).strip()[:495]
+                else:
+                    res = gemini.generate_json(
+                        f"Write a Pinterest SEO description between 440 and 490 characters for U.S. readers.\n"
+                        f"Title: {art['title']}\nSummary: {art.get('excerpt', '')}\n"
+                        f"Include 4 relevant keywords naturally and end with a gentle save-for-later call to action.\n"
+                        f'Return JSON: {{"description": "..."}}',
+                        max_output_tokens=1024,
+                        temperature=0.4,
+                    )
+                    seo_desc = res["description"].strip()[:495]
             except Exception:
                 pass
 
         sep = "&" if "?" in art["url"] else "?"
-        utm_qs = urlencode({"utm_source": "pinterest", "utm_medium": "pin", "utm_campaign": cat})
+        utm_qs = urlencode({
+            "utm_source": "pinterest",
+            "utm_medium": "pin",
+            "utm_campaign": cat,
+            "utm_content": f"pin_v{variant + 1}",
+        })
         utm_link = f"{art['url']}{sep}{utm_qs}"
 
         try:
-            img_b64 = _build_pin_card_base64(art["image_url"], art["title"], cat)
+            img_b64 = _build_pin_card_base64(art["image_url"], pin_title, cat, variant=variant)
             pin_payload: Dict[str, Any] = {
                 "board_id": board_id,
-                "title": art["title"][:100],
+                "title": pin_title[:100],
                 "description": seo_desc[:800],
-                "alt_text": art["title"][:500],
+                "alt_text": pin_title[:500],
                 "link": utm_link,
                 "media_source": {
                     "source_type": "image_base64",
@@ -341,11 +482,11 @@ def publish_daily_pins(target_pins: int = 7) -> int:
                     "pin_id": pin_id,
                     "board_id": board_id,
                     "category": cat,
+                    "variant": variant,
                     "via": "composio" if use_composio else "pinterest_v5",
                     "posted_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 }
             )
-            posted_ids.add(art["id"])
             created += 1
             if created < remaining_quota:
                 human_jitter(20, 40)

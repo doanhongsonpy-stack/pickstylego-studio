@@ -70,5 +70,41 @@
     "category": "fashion",
     "via": "composio",
     "posted_at": "2026-12-19T16:04:53Z"
+  },
+  {
+    "article_id": "shopmy-winter-beauty-2026",
+    "pin_id": "1086352741418703247",
+    "board_id": "1086352810056713730",
+    "category": "beauty",
+    "variant": 0,
+    "via": "composio",
+    "posted_at": "2026-12-20T19:16:21Z"
+  },
+  {
+    "article_id": "shopmy-winter-edit-2026",
+    "pin_id": "1086352741418703298",
+    "board_id": "1086352810056713725",
+    "category": "shopping",
+    "variant": 0,
+    "via": "composio",
+    "posted_at": "2026-12-20T19:17:00Z"
+  },
+  {
+    "article_id": "shopmy-bags-sneakers-2026",
+    "pin_id": "1086352741418703359",
+    "board_id": "1086352810056713725",
+    "category": "fashion",
+    "variant": 0,
+    "via": "composio",
+    "posted_at": "2026-12-20T19:17:37Z"
+  },
+  {
+    "article_id": "shopmy-offduty-lounge-2026",
+    "pin_id": "1086352741418703391",
+    "board_id": "1086352810056713725",
+    "category": "style",
+    "variant": 0,
+    "via": "composio",
+    "posted_at": "2026-12-20T19:18:03Z"
   }
 ]

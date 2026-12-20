@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-20T15:10:44Z",
+  "generated_at": "2026-12-20T20:30:29Z",
   "summary": {
-    "total_reels_posted": 18,
+    "total_reels_posted": 20,
     "total_photo_posts": 0,
-    "total_pins_posted": 9,
+    "total_pins_posted": 13,
     "total_bluesky_posted": 0,
     "total_replies_sent": 0
   },
@@ -13,7 +13,7 @@
       "name": "PickStyleGo Fashion Dispatch",
       "mode": "reel",
       "voice": "af_heart",
-      "posts_count": 15,
+      "posts_count": 16,
       "preferred_layout": "split_headline"
     },
     {
@@ -29,7 +29,7 @@
       "name": "PickStyleGo Beauty Studio",
       "mode": "reel",
       "voice": "af_bella",
-      "posts_count": 7,
+      "posts_count": 8,
       "preferred_layout": "split_headline"
     },
     {
@@ -231,11 +231,53 @@
     },
     {
       "date": "2026-12-20",
-      "fb_posts": 3,
-      "social_posts": 0
+      "fb_posts": 5,
+      "social_posts": 4
     }
   ],
   "recent_activity": [
+    {
+      "platform": "pinterest",
+      "channel": "style",
+      "title": "shopmy-offduty-lounge-2026",
+      "url": "https://www.pinterest.com/pin/1086352741418703391/",
+      "posted_at": "2026-12-20T19:18:03Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "fashion",
+      "title": "shopmy-bags-sneakers-2026",
+      "url": "https://www.pinterest.com/pin/1086352741418703359/",
+      "posted_at": "2026-12-20T19:17:37Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "shopping",
+      "title": "shopmy-winter-edit-2026",
+      "url": "https://www.pinterest.com/pin/1086352741418703298/",
+      "posted_at": "2026-12-20T19:17:00Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "beauty",
+      "title": "shopmy-winter-beauty-2026",
+      "url": "https://www.pinterest.com/pin/1086352741418703247/",
+      "posted_at": "2026-12-20T19:16:21Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "beauty",
+      "title": "rss-1175fb7f",
+      "url": "https://www.facebook.com/1633151596544734_122099040489591637",
+      "posted_at": "2026-12-20T17:48:49Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "rss-cedaa4a7",
+      "url": "https://www.facebook.com/1573567612496154_122104555029585150",
+      "posted_at": "2026-12-20T17:46:30Z"
+    },
     {
       "platform": "facebook",
       "channel": "psg",
@@ -368,48 +410,6 @@
       "title": "rss-93858c9d",
       "url": "https://www.pinterest.com/pin/1086352741418541840/",
       "posted_at": "2026-12-18T19:43:54Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "culture",
-      "title": "rss-9f2d2327",
-      "url": "https://www.pinterest.com/pin/1086352741418541819/",
-      "posted_at": "2026-12-18T19:43:17Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "beauty",
-      "title": "rss-c5e00d97",
-      "url": "https://www.facebook.com/1633151596544734_122097193155591637",
-      "posted_at": "2026-12-18T18:11:07Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "psg",
-      "title": "rss-3956fa8c",
-      "url": "https://www.facebook.com/1573567612496154_122102510571585150",
-      "posted_at": "2026-12-18T18:08:22Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "beauty",
-      "title": "rss-5818fa27",
-      "url": "https://www.facebook.com/1633151596544734_122096637249591637",
-      "posted_at": "2026-12-18T00:36:17Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "psg",
-      "title": "rss-6ee425e5",
-      "url": "https://www.facebook.com/1573567612496154_122101808835585150",
-      "posted_at": "2026-12-18T00:33:37Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "beauty",
-      "title": "shopmy-winter-beauty-2026",
-      "url": "https://www.facebook.com/1633151596544734_122096464581591637",
-      "posted_at": "2026-12-17T18:35:07Z"
     }
   ]
 }

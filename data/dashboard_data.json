@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-20T20:30:29Z",
+  "generated_at": "2026-12-21T07:02:05Z",
   "summary": {
-    "total_reels_posted": 20,
+    "total_reels_posted": 22,
     "total_photo_posts": 0,
     "total_pins_posted": 13,
     "total_bluesky_posted": 0,
@@ -13,7 +13,7 @@
       "name": "PickStyleGo Fashion Dispatch",
       "mode": "reel",
       "voice": "af_heart",
-      "posts_count": 16,
+      "posts_count": 17,
       "preferred_layout": "split_headline"
     },
     {
@@ -29,7 +29,7 @@
       "name": "PickStyleGo Beauty Studio",
       "mode": "reel",
       "voice": "af_bella",
-      "posts_count": 8,
+      "posts_count": 9,
       "preferred_layout": "split_headline"
     },
     {
@@ -165,11 +165,6 @@
   },
   "daily_studio": [
     {
-      "date": "2026-12-07",
-      "fb_posts": 0,
-      "social_posts": 0
-    },
-    {
       "date": "2026-12-08",
       "fb_posts": 0,
       "social_posts": 0
@@ -233,9 +228,28 @@
       "date": "2026-12-20",
       "fb_posts": 5,
       "social_posts": 4
+    },
+    {
+      "date": "2026-12-21",
+      "fb_posts": 2,
+      "social_posts": 0
     }
   ],
   "recent_activity": [
+    {
+      "platform": "facebook",
+      "channel": "beauty",
+      "title": "rss-dcf5c7e6",
+      "url": "https://www.facebook.com/1633151596544734_122099314773591637",
+      "posted_at": "2026-12-21T00:29:36Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "rss-d9e38b13",
+      "url": "https://www.facebook.com/1573567612496154_122104872165585150",
+      "posted_at": "2026-12-21T00:26:59Z"
+    },
     {
       "platform": "pinterest",
       "channel": "style",
@@ -396,20 +410,6 @@
       "title": "rss-c5e00d97",
       "url": "https://www.pinterest.com/pin/1086352741418541919/",
       "posted_at": "2026-12-18T19:45:02Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "style",
-      "title": "rss-cabeb8e1",
-      "url": "https://www.pinterest.com/pin/1086352741418541889/",
-      "posted_at": "2026-12-18T19:44:33Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "fashion",
-      "title": "rss-93858c9d",
-      "url": "https://www.pinterest.com/pin/1086352741418541840/",
-      "posted_at": "2026-12-18T19:43:54Z"
     }
   ]
 }

@@ -106,5 +106,41 @@
     "variant": 0,
     "via": "composio",
     "posted_at": "2026-12-20T19:18:03Z"
+  },
+  {
+    "article_id": "evergreen-herfantasybox-body-care-2026",
+    "pin_id": "1086352741418792367",
+    "board_id": "1086352810056713730",
+    "category": "beauty",
+    "variant": 0,
+    "via": "composio",
+    "posted_at": "2026-12-21T22:33:06Z"
+  },
+  {
+    "article_id": "rss-62100293",
+    "pin_id": "1086352741418792410",
+    "board_id": "1086352810056713725",
+    "category": "shopping",
+    "variant": 0,
+    "via": "composio",
+    "posted_at": "2026-12-21T22:33:50Z"
+  },
+  {
+    "article_id": "rss-1175fb7f",
+    "pin_id": "1086352741418792436",
+    "board_id": "1086352810056713730",
+    "category": "beauty",
+    "variant": 0,
+    "via": "composio",
+    "posted_at": "2026-12-21T22:34:32Z"
+  },
+  {
+    "article_id": "rss-293eb7b1",
+    "pin_id": "1086352741418792491",
+    "board_id": "1086352810056713725",
+    "category": "shopping",
+    "variant": 0,
+    "via": "composio",
+    "posted_at": "2026-12-21T22:35:19Z"
   }
 ]

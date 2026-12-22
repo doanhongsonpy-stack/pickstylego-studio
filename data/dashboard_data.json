@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-21T18:47:43Z",
+  "generated_at": "2026-12-22T07:26:58Z",
   "summary": {
-    "total_reels_posted": 24,
+    "total_reels_posted": 25,
     "total_photo_posts": 0,
-    "total_pins_posted": 13,
+    "total_pins_posted": 17,
     "total_bluesky_posted": 0,
     "total_replies_sent": 0
   },
@@ -13,7 +13,7 @@
       "name": "PickStyleGo Fashion Dispatch",
       "mode": "reel",
       "voice": "af_heart",
-      "posts_count": 18,
+      "posts_count": 20,
       "preferred_layout": "split_headline"
     },
     {
@@ -29,7 +29,7 @@
       "name": "PickStyleGo Beauty Studio",
       "mode": "reel",
       "voice": "af_bella",
-      "posts_count": 10,
+      "posts_count": 11,
       "preferred_layout": "split_headline"
     },
     {
@@ -166,11 +166,6 @@
   },
   "daily_studio": [
     {
-      "date": "2026-12-08",
-      "fb_posts": 0,
-      "social_posts": 0
-    },
-    {
       "date": "2026-12-09",
       "fb_posts": 0,
       "social_posts": 0
@@ -232,11 +227,65 @@
     },
     {
       "date": "2026-12-21",
-      "fb_posts": 4,
+      "fb_posts": 5,
+      "social_posts": 4
+    },
+    {
+      "date": "2026-12-22",
+      "fb_posts": 2,
       "social_posts": 0
     }
   ],
   "recent_activity": [
+    {
+      "platform": "facebook",
+      "channel": "beauty",
+      "title": "The Winter Escape: How I Rebuilt My Skin Barrier After 79 Days Without Sun",
+      "url": "https://www.facebook.com/1633151596544734_122100345483591637",
+      "posted_at": "2026-12-22T03:28:12Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "The Architecture of the Arc: Kendall Jenner’s Layered Cut Defines the Season",
+      "url": "https://www.facebook.com/1573567612496154_122106019965585150",
+      "posted_at": "2026-12-22T03:27:09Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "shopping",
+      "title": "rss-293eb7b1",
+      "url": "https://www.pinterest.com/pin/1086352741418792491/",
+      "posted_at": "2026-12-21T22:35:19Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "beauty",
+      "title": "rss-1175fb7f",
+      "url": "https://www.pinterest.com/pin/1086352741418792436/",
+      "posted_at": "2026-12-21T22:34:32Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "shopping",
+      "title": "rss-62100293",
+      "url": "https://www.pinterest.com/pin/1086352741418792410/",
+      "posted_at": "2026-12-21T22:33:50Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "beauty",
+      "title": "evergreen-herfantasybox-body-care-2026",
+      "url": "https://www.pinterest.com/pin/1086352741418792367/",
+      "posted_at": "2026-12-21T22:33:06Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "rss-1a7b156a",
+      "url": "",
+      "posted_at": "2026-12-21T21:40:54Z"
+    },
     {
       "platform": "facebook",
       "channel": "beauty",
@@ -362,55 +411,6 @@
       "title": "rss-8e78bb30",
       "url": "",
       "posted_at": "2026-12-19T16:05:04Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "fashion",
-      "title": "rss-d53f301a",
-      "url": "https://www.pinterest.com/pin/1086352741418607647/",
-      "posted_at": "2026-12-19T16:04:53Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "runway",
-      "title": "rss-690c47d4",
-      "url": "https://www.pinterest.com/pin/1086352741418607600/",
-      "posted_at": "2026-12-19T16:04:10Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "shopping",
-      "title": "rss-92eadad2",
-      "url": "https://www.pinterest.com/pin/1086352741418607563/",
-      "posted_at": "2026-12-19T16:03:42Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "style",
-      "title": "rss-8e78bb30",
-      "url": "https://www.pinterest.com/pin/1086352741418607504/",
-      "posted_at": "2026-12-19T16:03:01Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "beauty",
-      "title": "rss-7ae72f21",
-      "url": "https://www.facebook.com/1633151596544734_122097593703591637",
-      "posted_at": "2026-12-19T06:14:41Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "psg",
-      "title": "rss-d53f301a",
-      "url": "https://www.facebook.com/1573567612496154_122102897949585150",
-      "posted_at": "2026-12-19T06:11:30Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "beauty",
-      "title": "rss-33a7843c",
-      "url": "https://www.facebook.com/1633151596544734_122097414039591637",
-      "posted_at": "2026-12-19T00:31:24Z"
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-22T16:36:01Z",
+  "generated_at": "2026-12-22T21:51:54Z",
   "summary": {
-    "total_reels_posted": 27,
+    "total_reels_posted": 28,
     "total_photo_posts": 0,
-    "total_pins_posted": 17,
+    "total_pins_posted": 23,
     "total_bluesky_posted": 0,
     "total_replies_sent": 0
   },
@@ -13,7 +13,7 @@
       "name": "PickStyleGo Fashion Dispatch",
       "mode": "reel",
       "voice": "af_heart",
-      "posts_count": 21,
+      "posts_count": 22,
       "preferred_layout": "split_headline"
     },
     {
@@ -232,11 +232,60 @@
     },
     {
       "date": "2026-12-22",
-      "fb_posts": 4,
-      "social_posts": 0
+      "fb_posts": 5,
+      "social_posts": 6
     }
   ],
   "recent_activity": [
+    {
+      "platform": "pinterest",
+      "channel": "fashion",
+      "title": "rss-cb5c8bf0",
+      "url": "https://www.pinterest.com/pin/1086352741418866382/",
+      "posted_at": "2026-12-22T20:52:02Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "beauty",
+      "title": "rss-7ae72f21",
+      "url": "https://www.pinterest.com/pin/1086352741418866357/",
+      "posted_at": "2026-12-22T20:51:23Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "shopping",
+      "title": "rss-b22d5036",
+      "url": "https://www.pinterest.com/pin/1086352741418866308/",
+      "posted_at": "2026-12-22T20:50:41Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "beauty",
+      "title": "rss-6dbd663c",
+      "url": "https://www.pinterest.com/pin/1086352741418866276/",
+      "posted_at": "2026-12-22T20:50:13Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "style",
+      "title": "rss-b5a38cd7",
+      "url": "https://www.pinterest.com/pin/1086352741418866241/",
+      "posted_at": "2026-12-22T20:49:32Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "fashion",
+      "title": "evergreen-2026-12-22-winter-wool-coat-cashmere-layering",
+      "url": "https://www.pinterest.com/pin/1086352741418866209/",
+      "posted_at": "2026-12-22T20:48:54Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "rss-b5a38cd7",
+      "url": "",
+      "posted_at": "2026-12-22T19:55:59Z"
+    },
     {
       "platform": "facebook",
       "channel": "beauty",
@@ -362,55 +411,6 @@
       "title": "rss-1175fb7f",
       "url": "https://www.facebook.com/1633151596544734_122099040489591637",
       "posted_at": "2026-12-20T17:48:49Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "psg",
-      "title": "rss-cedaa4a7",
-      "url": "https://www.facebook.com/1573567612496154_122104555029585150",
-      "posted_at": "2026-12-20T17:46:30Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "psg",
-      "title": "rss-14ecb5f5",
-      "url": "",
-      "posted_at": "2026-12-20T06:16:48Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "beauty",
-      "title": "Best Clean Botanical Body Care Routine Worth Buying: Her Fantasy Box Edit",
-      "url": "https://www.facebook.com/1633151596544734_122098336605591637",
-      "posted_at": "2026-12-20T01:18:32Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "psg",
-      "title": "Elevated Off-Duty Dressing: Why Vuori Joggers, Lululemon Aligns, and Flannel Sets Define Cozy Luxury",
-      "url": "https://www.facebook.com/1573567612496154_122103730815585150",
-      "posted_at": "2026-12-20T01:17:34Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "psg",
-      "title": "rss-60c1d6f7",
-      "url": "",
-      "posted_at": "2026-12-19T23:52:57Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "psg",
-      "title": "rss-78643dd7",
-      "url": "",
-      "posted_at": "2026-12-19T17:37:20Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "beauty",
-      "title": "The Winter Glow Routine: Clinical Peptides, LED Light Therapy, and Cult Gift Sets Editors Swear By",
-      "url": "https://www.facebook.com/1633151596544734_122098033785591637",
-      "posted_at": "2026-12-19T17:24:05Z"
     }
   ]
 }

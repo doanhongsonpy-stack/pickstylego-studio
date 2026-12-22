@@ -526,5 +526,25 @@
     "youtube_video_id": "",
     "youtube_url": "",
     "posted_at": "2026-12-21T21:40:54Z"
+  },
+  {
+    "channel": "psg",
+    "mode": "lookbook_album",
+    "article_id": "rss-8e78bb30",
+    "title": "The Architecture of the Arc: Kendall Jenner’s Layered Cut Defines the Season",
+    "url": "https://pickstylego.com/articles/the-architecture-of-the-arc-kendall-jenner-s-layered-cut-defines-the-sea-f1eb82.html",
+    "composite_post_id": "1573567612496154_122106019965585150",
+    "media_count": 3,
+    "posted_at": "2026-12-22T03:27:09Z"
+  },
+  {
+    "channel": "beauty",
+    "mode": "lookbook_album",
+    "article_id": "rss-1175fb7f",
+    "title": "The Winter Escape: How I Rebuilt My Skin Barrier After 79 Days Without Sun",
+    "url": "https://pickstylego.com/articles/the-winter-escape-how-i-rebuilt-my-skin-barrier-after-79-days-without-su-443b42.html",
+    "composite_post_id": "1633151596544734_122100345483591637",
+    "media_count": 3,
+    "posted_at": "2026-12-22T03:28:12Z"
   }
 ]

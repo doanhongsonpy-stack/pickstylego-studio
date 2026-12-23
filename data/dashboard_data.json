@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-22T21:51:54Z",
+  "generated_at": "2026-12-23T06:59:03Z",
   "summary": {
-    "total_reels_posted": 28,
+    "total_reels_posted": 30,
     "total_photo_posts": 0,
     "total_pins_posted": 23,
     "total_bluesky_posted": 0,
@@ -13,7 +13,7 @@
       "name": "PickStyleGo Fashion Dispatch",
       "mode": "reel",
       "voice": "af_heart",
-      "posts_count": 22,
+      "posts_count": 23,
       "preferred_layout": "split_headline"
     },
     {
@@ -29,7 +29,7 @@
       "name": "PickStyleGo Beauty Studio",
       "mode": "reel",
       "voice": "af_bella",
-      "posts_count": 12,
+      "posts_count": 13,
       "preferred_layout": "split_headline"
     },
     {
@@ -166,11 +166,6 @@
   },
   "daily_studio": [
     {
-      "date": "2026-12-09",
-      "fb_posts": 0,
-      "social_posts": 0
-    },
-    {
       "date": "2026-12-10",
       "fb_posts": 0,
       "social_posts": 0
@@ -234,9 +229,28 @@
       "date": "2026-12-22",
       "fb_posts": 5,
       "social_posts": 6
+    },
+    {
+      "date": "2026-12-23",
+      "fb_posts": 2,
+      "social_posts": 0
     }
   ],
   "recent_activity": [
+    {
+      "platform": "facebook",
+      "channel": "beauty",
+      "title": "rss-89f5dc81",
+      "url": "https://www.facebook.com/1633151596544734_122101245579591637",
+      "posted_at": "2026-12-23T01:25:07Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "evergreen-2026-12-22-winter-wool-coat-cashmere-layering",
+      "url": "https://www.facebook.com/1573567612496154_122107124913585150",
+      "posted_at": "2026-12-23T01:22:27Z"
+    },
     {
       "platform": "pinterest",
       "channel": "fashion",
@@ -397,20 +411,6 @@
       "title": "shopmy-winter-edit-2026",
       "url": "https://www.pinterest.com/pin/1086352741418703298/",
       "posted_at": "2026-12-20T19:17:00Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "beauty",
-      "title": "shopmy-winter-beauty-2026",
-      "url": "https://www.pinterest.com/pin/1086352741418703247/",
-      "posted_at": "2026-12-20T19:16:21Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "beauty",
-      "title": "rss-1175fb7f",
-      "url": "https://www.facebook.com/1633151596544734_122099040489591637",
-      "posted_at": "2026-12-20T17:48:49Z"
     }
   ]
 }

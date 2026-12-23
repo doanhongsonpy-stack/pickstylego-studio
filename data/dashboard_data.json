@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-23T16:27:04Z",
+  "generated_at": "2026-12-23T21:52:48Z",
   "summary": {
-    "total_reels_posted": 30,
+    "total_reels_posted": 32,
     "total_photo_posts": 0,
-    "total_pins_posted": 23,
+    "total_pins_posted": 29,
     "total_bluesky_posted": 0,
     "total_replies_sent": 0
   },
@@ -13,7 +13,7 @@
       "name": "PickStyleGo Fashion Dispatch",
       "mode": "reel",
       "voice": "af_heart",
-      "posts_count": 23,
+      "posts_count": 24,
       "preferred_layout": "split_headline"
     },
     {
@@ -29,7 +29,7 @@
       "name": "PickStyleGo Beauty Studio",
       "mode": "reel",
       "voice": "af_bella",
-      "posts_count": 13,
+      "posts_count": 14,
       "preferred_layout": "split_headline"
     },
     {
@@ -232,11 +232,67 @@
     },
     {
       "date": "2026-12-23",
-      "fb_posts": 2,
-      "social_posts": 0
+      "fb_posts": 4,
+      "social_posts": 6
     }
   ],
   "recent_activity": [
+    {
+      "platform": "pinterest",
+      "channel": "shopping",
+      "title": "rss-d76fa29b",
+      "url": "https://www.pinterest.com/pin/1086352741418946096/",
+      "posted_at": "2026-12-23T20:40:37Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "fashion",
+      "title": "rss-7f1f7673",
+      "url": "https://www.pinterest.com/pin/1086352741418946072/",
+      "posted_at": "2026-12-23T20:40:08Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "fashion",
+      "title": "rss-c35470bf",
+      "url": "https://www.pinterest.com/pin/1086352741418946041/",
+      "posted_at": "2026-12-23T20:39:37Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "beauty",
+      "title": "rss-bb6d407a",
+      "url": "https://www.pinterest.com/pin/1086352741418945987/",
+      "posted_at": "2026-12-23T20:38:56Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "beauty",
+      "title": "rss-3a14c812",
+      "url": "https://www.pinterest.com/pin/1086352741418945946/",
+      "posted_at": "2026-12-23T20:38:14Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "shopping",
+      "title": "rss-51dbd63c",
+      "url": "https://www.pinterest.com/pin/1086352741418945905/",
+      "posted_at": "2026-12-23T20:37:34Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "beauty",
+      "title": "rss-3a14c812",
+      "url": "https://www.facebook.com/1633151596544734_122102010033591637",
+      "posted_at": "2026-12-23T19:59:31Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "rss-c35470bf",
+      "url": "https://www.facebook.com/1573567612496154_122107792035585150",
+      "posted_at": "2026-12-23T19:57:23Z"
+    },
     {
       "platform": "facebook",
       "channel": "beauty",
@@ -355,62 +411,6 @@
       "title": "evergreen-herfantasybox-body-care-2026",
       "url": "https://www.pinterest.com/pin/1086352741418792367/",
       "posted_at": "2026-12-21T22:33:06Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "psg",
-      "title": "rss-1a7b156a",
-      "url": "",
-      "posted_at": "2026-12-21T21:40:54Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "beauty",
-      "title": "rss-6dbd663c",
-      "url": "https://www.facebook.com/1633151596544734_122099537073591637",
-      "posted_at": "2026-12-21T07:18:57Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "psg",
-      "title": "rss-0956141a",
-      "url": "https://www.facebook.com/1573567612496154_122105127597585150",
-      "posted_at": "2026-12-21T07:15:55Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "beauty",
-      "title": "rss-dcf5c7e6",
-      "url": "https://www.facebook.com/1633151596544734_122099314773591637",
-      "posted_at": "2026-12-21T00:29:36Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "psg",
-      "title": "rss-d9e38b13",
-      "url": "https://www.facebook.com/1573567612496154_122104872165585150",
-      "posted_at": "2026-12-21T00:26:59Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "style",
-      "title": "shopmy-offduty-lounge-2026",
-      "url": "https://www.pinterest.com/pin/1086352741418703391/",
-      "posted_at": "2026-12-20T19:18:03Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "fashion",
-      "title": "shopmy-bags-sneakers-2026",
-      "url": "https://www.pinterest.com/pin/1086352741418703359/",
-      "posted_at": "2026-12-20T19:17:37Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "shopping",
-      "title": "shopmy-winter-edit-2026",
-      "url": "https://www.pinterest.com/pin/1086352741418703298/",
-      "posted_at": "2026-12-20T19:17:00Z"
     }
   ]
 }

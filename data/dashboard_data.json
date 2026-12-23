@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T06:59:03Z",
+  "generated_at": "2026-12-23T16:27:04Z",
   "summary": {
     "total_reels_posted": 30,
     "total_photo_posts": 0,
@@ -93,7 +93,7 @@
     "posts_count": 0
   },
   "strategy": {
-    "updated_at": "2026-12-21T12:56:41Z",
+    "updated_at": "2026-12-23T12:17:00Z",
     "channels": {
       "coda": {
         "preferred_layout": "split_headline",
@@ -123,15 +123,14 @@
         "preferred_layout": "split_headline",
         "hook_style": "question",
         "best_hours_utc": [
-          6,
           17,
-          7,
-          0
+          1,
+          7
         ],
         "winning_topics": [
-          "Creamy Powder Foundations for Mature Skin",
           "Skin Barrier Recovery",
-          "Luxury Face Oils"
+          "Sunless Bronze",
+          "Face Oils for Mature Skin"
         ],
         "avg_retention_pct": 0.0
       },
@@ -151,14 +150,15 @@
         "preferred_layout": "split_headline",
         "hook_style": "question",
         "best_hours_utc": [
-          0,
           7,
-          17
+          1,
+          14,
+          18
         ],
         "winning_topics": [
-          "Taffeta’s Grand Return",
-          "Nike SB Dunk Low Dark Hazel",
-          "Baroque Brown Utility"
+          "High-Fashion Analysis (Piccioli vs Balenciaga)",
+          "Sneaker Releases (Nike SB Dunk)",
+          "Winter Layering Guides"
         ],
         "avg_retention_pct": 0.0
       }

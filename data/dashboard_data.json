@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-24T16:16:06Z",
+  "generated_at": "2026-12-24T21:53:55Z",
   "summary": {
-    "total_reels_posted": 34,
+    "total_reels_posted": 36,
     "total_photo_posts": 0,
-    "total_pins_posted": 29,
+    "total_pins_posted": 35,
     "total_bluesky_posted": 0,
     "total_replies_sent": 0
   },
@@ -13,7 +13,7 @@
       "name": "PickStyleGo Fashion Dispatch",
       "mode": "reel",
       "voice": "af_heart",
-      "posts_count": 25,
+      "posts_count": 26,
       "preferred_layout": "split_headline"
     },
     {
@@ -29,7 +29,7 @@
       "name": "PickStyleGo Beauty Studio",
       "mode": "reel",
       "voice": "af_bella",
-      "posts_count": 15,
+      "posts_count": 16,
       "preferred_layout": "split_headline"
     },
     {
@@ -232,11 +232,67 @@
     },
     {
       "date": "2026-12-24",
-      "fb_posts": 2,
-      "social_posts": 0
+      "fb_posts": 4,
+      "social_posts": 6
     }
   ],
   "recent_activity": [
+    {
+      "platform": "pinterest",
+      "channel": "style",
+      "title": "rss-6e79a48c",
+      "url": "https://www.pinterest.com/pin/1086352741419021069/",
+      "posted_at": "2026-12-24T20:38:56Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "beauty",
+      "title": "rss-546622d7",
+      "url": "https://www.pinterest.com/pin/1086352741419021018/",
+      "posted_at": "2026-12-24T20:38:28Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "style",
+      "title": "rss-e6a3afa0",
+      "url": "https://www.pinterest.com/pin/1086352741419020963/",
+      "posted_at": "2026-12-24T20:37:44Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "shopping",
+      "title": "rss-e2253992",
+      "url": "https://www.pinterest.com/pin/1086352741419020935/",
+      "posted_at": "2026-12-24T20:37:12Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "shopping",
+      "title": "rss-15b7a72e",
+      "url": "https://www.pinterest.com/pin/1086352741419020902/",
+      "posted_at": "2026-12-24T20:36:39Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "beauty",
+      "title": "evergreen-2026-12-24-luxury-winter-body-care-mist-layering",
+      "url": "https://www.pinterest.com/pin/1086352741419020845/",
+      "posted_at": "2026-12-24T20:35:56Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "beauty",
+      "title": "evergreen-2026-12-24-luxury-winter-body-care-mist-layering",
+      "url": "https://www.facebook.com/1633151596544734_122102894955591637",
+      "posted_at": "2026-12-24T19:36:36Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "rss-6e79a48c",
+      "url": "https://www.facebook.com/1573567612496154_122108352219585150",
+      "posted_at": "2026-12-24T19:34:08Z"
+    },
     {
       "platform": "facebook",
       "channel": "beauty",
@@ -355,62 +411,6 @@
       "title": "rss-b5a38cd7",
       "url": "https://www.pinterest.com/pin/1086352741418866241/",
       "posted_at": "2026-12-22T20:49:32Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "fashion",
-      "title": "evergreen-2026-12-22-winter-wool-coat-cashmere-layering",
-      "url": "https://www.pinterest.com/pin/1086352741418866209/",
-      "posted_at": "2026-12-22T20:48:54Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "psg",
-      "title": "rss-b5a38cd7",
-      "url": "",
-      "posted_at": "2026-12-22T19:55:59Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "beauty",
-      "title": "rss-82e6ccfe",
-      "url": "https://www.facebook.com/1633151596544734_122100495747591637",
-      "posted_at": "2026-12-22T07:37:54Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "psg",
-      "title": "rss-c95fbdf2",
-      "url": "https://www.facebook.com/1573567612496154_122106183021585150",
-      "posted_at": "2026-12-22T07:35:03Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "beauty",
-      "title": "The Winter Escape: How I Rebuilt My Skin Barrier After 79 Days Without Sun",
-      "url": "https://www.facebook.com/1633151596544734_122100345483591637",
-      "posted_at": "2026-12-22T03:28:12Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "psg",
-      "title": "The Architecture of the Arc: Kendall Jenner’s Layered Cut Defines the Season",
-      "url": "https://www.facebook.com/1573567612496154_122106019965585150",
-      "posted_at": "2026-12-22T03:27:09Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "shopping",
-      "title": "rss-293eb7b1",
-      "url": "https://www.pinterest.com/pin/1086352741418792491/",
-      "posted_at": "2026-12-21T22:35:19Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "beauty",
-      "title": "rss-1175fb7f",
-      "url": "https://www.pinterest.com/pin/1086352741418792436/",
-      "posted_at": "2026-12-21T22:34:32Z"
     }
   ]
 }

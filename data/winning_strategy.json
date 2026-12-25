@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T12:17:00Z",
+  "updated_at": "2026-12-25T12:11:51Z",
   "channels": {
     "coda": {
       "preferred_layout": "split_headline",
@@ -29,14 +29,12 @@
       "preferred_layout": "split_headline",
       "hook_style": "question",
       "best_hours_utc": [
-        17,
-        1,
-        7
+        1
       ],
       "winning_topics": [
-        "Skin Barrier Recovery",
+        "Glitter Manicure",
         "Sunless Bronze",
-        "Face Oils for Mature Skin"
+        "Zelda Aesthetic"
       ],
       "avg_retention_pct": 0.0
     },
@@ -56,15 +54,13 @@
       "preferred_layout": "split_headline",
       "hook_style": "question",
       "best_hours_utc": [
-        7,
-        1,
-        14,
-        18
+        19,
+        1
       ],
       "winning_topics": [
-        "High-Fashion Analysis (Piccioli vs Balenciaga)",
-        "Sneaker Releases (Nike SB Dunk)",
-        "Winter Layering Guides"
+        "Celebrity Fashion (Rihanna & A$AP Rocky)",
+        "Winter Luxury Outerwear (Fur Coats)",
+        "Quiet Luxury & Mystery Ateliers"
       ],
       "avg_retention_pct": 0.0
     }

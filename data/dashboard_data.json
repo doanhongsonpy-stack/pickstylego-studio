@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-25T16:24:23Z",
+  "generated_at": "2026-12-25T21:53:30Z",
   "summary": {
-    "total_reels_posted": 38,
+    "total_reels_posted": 39,
     "total_photo_posts": 0,
-    "total_pins_posted": 35,
+    "total_pins_posted": 41,
     "total_bluesky_posted": 0,
     "total_replies_sent": 0
   },
@@ -13,7 +13,7 @@
       "name": "PickStyleGo Fashion Dispatch",
       "mode": "reel",
       "voice": "af_heart",
-      "posts_count": 27,
+      "posts_count": 28,
       "preferred_layout": "split_headline"
     },
     {
@@ -29,7 +29,7 @@
       "name": "PickStyleGo Beauty Studio",
       "mode": "reel",
       "voice": "af_bella",
-      "posts_count": 17,
+      "posts_count": 18,
       "preferred_layout": "split_headline"
     },
     {
@@ -228,11 +228,67 @@
     },
     {
       "date": "2026-12-25",
-      "fb_posts": 2,
-      "social_posts": 0
+      "fb_posts": 4,
+      "social_posts": 6
     }
   ],
   "recent_activity": [
+    {
+      "platform": "pinterest",
+      "channel": "style",
+      "title": "rss-c95fbdf2",
+      "url": "https://www.pinterest.com/pin/1086352741419092673/",
+      "posted_at": "2026-12-25T20:34:11Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "beauty",
+      "title": "rss-82e6ccfe",
+      "url": "https://www.pinterest.com/pin/1086352741419092644/",
+      "posted_at": "2026-12-25T20:33:35Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "fashion",
+      "title": "rss-e6283d63",
+      "url": "https://www.pinterest.com/pin/1086352741419092613/",
+      "posted_at": "2026-12-25T20:33:05Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "fashion",
+      "title": "rss-3d7089df",
+      "url": "https://www.pinterest.com/pin/1086352741419092562/",
+      "posted_at": "2026-12-25T20:32:22Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "style",
+      "title": "rss-d5212512",
+      "url": "https://www.pinterest.com/pin/1086352741419092532/",
+      "posted_at": "2026-12-25T20:31:50Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "shopping",
+      "title": "rss-db2d5b69",
+      "url": "https://www.pinterest.com/pin/1086352741419092503/",
+      "posted_at": "2026-12-25T20:31:06Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "beauty",
+      "title": "The Art of the Winter Scent Wardrobe: Finding the Best Luxury Winter Body Cream and Mist Set",
+      "url": "https://www.facebook.com/1633151596544734_122103772707591637",
+      "posted_at": "2026-12-25T20:00:17Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "rss-d5212512",
+      "url": "https://www.facebook.com/1573567612496154_122108799453585150",
+      "posted_at": "2026-12-25T19:22:26Z"
+    },
     {
       "platform": "facebook",
       "channel": "beauty",
@@ -351,62 +407,6 @@
       "title": "rss-3a14c812",
       "url": "https://www.pinterest.com/pin/1086352741418945946/",
       "posted_at": "2026-12-23T20:38:14Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "shopping",
-      "title": "rss-51dbd63c",
-      "url": "https://www.pinterest.com/pin/1086352741418945905/",
-      "posted_at": "2026-12-23T20:37:34Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "beauty",
-      "title": "rss-3a14c812",
-      "url": "https://www.facebook.com/1633151596544734_122102010033591637",
-      "posted_at": "2026-12-23T19:59:31Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "psg",
-      "title": "rss-c35470bf",
-      "url": "https://www.facebook.com/1573567612496154_122107792035585150",
-      "posted_at": "2026-12-23T19:57:23Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "beauty",
-      "title": "rss-89f5dc81",
-      "url": "https://www.facebook.com/1633151596544734_122101245579591637",
-      "posted_at": "2026-12-23T01:25:07Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "psg",
-      "title": "evergreen-2026-12-22-winter-wool-coat-cashmere-layering",
-      "url": "https://www.facebook.com/1573567612496154_122107124913585150",
-      "posted_at": "2026-12-23T01:22:27Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "fashion",
-      "title": "rss-cb5c8bf0",
-      "url": "https://www.pinterest.com/pin/1086352741418866382/",
-      "posted_at": "2026-12-22T20:52:02Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "beauty",
-      "title": "rss-7ae72f21",
-      "url": "https://www.pinterest.com/pin/1086352741418866357/",
-      "posted_at": "2026-12-22T20:51:23Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "shopping",
-      "title": "rss-b22d5036",
-      "url": "https://www.pinterest.com/pin/1086352741418866308/",
-      "posted_at": "2026-12-22T20:50:41Z"
     }
   ]
 }

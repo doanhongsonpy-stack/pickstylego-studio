@@ -358,5 +358,59 @@
     "variant": 0,
     "via": "composio",
     "posted_at": "2026-12-25T20:34:11Z"
+  },
+  {
+    "article_id": "rss-6c44520c",
+    "pin_id": "1086352741419169005",
+    "board_id": "1086352810056713725",
+    "category": "style",
+    "variant": 0,
+    "via": "composio",
+    "posted_at": "2026-12-26T19:23:27Z"
+  },
+  {
+    "article_id": "rss-c04bfc9e",
+    "pin_id": "1086352741419169075",
+    "board_id": "1086352810056713730",
+    "category": "beauty",
+    "variant": 0,
+    "via": "composio",
+    "posted_at": "2026-12-26T19:24:03Z"
+  },
+  {
+    "article_id": "rss-409fc34a",
+    "pin_id": "1086352741419169141",
+    "board_id": "1086352810056713730",
+    "category": "beauty",
+    "variant": 0,
+    "via": "composio",
+    "posted_at": "2026-12-26T19:24:45Z"
+  },
+  {
+    "article_id": "rss-1eef9436",
+    "pin_id": "1086352741419169173",
+    "board_id": "1086352810056713725",
+    "category": "shopping",
+    "variant": 0,
+    "via": "composio",
+    "posted_at": "2026-12-26T19:25:11Z"
+  },
+  {
+    "article_id": "rss-dd9c7e1f",
+    "pin_id": "1086352741419169249",
+    "board_id": "1086352810056713725",
+    "category": "fashion",
+    "variant": 0,
+    "via": "composio",
+    "posted_at": "2026-12-26T19:25:53Z"
+  },
+  {
+    "article_id": "rss-f63da904",
+    "pin_id": "1086352741419169329",
+    "board_id": "1086352810056713725",
+    "category": "fashion",
+    "variant": 0,
+    "via": "composio",
+    "posted_at": "2026-12-26T19:26:54Z"
   }
 ]

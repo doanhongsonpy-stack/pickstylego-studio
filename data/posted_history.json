@@ -936,5 +936,25 @@
     "youtube_video_id": "",
     "youtube_url": "",
     "posted_at": "2026-12-26T18:08:08Z"
+  },
+  {
+    "channel": "psg",
+    "mode": "reel",
+    "article_id": "rss-6c44520c",
+    "article_title": "The Amazon Edit: Curating Luxury Within the Digital Marketplace",
+    "layout": "split_headline",
+    "hook_style": "question",
+    "posted_hour_utc": 0,
+    "video_id": "1231468799821080",
+    "composite_post_id": "1573567612496154_122109244845585150",
+    "comment_id": "122109244845585150_1403975535028830",
+    "permalink_url": "/reel/1231468799821080/",
+    "ig_media_id": "18171020128495212",
+    "ig_permalink": "https://www.instagram.com/reel/DhbqtpuAKoa/",
+    "tiktok_publish_id": "tt-accepted-1798332247",
+    "tiktok_status": "PROCESSING",
+    "youtube_video_id": "",
+    "youtube_url": "",
+    "posted_at": "2026-12-27T00:44:17Z"
   }
 ]

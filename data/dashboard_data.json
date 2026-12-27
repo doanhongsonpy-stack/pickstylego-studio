@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-27T06:57:29Z",
+  "generated_at": "2026-12-27T15:58:40Z",
   "summary": {
-    "total_reels_posted": 45,
+    "total_reels_posted": 46,
     "total_photo_posts": 0,
     "total_pins_posted": 47,
     "total_bluesky_posted": 0,
@@ -13,7 +13,7 @@
       "name": "PickStyleGo Fashion Dispatch",
       "mode": "reel",
       "voice": "af_heart",
-      "posts_count": 32,
+      "posts_count": 33,
       "preferred_layout": "split_headline"
     },
     {
@@ -93,7 +93,7 @@
     "posts_count": 0
   },
   "strategy": {
-    "updated_at": "2026-12-25T12:11:51Z",
+    "updated_at": "2026-12-27T11:46:57Z",
     "channels": {
       "coda": {
         "preferred_layout": "split_headline",
@@ -123,12 +123,13 @@
         "preferred_layout": "split_headline",
         "hook_style": "question",
         "best_hours_utc": [
-          1
+          1,
+          18
         ],
         "winning_topics": [
-          "Glitter Manicure",
-          "Sunless Bronze",
-          "Zelda Aesthetic"
+          "Lash Precision and Formulas",
+          "Luxury Cult Essentials",
+          "Modern Minimalist Manicures"
         ],
         "avg_retention_pct": 0.0
       },
@@ -148,13 +149,14 @@
         "preferred_layout": "split_headline",
         "hook_style": "question",
         "best_hours_utc": [
+          7,
           19,
-          1
+          0
         ],
         "winning_topics": [
-          "Celebrity Fashion (Rihanna & A$AP Rocky)",
-          "Winter Luxury Outerwear (Fur Coats)",
-          "Quiet Luxury & Mystery Ateliers"
+          "Denim Tones",
+          "Modern Minimalist",
+          "Digital Marketplace"
         ],
         "avg_retention_pct": 0.0
       }
@@ -228,11 +230,18 @@
     },
     {
       "date": "2026-12-27",
-      "fb_posts": 2,
+      "fb_posts": 3,
       "social_posts": 0
     }
   ],
   "recent_activity": [
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "rss-dd9c7e1f",
+      "url": "https://www.facebook.com/1573567612496154_122109381963585150",
+      "posted_at": "2026-12-27T07:11:05Z"
+    },
     {
       "platform": "facebook",
       "channel": "beauty",
@@ -400,13 +409,6 @@
       "title": "rss-6e79a48c",
       "url": "https://www.pinterest.com/pin/1086352741419021069/",
       "posted_at": "2026-12-24T20:38:56Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "beauty",
-      "title": "rss-546622d7",
-      "url": "https://www.pinterest.com/pin/1086352741419021018/",
-      "posted_at": "2026-12-24T20:38:28Z"
     }
   ]
 }

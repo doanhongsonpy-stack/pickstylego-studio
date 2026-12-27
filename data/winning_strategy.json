@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T12:11:51Z",
+  "updated_at": "2026-12-27T11:46:57Z",
   "channels": {
     "coda": {
       "preferred_layout": "split_headline",
@@ -29,12 +29,13 @@
       "preferred_layout": "split_headline",
       "hook_style": "question",
       "best_hours_utc": [
-        1
+        1,
+        18
       ],
       "winning_topics": [
-        "Glitter Manicure",
-        "Sunless Bronze",
-        "Zelda Aesthetic"
+        "Lash Precision and Formulas",
+        "Luxury Cult Essentials",
+        "Modern Minimalist Manicures"
       ],
       "avg_retention_pct": 0.0
     },
@@ -54,13 +55,14 @@
       "preferred_layout": "split_headline",
       "hook_style": "question",
       "best_hours_utc": [
+        7,
         19,
-        1
+        0
       ],
       "winning_topics": [
-        "Celebrity Fashion (Rihanna & A$AP Rocky)",
-        "Winter Luxury Outerwear (Fur Coats)",
-        "Quiet Luxury & Mystery Ateliers"
+        "Denim Tones",
+        "Modern Minimalist",
+        "Digital Marketplace"
       ],
       "avg_retention_pct": 0.0
     }

@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-27T21:20:10Z",
+  "generated_at": "2026-12-28T07:55:10Z",
   "summary": {
-    "total_reels_posted": 48,
+    "total_reels_posted": 49,
     "total_photo_posts": 0,
     "total_pins_posted": 53,
     "total_bluesky_posted": 0,
@@ -13,7 +13,7 @@
       "name": "PickStyleGo Fashion Dispatch",
       "mode": "reel",
       "voice": "af_heart",
-      "posts_count": 34,
+      "posts_count": 35,
       "preferred_layout": "split_headline"
     },
     {
@@ -164,11 +164,6 @@
   },
   "daily_studio": [
     {
-      "date": "2026-12-14",
-      "fb_posts": 0,
-      "social_posts": 0
-    },
-    {
       "date": "2026-12-15",
       "fb_posts": 0,
       "social_posts": 0
@@ -232,9 +227,21 @@
       "date": "2026-12-27",
       "fb_posts": 5,
       "social_posts": 6
+    },
+    {
+      "date": "2026-12-28",
+      "fb_posts": 1,
+      "social_posts": 0
     }
   ],
   "recent_activity": [
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "rss-082eb310",
+      "url": "https://www.facebook.com/1573567612496154_122109672153585150",
+      "posted_at": "2026-12-28T01:02:17Z"
+    },
     {
       "platform": "pinterest",
       "channel": "fashion",
@@ -402,13 +409,6 @@
       "title": "rss-82e6ccfe",
       "url": "https://www.pinterest.com/pin/1086352741419092644/",
       "posted_at": "2026-12-25T20:33:35Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "fashion",
-      "title": "rss-e6283d63",
-      "url": "https://www.pinterest.com/pin/1086352741419092613/",
-      "posted_at": "2026-12-25T20:33:05Z"
     }
   ]
 }

@@ -1026,5 +1026,25 @@
     "youtube_video_id": "",
     "youtube_url": "",
     "posted_at": "2026-12-27T18:33:19Z"
+  },
+  {
+    "channel": "psg",
+    "mode": "reel",
+    "article_id": "rss-082eb310",
+    "article_title": "The Art of Refinement: Eliminating Domestic Visual Clutter",
+    "layout": "split_headline",
+    "hook_style": "question",
+    "posted_hour_utc": 1,
+    "video_id": "4602641836640424",
+    "composite_post_id": "1573567612496154_122109672153585150",
+    "comment_id": "122109672153585150_1991825855346507",
+    "permalink_url": "/reel/4602641836640424/",
+    "ig_media_id": "18293302870290351",
+    "ig_permalink": "https://www.instagram.com/reel/DheRjtZs0Y9/",
+    "tiktok_publish_id": "tt-accepted-1798419728",
+    "tiktok_status": "PROCESSING",
+    "youtube_video_id": "",
+    "youtube_url": "",
+    "posted_at": "2026-12-28T01:02:17Z"
   }
 ]

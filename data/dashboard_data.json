@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-29T07:59:08Z",
+  "generated_at": "2026-12-29T17:02:31Z",
   "summary": {
-    "total_reels_posted": 52,
+    "total_reels_posted": 53,
     "total_photo_posts": 0,
     "total_pins_posted": 59,
     "total_bluesky_posted": 0,
@@ -13,7 +13,7 @@
       "name": "PickStyleGo Fashion Dispatch",
       "mode": "reel",
       "voice": "af_heart",
-      "posts_count": 37,
+      "posts_count": 38,
       "preferred_layout": "split_headline"
     },
     {
@@ -93,7 +93,7 @@
     "posts_count": 0
   },
   "strategy": {
-    "updated_at": "2026-12-27T11:46:57Z",
+    "updated_at": "2026-12-29T13:30:19Z",
     "channels": {
       "coda": {
         "preferred_layout": "split_headline",
@@ -124,12 +124,13 @@
         "hook_style": "question",
         "best_hours_utc": [
           1,
-          18
+          18,
+          8
         ],
         "winning_topics": [
-          "Lash Precision and Formulas",
-          "Luxury Cult Essentials",
-          "Modern Minimalist Manicures"
+          "Lash Architecture and Precision Formulas",
+          "Luxury Beauty Essentials vs. High-End Hauls",
+          "Global Beauty Trends and Couture Renaissance"
         ],
         "avg_retention_pct": 0.0
       },
@@ -149,14 +150,14 @@
         "preferred_layout": "split_headline",
         "hook_style": "question",
         "best_hours_utc": [
-          7,
-          19,
-          0
+          18,
+          8,
+          7
         ],
         "winning_topics": [
-          "Denim Tones",
-          "Modern Minimalist",
-          "Digital Marketplace"
+          "Architectural Shift: Pointed-Toe Heels & Leather",
+          "Modern Elegance: Harriet Sperling",
+          "Modern Style Icons 2026"
         ],
         "avg_retention_pct": 0.0
       }
@@ -230,11 +231,18 @@
     },
     {
       "date": "2026-12-29",
-      "fb_posts": 0,
+      "fb_posts": 1,
       "social_posts": 6
     }
   ],
   "recent_activity": [
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "rss-4c0ffc18",
+      "url": "https://www.facebook.com/1573567612496154_122110120107585150",
+      "posted_at": "2026-12-29T08:19:25Z"
+    },
     {
       "platform": "pinterest",
       "channel": "fashion",
@@ -402,13 +410,6 @@
       "title": "rss-1eef9436",
       "url": "https://www.pinterest.com/pin/1086352741419169173/",
       "posted_at": "2026-12-26T19:25:11Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "beauty",
-      "title": "rss-409fc34a",
-      "url": "https://www.pinterest.com/pin/1086352741419169141/",
-      "posted_at": "2026-12-26T19:24:45Z"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-29T17:02:31Z",
+  "generated_at": "2026-12-30T07:46:12Z",
   "summary": {
-    "total_reels_posted": 53,
+    "total_reels_posted": 55,
     "total_photo_posts": 0,
     "total_pins_posted": 59,
     "total_bluesky_posted": 0,
@@ -13,7 +13,7 @@
       "name": "PickStyleGo Fashion Dispatch",
       "mode": "reel",
       "voice": "af_heart",
-      "posts_count": 38,
+      "posts_count": 40,
       "preferred_layout": "split_headline"
     },
     {
@@ -29,7 +29,7 @@
       "name": "PickStyleGo Beauty Studio",
       "mode": "reel",
       "voice": "af_bella",
-      "posts_count": 23,
+      "posts_count": 25,
       "preferred_layout": "split_headline"
     },
     {
@@ -165,11 +165,6 @@
   },
   "daily_studio": [
     {
-      "date": "2026-12-16",
-      "fb_posts": 0,
-      "social_posts": 0
-    },
-    {
       "date": "2026-12-17",
       "fb_posts": 6,
       "social_posts": 1
@@ -231,11 +226,44 @@
     },
     {
       "date": "2026-12-29",
-      "fb_posts": 1,
+      "fb_posts": 3,
       "social_posts": 6
+    },
+    {
+      "date": "2026-12-30",
+      "fb_posts": 2,
+      "social_posts": 0
     }
   ],
   "recent_activity": [
+    {
+      "platform": "facebook",
+      "channel": "beauty",
+      "title": "The CDMX Edit: A Masterclass in High-Altitude Glamour and Curated Travel Style",
+      "url": "https://www.facebook.com/1633151596544734_122106808755591637",
+      "posted_at": "2026-12-30T02:54:04Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "rss-1d5b9aa7",
+      "url": "https://www.facebook.com/1573567612496154_122110391421585150",
+      "posted_at": "2026-12-30T01:55:51Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "beauty",
+      "title": "The Architecture of the Lash: Nine Formulas That Define Precision",
+      "url": "https://www.facebook.com/1633151596544734_122106736845591637",
+      "posted_at": "2026-12-29T21:26:45Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "rss-398a2bc9",
+      "url": "https://www.facebook.com/1573567612496154_122110333821585150",
+      "posted_at": "2026-12-29T20:50:19Z"
+    },
     {
       "platform": "facebook",
       "channel": "psg",
@@ -382,34 +410,6 @@
       "title": "The Dior Edit: Why This Single Cult Essential Outshines a Thousand-Dollar Haul",
       "url": "https://www.facebook.com/1633151596544734_122105011755591637",
       "posted_at": "2026-12-27T01:46:36Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "psg",
-      "title": "rss-6c44520c",
-      "url": "https://www.facebook.com/1573567612496154_122109244845585150",
-      "posted_at": "2026-12-27T00:44:17Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "fashion",
-      "title": "rss-f63da904",
-      "url": "https://www.pinterest.com/pin/1086352741419169329/",
-      "posted_at": "2026-12-26T19:26:54Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "fashion",
-      "title": "rss-dd9c7e1f",
-      "url": "https://www.pinterest.com/pin/1086352741419169249/",
-      "posted_at": "2026-12-26T19:25:53Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "shopping",
-      "title": "rss-1eef9436",
-      "url": "https://www.pinterest.com/pin/1086352741419169173/",
-      "posted_at": "2026-12-26T19:25:11Z"
     }
   ]
 }

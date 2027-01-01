@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T07:59:27Z",
+  "generated_at": "2027-01-01T17:14:14Z",
   "summary": {
     "total_reels_posted": 61,
     "total_photo_posts": 0,
@@ -93,7 +93,7 @@
     "posts_count": 0
   },
   "strategy": {
-    "updated_at": "2026-12-31T13:04:11Z",
+    "updated_at": "2027-01-01T13:38:16Z",
     "channels": {
       "coda": {
         "preferred_layout": "split_headline",
@@ -123,15 +123,13 @@
         "preferred_layout": "split_headline",
         "hook_style": "question",
         "best_hours_utc": [
-          8,
-          18,
           1,
           20
         ],
         "winning_topics": [
-          "Saudi Arabia Beauty and Couture",
-          "CDMX Travel Style",
-          "Milanese Fragrance Architecture"
+          "Luxury Fragrance and Perfumery",
+          "Retail Strategy and Loyalty Programs",
+          "High-end Interior Design for Beauty"
         ],
         "avg_retention_pct": 0.0
       },
@@ -151,14 +149,12 @@
         "preferred_layout": "split_headline",
         "hook_style": "question",
         "best_hours_utc": [
-          20,
-          1,
-          23
+          20
         ],
         "winning_topics": [
           "Harry Potter Red Carpet Style",
           "Harriet Sperling Royal Style",
-          "Dua Lipa Archival Fashion"
+          "Best-Dressed Men 2026"
         ],
         "avg_retention_pct": 0.0
       }

@@ -1,47 +1,47 @@
 {
-  "checked_at": "2027-01-01T18:10:42Z",
+  "checked_at": "2027-01-01T23:33:16Z",
   "overall_status": "degraded",
   "endpoints": [
     {
       "url": "https://pickstylego.com/",
       "status_code": 200,
-      "latency_ms": 1323,
+      "latency_ms": 443,
       "ok": true
     },
     {
       "url": "https://pickstylego.com/pet.html",
       "status_code": 404,
-      "latency_ms": 374,
+      "latency_ms": 116,
       "ok": false
     },
     {
       "url": "https://pickstylego.com/home.html",
       "status_code": 404,
-      "latency_ms": 397,
+      "latency_ms": 127,
       "ok": false
     },
     {
       "url": "https://pickstylego.com/sitemap.xml",
       "status_code": 200,
-      "latency_ms": 393,
+      "latency_ms": 172,
       "ok": true
     },
     {
       "url": "https://pickstylego.com/news-sitemap.xml",
       "status_code": 200,
-      "latency_ms": 573,
+      "latency_ms": 141,
       "ok": true
     },
     {
       "url": "https://pickstylego.com/feed.xml",
       "status_code": 200,
-      "latency_ms": 366,
+      "latency_ms": 176,
       "ok": true
     },
     {
       "url": "https://pickstylego.com/data/news.json",
       "status_code": 200,
-      "latency_ms": 97,
+      "latency_ms": 149,
       "ok": true
     }
   ]

@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-31T17:04:11Z",
+  "generated_at": "2027-01-01T07:59:27Z",
   "summary": {
-    "total_reels_posted": 59,
+    "total_reels_posted": 61,
     "total_photo_posts": 0,
-    "total_pins_posted": 65,
+    "total_pins_posted": 72,
     "total_bluesky_posted": 0,
     "total_replies_sent": 0
   },
@@ -13,7 +13,7 @@
       "name": "PickStyleGo Fashion Dispatch",
       "mode": "reel",
       "voice": "af_heart",
-      "posts_count": 42,
+      "posts_count": 44,
       "preferred_layout": "split_headline"
     },
     {
@@ -29,7 +29,7 @@
       "name": "PickStyleGo Beauty Studio",
       "mode": "reel",
       "voice": "af_bella",
-      "posts_count": 27,
+      "posts_count": 29,
       "preferred_layout": "split_headline"
     },
     {
@@ -166,11 +166,6 @@
   },
   "daily_studio": [
     {
-      "date": "2026-12-18",
-      "fb_posts": 4,
-      "social_posts": 4
-    },
-    {
       "date": "2026-12-19",
       "fb_posts": 9,
       "social_posts": 4
@@ -232,11 +227,93 @@
     },
     {
       "date": "2026-12-31",
+      "fb_posts": 4,
+      "social_posts": 7
+    },
+    {
+      "date": "2027-01-01",
       "fb_posts": 2,
       "social_posts": 0
     }
   ],
   "recent_activity": [
+    {
+      "platform": "facebook",
+      "channel": "beauty",
+      "title": "The Architecture of Scent: Henry Jacques Unveils a Milanese Sanctuary",
+      "url": "https://www.facebook.com/1633151596544734_122107532529591637",
+      "posted_at": "2027-01-01T03:00:56Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "rss-7e67d41e",
+      "url": "https://www.facebook.com/1573567612496154_122111097597585150",
+      "posted_at": "2027-01-01T01:58:30Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "fashion",
+      "title": "rss-dbf6959c",
+      "url": "https://www.pinterest.com/pin/1086352741419600775/",
+      "posted_at": "2026-12-31T21:24:35Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "fashion",
+      "title": "rss-9fff6e1a",
+      "url": "https://www.pinterest.com/pin/1086352741419600754/",
+      "posted_at": "2026-12-31T21:24:07Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "fashion",
+      "title": "rss-0144f113",
+      "url": "https://www.pinterest.com/pin/1086352741419600713/",
+      "posted_at": "2026-12-31T21:23:38Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "fashion",
+      "title": "rss-689baf27",
+      "url": "https://www.pinterest.com/pin/1086352741419600655/",
+      "posted_at": "2026-12-31T21:22:53Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "fashion",
+      "title": "rss-7e67d41e",
+      "url": "https://www.pinterest.com/pin/1086352741419600628/",
+      "posted_at": "2026-12-31T21:22:26Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "fashion",
+      "title": "rss-3fa18499",
+      "url": "https://www.pinterest.com/pin/1086352741419600594/",
+      "posted_at": "2026-12-31T21:21:54Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "shopping",
+      "title": "rss-4035f431",
+      "url": "https://www.pinterest.com/pin/1086352741419600565/",
+      "posted_at": "2026-12-31T21:21:25Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "beauty",
+      "title": "The Scent of Strategy: South Beach Perfumes Redefines Loyalty",
+      "url": "https://www.facebook.com/1633151596544734_122107453497591637",
+      "posted_at": "2026-12-31T21:00:33Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "rss-3fa18499",
+      "url": "https://www.facebook.com/1573567612496154_122111045649585150",
+      "posted_at": "2026-12-31T20:35:11Z"
+    },
     {
       "platform": "facebook",
       "channel": "beauty",
@@ -334,83 +411,6 @@
       "title": "rss-398a2bc9",
       "url": "https://www.facebook.com/1573567612496154_122110333821585150",
       "posted_at": "2026-12-29T20:50:19Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "psg",
-      "title": "rss-4c0ffc18",
-      "url": "https://www.facebook.com/1573567612496154_122110120107585150",
-      "posted_at": "2026-12-29T08:19:25Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "fashion",
-      "title": "rss-c6e018c0",
-      "url": "https://www.pinterest.com/pin/1086352741419361268/",
-      "posted_at": "2026-12-29T00:13:58Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "shopping",
-      "title": "rss-10e0fc02",
-      "url": "https://www.pinterest.com/pin/1086352741419361234/",
-      "posted_at": "2026-12-29T00:13:16Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "beauty",
-      "title": "rss-bdd36b54",
-      "url": "https://www.pinterest.com/pin/1086352741419361206/",
-      "posted_at": "2026-12-29T00:12:45Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "style",
-      "title": "rss-ee757a51",
-      "url": "https://www.pinterest.com/pin/1086352741419361188/",
-      "posted_at": "2026-12-29T00:12:12Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "shopping",
-      "title": "rss-dd7694f7",
-      "url": "https://www.pinterest.com/pin/1086352741419361155/",
-      "posted_at": "2026-12-29T00:11:29Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "style",
-      "title": "rss-082eb310",
-      "url": "https://www.pinterest.com/pin/1086352741419361140/",
-      "posted_at": "2026-12-29T00:11:04Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "psg",
-      "title": "rss-ee757a51",
-      "url": "https://www.facebook.com/1573567612496154_122110000989585150",
-      "posted_at": "2026-12-28T23:24:38Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "beauty",
-      "title": "rss-bdd36b54",
-      "url": "https://www.facebook.com/1633151596544734_122106034179591637",
-      "posted_at": "2026-12-28T08:07:37Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "psg",
-      "title": "rss-c6e018c0",
-      "url": "https://www.facebook.com/1573567612496154_122109777303585150",
-      "posted_at": "2026-12-28T08:04:37Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "psg",
-      "title": "rss-082eb310",
-      "url": "https://www.facebook.com/1573567612496154_122109672153585150",
-      "posted_at": "2026-12-28T01:02:17Z"
     }
   ]
 }

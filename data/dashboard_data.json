@@ -1,9 +1,9 @@
 {
-  "generated_at": "2027-01-01T17:14:14Z",
+  "generated_at": "2027-01-02T07:38:48Z",
   "summary": {
-    "total_reels_posted": 61,
+    "total_reels_posted": 64,
     "total_photo_posts": 0,
-    "total_pins_posted": 72,
+    "total_pins_posted": 79,
     "total_bluesky_posted": 0,
     "total_replies_sent": 0
   },
@@ -13,7 +13,7 @@
       "name": "PickStyleGo Fashion Dispatch",
       "mode": "reel",
       "voice": "af_heart",
-      "posts_count": 44,
+      "posts_count": 46,
       "preferred_layout": "split_headline"
     },
     {
@@ -29,7 +29,7 @@
       "name": "PickStyleGo Beauty Studio",
       "mode": "reel",
       "voice": "af_bella",
-      "posts_count": 29,
+      "posts_count": 30,
       "preferred_layout": "split_headline"
     },
     {
@@ -162,11 +162,6 @@
   },
   "daily_studio": [
     {
-      "date": "2026-12-19",
-      "fb_posts": 9,
-      "social_posts": 4
-    },
-    {
       "date": "2026-12-20",
       "fb_posts": 5,
       "social_posts": 4
@@ -228,11 +223,86 @@
     },
     {
       "date": "2027-01-01",
-      "fb_posts": 2,
+      "fb_posts": 4,
+      "social_posts": 7
+    },
+    {
+      "date": "2027-01-02",
+      "fb_posts": 1,
       "social_posts": 0
     }
   ],
   "recent_activity": [
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "rss-33e3daac",
+      "url": "https://www.facebook.com/1573567612496154_122111489301585150",
+      "posted_at": "2027-01-02T02:01:38Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "fashion",
+      "title": "rss-737e8e8f",
+      "url": "https://www.pinterest.com/pin/1086352741419682605/",
+      "posted_at": "2027-01-01T21:44:20Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "fashion",
+      "title": "rss-5ceac2bf",
+      "url": "https://www.pinterest.com/pin/1086352741419682578/",
+      "posted_at": "2027-01-01T21:43:42Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "fashion",
+      "title": "rss-3e35e1e5",
+      "url": "https://www.pinterest.com/pin/1086352741419682560/",
+      "posted_at": "2027-01-01T21:43:13Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "fashion",
+      "title": "rss-388aa003",
+      "url": "https://www.pinterest.com/pin/1086352741419682459/",
+      "posted_at": "2027-01-01T21:42:39Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "style",
+      "title": "rss-336b8b4e",
+      "url": "https://www.pinterest.com/pin/1086352741419682419/",
+      "posted_at": "2027-01-01T21:41:52Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "shopping",
+      "title": "rss-fd480a46",
+      "url": "https://www.pinterest.com/pin/1086352741419682378/",
+      "posted_at": "2027-01-01T21:41:06Z"
+    },
+    {
+      "platform": "pinterest",
+      "channel": "beauty",
+      "title": "rss-d629bee6",
+      "url": "https://www.pinterest.com/pin/1086352741419682349/",
+      "posted_at": "2027-01-01T21:40:30Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "beauty",
+      "title": "rss-d629bee6",
+      "url": "https://www.facebook.com/1633151596544734_122107800459591637",
+      "posted_at": "2027-01-01T20:57:08Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "psg",
+      "title": "rss-689baf27",
+      "url": "https://www.facebook.com/1573567612496154_122111440581585150",
+      "posted_at": "2027-01-01T20:54:20Z"
+    },
     {
       "platform": "facebook",
       "channel": "beauty",
@@ -337,76 +407,6 @@
       "title": "rss-cae20a27",
       "url": "https://www.pinterest.com/pin/1086352741419517799/",
       "posted_at": "2026-12-30T21:18:55Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "fashion",
-      "title": "rss-fe3f0938",
-      "url": "https://www.pinterest.com/pin/1086352741419517773/",
-      "posted_at": "2026-12-30T21:18:28Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "shopping",
-      "title": "rss-ad74d0e5",
-      "url": "https://www.pinterest.com/pin/1086352741419517730/",
-      "posted_at": "2026-12-30T21:17:48Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "beauty",
-      "title": "rss-fcd4d489",
-      "url": "https://www.pinterest.com/pin/1086352741419517687/",
-      "posted_at": "2026-12-30T21:17:16Z"
-    },
-    {
-      "platform": "pinterest",
-      "channel": "beauty",
-      "title": "rss-d2d0d7e1",
-      "url": "https://www.pinterest.com/pin/1086352741419517649/",
-      "posted_at": "2026-12-30T21:16:37Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "beauty",
-      "title": "rss-d2d0d7e1",
-      "url": "https://www.facebook.com/1633151596544734_122107104135591637",
-      "posted_at": "2026-12-30T20:20:24Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "psg",
-      "title": "rss-cae20a27",
-      "url": "https://www.facebook.com/1573567612496154_122110663677585150",
-      "posted_at": "2026-12-30T20:17:47Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "beauty",
-      "title": "The CDMX Edit: A Masterclass in High-Altitude Glamour and Curated Travel Style",
-      "url": "https://www.facebook.com/1633151596544734_122106808755591637",
-      "posted_at": "2026-12-30T02:54:04Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "psg",
-      "title": "rss-1d5b9aa7",
-      "url": "https://www.facebook.com/1573567612496154_122110391421585150",
-      "posted_at": "2026-12-30T01:55:51Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "beauty",
-      "title": "The Architecture of the Lash: Nine Formulas That Define Precision",
-      "url": "https://www.facebook.com/1633151596544734_122106736845591637",
-      "posted_at": "2026-12-29T21:26:45Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "psg",
-      "title": "rss-398a2bc9",
-      "url": "https://www.facebook.com/1573567612496154_122110333821585150",
-      "posted_at": "2026-12-29T20:50:19Z"
     }
   ]
 }
